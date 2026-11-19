@@ -57,14 +57,14 @@
 			padding: 0.375rem 0.6rem;
 			border-radius: 8px;
 			background: transparent;
-			border: 1px solid rgba(0,0,0,0.08);
+			border: 1px solid rgba(0, 0, 0, 0.08);
 			color: var(--color-grau, #222);
 			cursor: pointer;
 			font-weight: 500;
 			font-size: 0.95rem;
 
 			&:hover {
-				background: rgba(0,0,0,0.03);
+				background: rgba(0, 0, 0, 0.03);
 			}
 
 			.bv-caret {
@@ -88,7 +88,7 @@
 				padding: 0.3rem 0.6rem;
 				border-radius: 6px;
 				background: transparent;
-				border: 1px solid rgba(0,0,0,0.08);
+				border: 1px solid rgba(0, 0, 0, 0.08);
 				cursor: pointer;
 				color: var(--color-grau, #222);
 				font-size: 0.9rem;

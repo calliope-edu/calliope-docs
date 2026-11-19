@@ -45,6 +45,7 @@ This is the technical documentation site for [Calliope mini](https://calliope.cc
 ## ✨ Key Features
 
 ### For Content Editors
+
 - 📝 Write in Markdown without `<script>`, `<style>` or import statements
 - 🖼️ Co-locate images, videos, and assets with content files
 - 🌍 Multi-language support (German/English)
@@ -52,6 +53,7 @@ This is the technical documentation site for [Calliope mini](https://calliope.cc
 - ⚡ **Automatic image optimization** - Images are automatically converted to modern formats (WebP/AVIF), resized, and optimized at build time without any manual work
 
 ### For Developers
+
 - 🚀 Full SvelteKit functionality remains available
 - 🔌 Automatic component injection keeps Markdown clean
 - 🖼️ Image processing with wildcards and EXIF metadata
@@ -65,17 +67,20 @@ This is the technical documentation site for [Calliope mini](https://calliope.cc
 The system uses several mechanisms to achieve the separation:
 
 ### Custom MDsveX Plugins
+
 - **Relative Images** - Transform `./image.jpg|w=800` to optimized Vite imports with wildcard support
 - **Auto-import Components** - Use Svelte components in Markdown without manual imports
 - **Frontmatter Imports** - Process frontmatter image references automatically
 - **Template Loader** - Dynamic template injection via frontmatter
 
 ### Pre-build System
+
 - **Asset Packing** - Copies content assets to static folder with path transformations
 - **Sitemap Generation** - Builds navigation structure from content file hierarchy
 - **Multi-language Support** - Language-specific file resolution with intelligent fallbacks
 
 ### Smart Routing
+
 - **Catch-all Routes** - Dynamic content loading based on file structure
 - **Language Resolution** - URL-based and browser-based language detection
 - **Glob Imports** - Efficient bundling with Vite's `import.meta.glob`
@@ -83,7 +88,8 @@ The system uses several mechanisms to achieve the separation:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 16+ 
+
+- Node.js 16+
 - npm, pnpm, or yarn
 
 ### Installation
@@ -146,6 +152,7 @@ index.en.page    # English version
 ```
 
 URLs are automatically localized:
+
 - `/python/module/` - Default language
 - `/en/python/module/` - English version
 
@@ -169,16 +176,19 @@ This is a tip!
 ## 🖼️ Image Handling
 
 ### Basic Images
+
 ```markdown
 ![Alt text](./image.jpg)
 ```
 
 ### With Optimization
+
 ```markdown
 ![Alt text](./image.jpg|w=800|h=600)
 ```
 
 ### Image Galleries (Wildcards)
+
 ```markdown
 ![Gallery](./images/*.jpg|w=400)
 ```
@@ -194,9 +204,11 @@ We welcome contributions! Whether you're fixing typos, adding content, or improv
 5. Open a Pull Request
 
 ### For Content Editors
+
 Edit files in `/src/content/` directly.
 
 ### For Developers
+
 Check out [DEVELOPER-README.md](./DEVELOPER-README.md) for architecture details.
 
 ## 📄 License

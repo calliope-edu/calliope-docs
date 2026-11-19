@@ -503,7 +503,6 @@ In Svelte 5, event handlers are treated as properties, simplifying their use and
 #### Counter Example
 
 - **Svelte 4 vs. Svelte 5:**
-
   - **Before:**
 
   ```html
@@ -535,7 +534,6 @@ In Svelte 5, event handlers are treated as properties, simplifying their use and
 #### Tracking Dependencies
 
 - **Svelte 4 vs. Svelte 5:**
-
   - **Before:**
 
   ```html
@@ -575,7 +573,6 @@ In Svelte 5, event handlers are treated as properties, simplifying their use and
 #### Untracking Dependencies
 
 - **Svelte 4 vs. Svelte 5:**
-
   - **Before:**
 
   ```html
@@ -643,7 +640,6 @@ In Svelte 5, event handlers are treated as properties, simplifying their use and
 #### Autoscroll Example
 
 - **Svelte 4 vs. Svelte 5:**
-
   - **Before:**
 
   ```html
@@ -771,21 +767,24 @@ In Svelte 5, event handlers are treated as properties, simplifying their use and
   <button>{@render children("some value")}</button>
   ```
 
-  -----------------
-
+  ***
 
   New in SvelteKit 5:
+
 # Runes
+
 ## Reactivity
+
 Reactivity with
 let x = "hello
 at compontnt top-level is replaced with
 let x: string = $state("hello")
 This makes x reactive in the component, and also in any js functions that operate on it.
 Don't use $state<T>() to pass the type. Always use let x: Type =
-Variables declared with let x  = "hello" are no longer reactive.
+Variables declared with let x = "hello" are no longer reactive.
 
 ## Derived values
+
 Only style:
 $: b = a + 1
 New style:
@@ -805,15 +804,15 @@ let b = $state(2);
 let c;
 
 // This will run when the component is mounted, and for every updates to a and b.
-$effect(() => { 
-    c = a + b;
+$effect(() => {
+c = a + b;
 });
 
 Note: This does not apply to values that are read asynchronously (promises, setTimeout) inside $effect, they are not tracked.
 Note: Values inside the objects are not tracked inside $effect:
 This will run once, because `state` is never reassigned (only mutated)
 $effect(() => {
-	state;
+state;
 });
 
 This will run whenever `state.value` changes...
@@ -822,11 +821,12 @@ $effect(() => {
 });
 An effect only depends on the values that it read the last time it ran.
 $effect(() => {
-	if (a || b) { ...}
+if (a || b) { ...}
 });
 If a was true, b was not read, and the effect won't run when b changes.
 
 ## Props
+
 Old way to pass props to a component:
 export let a = "hello";
 export let b;
@@ -839,19 +839,22 @@ Note: Do NOT use this syntax for types:
 let { x = 42 } = $props<{ x?: string }>();
 
 # Slots and snippets
+
 Instead of using <slot /> in a component, you should now do
 let { children } = $props()
 ...
 {@render children()} - this replaces <slot />
 
 # Event Handling In Svelte 5 the events do not use on:event syntax, they do onevent syntax
+
 In Svelte 5 on:click syntax is not allowed.
 Event handlers have been given a facelift in Svelte 5. Whereas in Svelte 4 we use the on: directive to attach an event listener to an element, in Svelte 5 they are properties like any other (in other words - remove the colon)
 <button onclick={() => count++}>
-	clicks: {count}
+clicks: {count}
 </button>
 
 preventDefault and once is removed in svelte 5 . Normal HTML event management is advised
+
 <script>
 	function once(fn) {
 		return function (event) {

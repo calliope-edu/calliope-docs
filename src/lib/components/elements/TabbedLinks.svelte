@@ -1,19 +1,18 @@
-<script  context="module">export {};
+<script context="module">
+	export {};
 </script>
 
-<script >
-import { page } from '$app/stores';
-export let links = [];
+<script>
+	export let links = [];
 </script>
 
 <div class="not-prose mt-10 mb-6 flex overflow-auto p-1">
-  <div class="min-w-full flex-none pr-4">
-    <ul class="flex space-x-6 whitespace-nowrap border-b border-gray-divider">
-      {#each links as link (link.title + link.href)}
-        {@const isActive = $page.url.pathname === link.href}
-        <li>
-          <h2>
-            <!-- <a
+	<div class="min-w-full flex-none pr-4">
+		<ul class="flex space-x-6 whitespace-nowrap border-b border-gray-divider">
+			{#each links as link (link.title + link.href)}
+				<li>
+					<h2>
+						<!-- <a
               class={clsx(
                 '-mb-px flex border-current pt-3 pb-2.5 leading-6 px-4 hover:border-b-2',
                 isActive
@@ -25,10 +24,10 @@ export let links = [];
             >
               {link.title}
             </a> -->
-            TODO
-          </h2>
-        </li>
-      {/each}
-    </ul>
-  </div>
+						TODO
+					</h2>
+				</li>
+			{/each}
+		</ul>
+	</div>
 </div>

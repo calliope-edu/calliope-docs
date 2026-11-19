@@ -1,5 +1,5 @@
 <script context="module">
-    import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/addon-svelte-csf';
 
 	import Grid from '../../lib/components/layout/Grid.svelte';
 
@@ -168,16 +168,15 @@
 	{/snippet}
 </Story>
 
-
 <style>
-    div {
-        background: grey;
-        background-image: linear-gradient(to bottom right, grey , silver);
-        text-align: center;
-        color: white;
-    }
+	div {
+		background: grey;
+		background-image: linear-gradient(to bottom right, grey, silver);
+		text-align: center;
+		color: white;
+	}
 
-    div div {
-        background-image: linear-gradient(to bottom right, silver , white);
-    }
+	div div {
+		background-image: linear-gradient(to bottom right, silver, white);
+	}
 </style>

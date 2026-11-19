@@ -45,6 +45,7 @@ Dies ist die technische Dokumentationsseite für [Calliope mini](https://calliop
 ## ✨ Hauptmerkmale
 
 ### Für Content-Editoren
+
 - 📝 Schreiben in Markdown ohne `<script>`, `<style>` oder Import-Anweisungen
 - 🖼️ Bilder, Videos und Assets direkt bei den Content-Dateien ablegen
 - 🌍 Multi-Language-Unterstützung (Deutsch/Englisch)
@@ -53,6 +54,7 @@ Dies ist die technische Dokumentationsseite für [Calliope mini](https://calliop
 - ⚡ **Automatische Bildoptimierung** - Bilder werden zur Build-Zeit automatisch in moderne Formate (WebP/AVIF) konvertiert, skaliert und optimiert - ohne manuelle Arbeit
 
 ### Für Entwickler
+
 - 🚀 Volle SvelteKit-Funktionalität bleibt verfügbar
 - 🔌 Automatische Komponenten-Injection hält Markdown sauber
 - 🖼️ Bildverarbeitung mit Wildcards und EXIF-Metadaten
@@ -66,17 +68,20 @@ Dies ist die technische Dokumentationsseite für [Calliope mini](https://calliop
 Das System nutzt mehrere Mechanismen, um die Trennung zu erreichen:
 
 ### Eigene MDsveX-Plugins
+
 - **Relative Images** - Transformiert `./image.jpg|w=800` zu optimierten Vite-Imports mit Wildcard-Unterstützung
 - **Auto-import Components** - Nutze Svelte-Komponenten in Markdown ohne manuelle Imports
 - **Frontmatter Imports** - Verarbeitet Frontmatter-Bild-Referenzen automatisch
 - **Template Loader** - Dynamische Template-Injection via Frontmatter
 
 ### Pre-Build-System
+
 - **Asset Packing** - Kopiert Content-Assets in den Static-Ordner mit Pfad-Transformationen
 - **Sitemap-Generierung** - Erstellt Navigationsstruktur aus der Content-Datei-Hierarchie
 - **Multi-Language-Support** - Sprachspezifische Dateiauflösung mit intelligenten Fallbacks
 
 ### Smart Routing
+
 - **Catch-all-Routes** - Dynamisches Content-Laden basierend auf Dateistruktur
 - **Spracherkennung** - URL-basierte und Browser-basierte Spracherkennung
 - **Glob-Imports** - Effizientes Bundling mit Vites `import.meta.glob`
@@ -84,7 +89,8 @@ Das System nutzt mehrere Mechanismen, um die Trennung zu erreichen:
 ## 🚀 Schnellstart
 
 ### Voraussetzungen
-- Node.js 16+ 
+
+- Node.js 16+
 - npm, pnpm oder yarn
 
 ### Installation
@@ -157,6 +163,7 @@ index.en.page    # Englische Version
 ```
 
 URLs werden automatisch lokalisiert:
+
 - `/python/module/` - Standardsprache
 - `/en/python/module/` - Englische Version
 
@@ -180,16 +187,19 @@ Das ist ein Tipp!
 ## 🖼️ Bilder verwenden
 
 ### Einfache Bilder
+
 ```markdown
 ![Alt-Text](./image.jpg)
 ```
 
 ### Mit Optimierung
+
 ```markdown
 ![Alt-Text](./image.jpg|w=800|h=600)
 ```
 
 ### Bildergalerien (Wildcards)
+
 ```markdown
 ![Galerie](./images/*.jpg|w=400)
 ```
@@ -205,9 +215,11 @@ Wir freuen uns über Beiträge! Ob Tippfehler korrigieren, Content hinzufügen o
 5. Pull Request öffnen
 
 ### Für Content-Editoren
+
 Nutze das Hilfsprogramm (siehe Schnellstart) oder bearbeite Dateien in `/src/content/` direkt.
 
 ### Für Entwickler
+
 Siehe [DEVELOPER-README.md](./DEVELOPER-README.md) für Architektur-Details.
 
 ## 📄 Lizenz

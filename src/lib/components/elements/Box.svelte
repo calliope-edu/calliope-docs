@@ -4,23 +4,28 @@
 	export let rounded = false;
 </script>
 
-<div class:border class:rounded style="--color: var(--color-{color}" class="w-12 h-12 flex justify-center items-center
+<div
+	class:border
+	class:rounded
+	style="--color: var(--color-{color}"
+	class="w-12 h-12 flex justify-center items-center
 {border ? `text-${color} border-4 border-${color}` : `text-white bg-${color}`}
 {rounded ? `rounded-full` : `rounded-lg`}
-">
-<slot />
+"
+>
+	<slot />
 </div>
 
 <style lang="scss">
 	div {
-		display: flex; 
-		justify-content: center; 
-		align-items: center; 
-		width: 3rem; 
-		height: 3rem; 
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 3rem;
+		height: 3rem;
 		color: #ffffff;
 		background: var(--color);
-		border-radius: 0.5rem; 
+		border-radius: 0.5rem;
 
 		&.border {
 			color: var(--color);
@@ -29,7 +34,7 @@
 		}
 
 		&.rounded {
-			border-radius: 9999px; 
+			border-radius: 9999px;
 		}
 	}
 </style>

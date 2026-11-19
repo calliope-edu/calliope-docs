@@ -104,7 +104,7 @@ src/content/
 - **Ordering Prefix**: `[...01]`, `[...02]`, etc. for folder ordering (stripped from URLs)
 - **Exclusion Prefix**: `!` prefix (e.g., `!index.page`) excludes from navigation/sitemap
 - **Index Files**: `index.page` serves as the category/folder landing page
-- **Language Files**: 
+- **Language Files**:
   - `index.page` = fallback version (typically German)
   - `index.de.page` = German-specific
   - `index.en.page` = English-specific
@@ -116,17 +116,16 @@ Every `.page` file starts with YAML frontmatter:
 
 ```yaml
 ---
-title: Page Title                # Required: Page title
-description: SEO description     # Optional: Meta description
-template: docs                   # Optional: Template(s) to use (comma-separated for nesting)
-published: true                  # Optional: Publish status (false = excluded)
-docMenu: python                  # Optional: Which doc menu to show
-docTitle: Section Title          # Optional: Doc section title
-seotitle: Custom SEO Title       # Optional: Override title for SEO
-tags: tag1, tag2                 # Optional: Comma-separated tags
-image: ./thumbnail.jpg           # Optional: Hero/thumbnail image
+title: Page Title # Required: Page title
+description: SEO description # Optional: Meta description
+template: docs # Optional: Template(s) to use (comma-separated for nesting)
+published: true # Optional: Publish status (false = excluded)
+docMenu: python # Optional: Which doc menu to show
+docTitle: Section Title # Optional: Doc section title
+seotitle: Custom SEO Title # Optional: Override title for SEO
+tags: tag1, tag2 # Optional: Comma-separated tags
+image: ./thumbnail.jpg # Optional: Hero/thumbnail image
 ---
-
 # Page Content in Markdown
 ```
 
@@ -141,15 +140,15 @@ The main route is a **catch-all route**: `/src/routes/[...slugs]/+page.js`
 import { loadPage } from '$lib/scripts/pageLoader';
 
 export async function load({ params, depends }) {
-   depends("paraglide:lang");
-   return await loadPage({ params });
+	depends('paraglide:lang');
+	return await loadPage({ params });
 }
 ```
 
 **How it works:**
 
 1. **Glob Import**: Uses Vite's `import.meta.glob()` to import ALL `.page` files at build time
-2. **Language Resolution**: 
+2. **Language Resolution**:
    - Detects language from URL (`/en/...`) or browser settings
    - Falls back to default language (German)
    - Searches for language-specific file (`.de.page`, `.en.page`)
@@ -161,14 +160,15 @@ export async function load({ params, depends }) {
 
 ```javascript
 const allFiles = import.meta.glob(
-    '$lib/../{content/**/,content}{[!!][!index]*,*/index}{,.??}.page',
-    { eager: true }
+	'$lib/../{content/**/,content}{[!!][!index]*,*/index}{,.??}.page',
+	{ eager: true }
 );
 ```
 
 This pattern:
+
 - Matches all `.page` files in content
-- Excludes files starting with `!` 
+- Excludes files starting with `!`
 - Includes `index` files and non-index files
 - Supports language suffixes (`.de`, `.en`)
 
@@ -188,19 +188,19 @@ MDsveX converts Markdown to Svelte components with custom processing.
 
 ```javascript
 export default {
-  layout: './src/lib/mdsvex/layouts/default.svelte',
-  extensions: ['.svelte.md', '.md', '.svx', '.page'],
-  rehypePlugins: [
-    rehypeSlug,           // Add IDs to headings
-    rehypeUnwrapImages,   // Remove <p> around images
-  ],
-  remarkPlugins: [
-    remarkFrontmatterImport,  // Import frontmatter images
-    remarkRelativeImages,     // Process relative image paths
-    remarkAutoloadComponents, // Auto-import components
-    remarkAutoloadTemplates,  // Auto-import templates
-  ]
-}
+	layout: './src/lib/mdsvex/layouts/default.svelte',
+	extensions: ['.svelte.md', '.md', '.svx', '.page'],
+	rehypePlugins: [
+		rehypeSlug, // Add IDs to headings
+		rehypeUnwrapImages // Remove <p> around images
+	],
+	remarkPlugins: [
+		remarkFrontmatterImport, // Import frontmatter images
+		remarkRelativeImages, // Process relative image paths
+		remarkAutoloadComponents, // Auto-import components
+		remarkAutoloadTemplates // Auto-import templates
+	]
+};
 ```
 
 #### Custom MDsveX Plugins (`/mdsvexplugins/`)
@@ -220,6 +220,7 @@ import img_abc123 from './image.jpg?w=800&enhanced';
 ```
 
 **Features:**
+
 - Image optimization parameters (`w=`, `h=` for width/height)
 - Wildcard imports: `./images/*.jpg` imports all matching images
 - EXIF metadata extraction (title, description, copyright)
@@ -248,6 +249,7 @@ This is a tip!
 ```
 
 **Available Components:**
+
 - Layout: `Gap`, `Grid`, `Box`, `Divider`, `Zigzag`
 - Media: `Svg`, `Video`, `ImageSwiper`, `YouTube`, `Vimeo`
 - Docs: `Admonition`, `Steps`, `Step`, `TabbedLinks`, `UnfoldItem`
@@ -267,7 +269,7 @@ image: ./thumbnail.jpg
 Becomes:
 
 ```javascript
-import thumbnail from "./thumbnail.jpg?jpeg&w=520";
+import thumbnail from './thumbnail.jpg?jpeg&w=520';
 metadata.image = thumbnail;
 ```
 
@@ -276,7 +278,7 @@ metadata.image = thumbnail;
 Replaces template stub with actual imports:
 
 ```javascript
-let availTemplatesArray = {}
+let availTemplatesArray = {};
 ```
 
 Becomes:
@@ -307,6 +309,7 @@ Two critical scripts run before every build:
 **Purpose**: Copy assets from content folders to static output with proper structure.
 
 **Process**:
+
 1. Scans `/src/content/` for media files (images, videos, PDFs, etc.)
 2. Scans `/static/` for all files
 3. Removes ordering prefixes (`[...01]` → empty string)
@@ -316,6 +319,7 @@ Two critical scripts run before every build:
 **Why?**: Assets next to content files need to be accessible at runtime, and SvelteKit only serves from `/static`. This script bridges the gap.
 
 **Example**:
+
 ```
 src/content/python/[...02]beschleunigungsmesser/image.jpg
     → static_autogenerated/python/beschleunigungsmesser/image.jpg
@@ -328,6 +332,7 @@ src/content/python/[...02]beschleunigungsmesser/image.jpg
 **Purpose**: Pre-build a navigation/sitemap structure from content files.
 
 **Process**:
+
 1. Scans all `.page` files in `/src/content/`
 2. Reads frontmatter metadata
 3. Builds hierarchical structure by content type and language
@@ -356,14 +361,16 @@ const sitemap = {
 ```
 
 **Helper Functions**:
+
 ```javascript
-getContentTypes(lang)           // ['python', 'tech']
-getCategories(contentType, lang) // Main categories
-getSubpages(path, lang)         // Child pages
-getPage(path, lang)             // Single page metadata
+getContentTypes(lang); // ['python', 'tech']
+getCategories(contentType, lang); // Main categories
+getSubpages(path, lang); // Child pages
+getPage(path, lang); // Single page metadata
 ```
 
 **Used by**:
+
 - Navigation menus (`DocsMenu.svelte`)
 - Breadcrumbs
 - Prev/Next navigation
@@ -378,27 +385,28 @@ getPage(path, lang)             // Single page metadata
 #### Available Helper Functions
 
 Import from `sitemap.js`:
+
 ```javascript
 import { getContentTypes, getCategories, getSubpages, getPage } from '$lib/../sitemap.js';
-import { getLocale } from "$lib/paraglide/runtime";
+import { getLocale } from '$lib/paraglide/runtime';
 ```
 
 **Function Overview**:
 
 ```javascript
 // Get all content types for a language
-getContentTypes('de')  // → ['python', 'tech']
+getContentTypes('de'); // → ['python', 'tech']
 
 // Get main categories in a content type
-getCategories('python', 'de')  
+getCategories('python', 'de');
 // → [{ slug: 'python/module', title: 'Module', ... }, ...]
 
 // Get subpages of any path
-getSubpages('python/module', 'de')  
+getSubpages('python/module', 'de');
 // → [{ slug: 'python/module/radio', title: 'Radio', description: '...', ... }, ...]
 
 // Get single page metadata
-getPage('python/module/radio', 'de')  
+getPage('python/module/radio', 'de');
 // → { slug: 'python/module/radio', title: 'Radio', description: '...', ... }
 ```
 
@@ -408,28 +416,28 @@ getPage('python/module/radio', 'de')
 
 ```svelte
 <script>
-  import { getCategories, getSubpages } from '$lib/../sitemap.js';
-  import { getLocale } from "$lib/paraglide/runtime";
-  
-  export let contentType = 'tech';  // or 'python'
-  
-  // Get all main categories
-  $: categories = getCategories(contentType, getLocale());
+	import { getCategories, getSubpages } from '$lib/../sitemap.js';
+	import { getLocale } from '$lib/paraglide/runtime';
+
+	export let contentType = 'tech'; // or 'python'
+
+	// Get all main categories
+	$: categories = getCategories(contentType, getLocale());
 </script>
 
 <nav>
-  {#each categories as category}
-    <div class="category">
-      <h3>{category.title}</h3>
-      <ul>
-        {#each getSubpages(category.slug, getLocale()) as page}
-          <li>
-            <a href="/{page.slug}/">{page.title}</a>
-          </li>
-        {/each}
-      </ul>
-    </div>
-  {/each}
+	{#each categories as category}
+		<div class="category">
+			<h3>{category.title}</h3>
+			<ul>
+				{#each getSubpages(category.slug, getLocale()) as page}
+					<li>
+						<a href="/{page.slug}/">{page.title}</a>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	{/each}
 </nav>
 ```
 
@@ -441,29 +449,29 @@ getPage('python/module/radio', 'de')
 
 ```svelte
 <script>
-  import { getSubpages } from '$lib/../sitemap.js';
-  import { page } from '$app/state';
-  import { getLocale } from "$lib/paraglide/runtime";
-  
-  // Get current path from URL
-  $: currentPath = (page?.params?.slugs || '').replace(/\/$/, '');
-  
-  // Get all subpages automatically
-  $: pages = getSubpages(currentPath, getLocale());
+	import { getSubpages } from '$lib/../sitemap.js';
+	import { page } from '$app/state';
+	import { getLocale } from '$lib/paraglide/runtime';
+
+	// Get current path from URL
+	$: currentPath = (page?.params?.slugs || '').replace(/\/$/, '');
+
+	// Get all subpages automatically
+	$: pages = getSubpages(currentPath, getLocale());
 </script>
 
 {#if pages && pages.length > 0}
-  <div class="cards">
-    {#each pages as subpage}
-      <a href="/{subpage.slug}/" class="card">
-        {#if subpage.image}
-          <img src="/{subpage.slug}/{subpage.image}" alt={subpage.title} />
-        {/if}
-        <h3>{subpage.title}</h3>
-        <p>{subpage.description}</p>
-      </a>
-    {/each}
-  </div>
+	<div class="cards">
+		{#each pages as subpage}
+			<a href="/{subpage.slug}/" class="card">
+				{#if subpage.image}
+					<img src="/{subpage.slug}/{subpage.image}" alt={subpage.title} />
+				{/if}
+				<h3>{subpage.title}</h3>
+				<p>{subpage.description}</p>
+			</a>
+		{/each}
+	</div>
 {/if}
 ```
 
@@ -475,33 +483,31 @@ getPage('python/module/radio', 'de')
 
 ```svelte
 <script>
-  import { getCategories, getSubpages } from '$lib/../sitemap.js';
-  import { getLocale } from "$lib/paraglide/runtime";
-  
-  export let contentType = 'python';
-  export let currentSlug = 'python/module/radio';
-  
-  // Get all pages as flat list
-  $: categories = getCategories(contentType, getLocale());
-  $: allPages = categories.flatMap(cat => 
-    getSubpages(cat.slug, getLocale())
-  );
-  
-  // Find current page index
-  $: currentIndex = allPages.findIndex(p => p.slug === currentSlug);
-  
-  // Calculate prev/next
-  $: prevPage = allPages[currentIndex - 1] || null;
-  $: nextPage = allPages[currentIndex + 1] || null;
+	import { getCategories, getSubpages } from '$lib/../sitemap.js';
+	import { getLocale } from '$lib/paraglide/runtime';
+
+	export let contentType = 'python';
+	export let currentSlug = 'python/module/radio';
+
+	// Get all pages as flat list
+	$: categories = getCategories(contentType, getLocale());
+	$: allPages = categories.flatMap((cat) => getSubpages(cat.slug, getLocale()));
+
+	// Find current page index
+	$: currentIndex = allPages.findIndex((p) => p.slug === currentSlug);
+
+	// Calculate prev/next
+	$: prevPage = allPages[currentIndex - 1] || null;
+	$: nextPage = allPages[currentIndex + 1] || null;
 </script>
 
 <nav>
-  {#if prevPage}
-    <a href="/{prevPage.slug}/">← {prevPage.title}</a>
-  {/if}
-  {#if nextPage}
-    <a href="/{nextPage.slug}/">{nextPage.title} →</a>
-  {/if}
+	{#if prevPage}
+		<a href="/{prevPage.slug}/">← {prevPage.title}</a>
+	{/if}
+	{#if nextPage}
+		<a href="/{nextPage.slug}/">{nextPage.title} →</a>
+	{/if}
 </nav>
 ```
 
@@ -513,24 +519,26 @@ getPage('python/module/radio', 'de')
 
 ```svelte
 <script>
-  import { getPage } from '$lib/../sitemap.js';
-  import { page } from '$app/state';
-  import { getLocale } from "$lib/paraglide/runtime";
-  
-  $: segments = page?.params?.slugs?.split('/').filter(Boolean) || [];
-  
-  // Build breadcrumb path
-  $: breadcrumbs = segments.map((_, i) => {
-    const path = segments.slice(0, i + 1).join('/');
-    return getPage(path, getLocale());
-  }).filter(Boolean);
+	import { getPage } from '$lib/../sitemap.js';
+	import { page } from '$app/state';
+	import { getLocale } from '$lib/paraglide/runtime';
+
+	$: segments = page?.params?.slugs?.split('/').filter(Boolean) || [];
+
+	// Build breadcrumb path
+	$: breadcrumbs = segments
+		.map((_, i) => {
+			const path = segments.slice(0, i + 1).join('/');
+			return getPage(path, getLocale());
+		})
+		.filter(Boolean);
 </script>
 
 <nav>
-  <a href="/">Home</a>
-  {#each breadcrumbs as crumb}
-    → <a href="/{crumb.slug}/">{crumb.title}</a>
-  {/each}
+	<a href="/">Home</a>
+	{#each breadcrumbs as crumb}
+		→ <a href="/{crumb.slug}/">{crumb.title}</a>
+	{/each}
 </nav>
 ```
 
@@ -570,11 +578,12 @@ Wraps page content in templates based on frontmatter:
 
 ```yaml
 ---
-template: docs,default  # Multiple templates (nested)
+template: docs,default # Multiple templates (nested)
 ---
 ```
 
 **How it works**:
+
 - Splits `template` string by comma
 - Recursively applies templates from outside-in
 - Each template receives `meta` prop and `<slot />`
@@ -588,9 +597,11 @@ template: docs,default  # Multiple templates (nested)
 - `__layout-blog.svelte` - Blog post layout
 
 **Example**:
+
 ```yaml
 template: docs,default
 ```
+
 Results in: `Default` wraps `Docs` wraps `Content`
 
 ### 7. Internationalization (i18n)
@@ -600,24 +611,26 @@ Results in: `Default` wraps `Docs` wraps `Content`
 #### Configuration
 
 **Vite Plugin** (`vite.config.js`):
+
 ```javascript
 paraglideVitePlugin({
-  project: './project.inlang',
-  outdir: './src/lib/paraglide',
-  strategy: ['url', 'localStorage', "preferredLanguage", 'baseLocale'],
-  urlPatterns: [
-    {
-      pattern: "/:path(.*)?",
-      localized: [
-        ["de", "/de/:path(.*)?"],
-        ["en", "/en/:path(.*)?"],
-      ],
-    },
-  ],
-})
+	project: './project.inlang',
+	outdir: './src/lib/paraglide',
+	strategy: ['url', 'localStorage', 'preferredLanguage', 'baseLocale'],
+	urlPatterns: [
+		{
+			pattern: '/:path(.*)?',
+			localized: [
+				['de', '/de/:path(.*)?'],
+				['en', '/en/:path(.*)?']
+			]
+		}
+	]
+});
 ```
 
 **Settings** (`project.inlang/settings.json`):
+
 ```json
 {
   "baseLocale": "de",
@@ -637,6 +650,7 @@ const href = localizeHref('/python/module', { locale: 'en' });
 ```
 
 **Content File Resolution**:
+
 1. Check URL for language (`/en/python/...`)
 2. Look for language-specific file (`.en.page`)
 3. Fall back to default file (`.page`)
@@ -647,22 +661,25 @@ const href = localizeHref('/python/module', { locale: 'en' });
 **Static Site Generation** via `@sveltejs/adapter-static`
 
 **Config** (`svelte.config.js`):
+
 ```javascript
 adapter: adapter({
-  pages: 'build',
-  assets: 'build',
-  fallback: '200.html',  // SPA fallback
-  precompress: true      // Brotli compression
-})
+	pages: 'build',
+	assets: 'build',
+	fallback: '200.html', // SPA fallback
+	precompress: true // Brotli compression
+});
 ```
 
 **Global Settings** (`src/routes/+layout.js`):
+
 ```javascript
 export const prerender = true;
 export const trailingSlash = 'always';
 ```
 
 **How it works**:
+
 1. SvelteKit crawls all routes starting from `/`
 2. Follows links in HTML to discover pages
 3. Executes `load` functions for each route
@@ -670,6 +687,7 @@ export const trailingSlash = 'always';
 5. Compresses with Brotli (`.br` files)
 
 **Output**:
+
 ```
 build/
 ├── python/
@@ -695,6 +713,7 @@ npm run dev
 ```
 
 **Steps**:
+
 1. `node prebuild/packStaticFolder/index.cjs` - Copy assets
 2. `node prebuild/generate-subpage-files.cjs` - Generate sitemap
 3. `vite dev` - Start dev server with HMR
@@ -706,6 +725,7 @@ npm run build
 ```
 
 **Steps**:
+
 1. Run pre-build scripts (same as dev)
 2. `vite build` - Build with SvelteKit
    - Compiles Svelte components
@@ -722,6 +742,7 @@ npm run deploy
 ```
 
 **Additional steps**:
+
 - Generates `sitemap.xml` via `super-sitemap`
 - Can deploy to Cloudflare Pages, Vercel, or static hosting
 
@@ -741,11 +762,12 @@ Global styles in `/src/scss/app.scss`:
 ```
 
 **Scoped Styles** in components:
+
 ```svelte
 <style lang="scss">
-.my-component {
-  // Component-specific styles
-}
+	.my-component {
+		// Component-specific styles
+	}
 </style>
 ```
 
@@ -763,12 +785,14 @@ Global styles in `/src/scss/app.scss`:
 ### Navigation
 
 **`DocsMenu.svelte`** - Sidebar navigation
+
 - Reads from generated sitemap
 - Shows categories and subpages
 - Highlights active page
 - Calculates prev/next pages
 
 **`Toc.svelte`** - Table of contents
+
 - Extracts headings from page
 - Smooth scroll to sections
 - Sticky positioning
@@ -776,12 +800,14 @@ Global styles in `/src/scss/app.scss`:
 ### Media
 
 **`img.svelte`** - Enhanced images
+
 - Responsive sizing
 - Lazy loading
 - PhotoSwipe lightbox
 - EXIF metadata display
 
 **`Video.svelte`** - Video player
+
 - Custom controls
 - Poster images
 - Multiple formats
@@ -789,10 +815,12 @@ Global styles in `/src/scss/app.scss`:
 ### Documentation
 
 **`Admonition.svelte`** - Callout boxes
+
 - Types: `note`, `tip`, `warning`, `danger`, `info`
 - Icon + styled container
 
 **`Steps.svelte` / `Step.svelte`** - Numbered steps
+
 - Sequential instructions
 - Visual numbering
 
@@ -803,17 +831,20 @@ Global styles in `/src/scss/app.scss`:
 ### Images
 
 **Markdown**:
+
 ```markdown
 ![Alt text](./image.jpg|w=800|h=600)
 ```
 
 **Processing**:
+
 1. `mdsvex-relative-images` plugin transforms to Vite import
 2. Vite's `imagetools` optimizes image
 3. `@sveltejs/enhanced-img` generates responsive versions
 4. Output includes WebP/AVIF formats, srcset
 
 **Options**:
+
 - `w=800` - Width
 - `h=600` - Height
 - Wildcard: `./images/*.jpg` - Import all
@@ -835,8 +866,9 @@ PDFs, ZIPs, HEX files, etc.:
 ```
 
 **Vite Config** allows these extensions:
+
 ```javascript
-assetsInclude: ['**/*.hex', '**/*.xml', '**/*.pdf', '**/*.uf2', '**/*.zip']
+assetsInclude: ['**/*.hex', '**/*.xml', '**/*.pdf', '**/*.uf2', '**/*.zip'];
 ```
 
 ---
@@ -858,6 +890,7 @@ assetsInclude: ['**/*.hex', '**/*.xml', '**/*.pdf', '**/*.uf2', '**/*.zip']
 ### Clean URLs
 
 Ordering prefixes are stripped:
+
 ```
 Folder: [..01]module
 URL:    /python/module/  (not /python/[...01]module/)
@@ -877,6 +910,7 @@ npm run preview  # Test production build locally
 ### Content Validation
 
 The pre-build scripts validate:
+
 - All `.page` files have valid frontmatter
 - Images referenced in content exist
 - No circular dependencies in templates
@@ -884,6 +918,7 @@ The pre-build scripts validate:
 ### Prerendering Errors
 
 If prerendering fails:
+
 1. Check browser console for errors
 2. Review `svelte.config.js` → `prerender.handleHttpError`
 3. Validate content files have `published: true`
@@ -930,19 +965,19 @@ If prerendering fails:
 
 ## 📚 Important Files Reference
 
-| File | Purpose |
-|------|---------|
-| `svelte.config.js` | SvelteKit + MDsveX configuration |
-| `vite.config.js` | Vite + plugin configuration |
-| `mdsvex.config.js` | MDsveX plugins + layout |
-| `src/routes/[...slugs]/+page.js` | Main content route loader |
-| `src/lib/scripts/pageLoader.js` | Content file resolution logic |
-| `src/sitemap.js` | Generated navigation structure |
-| `prebuild/generate-subpage-files.cjs` | Sitemap generator |
-| `prebuild/packStaticFolder/index.cjs` | Asset copying script |
-| `mdsvexplugins/*.js` | Custom Markdown processors |
-| `src/lib/templates/TemplateLoader.svelte` | Template system |
-| `package.json` | Build scripts + dependencies |
+| File                                      | Purpose                          |
+| ----------------------------------------- | -------------------------------- |
+| `svelte.config.js`                        | SvelteKit + MDsveX configuration |
+| `vite.config.js`                          | Vite + plugin configuration      |
+| `mdsvex.config.js`                        | MDsveX plugins + layout          |
+| `src/routes/[...slugs]/+page.js`          | Main content route loader        |
+| `src/lib/scripts/pageLoader.js`           | Content file resolution logic    |
+| `src/sitemap.js`                          | Generated navigation structure   |
+| `prebuild/generate-subpage-files.cjs`     | Sitemap generator                |
+| `prebuild/packStaticFolder/index.cjs`     | Asset copying script             |
+| `mdsvexplugins/*.js`                      | Custom Markdown processors       |
+| `src/lib/templates/TemplateLoader.svelte` | Template system                  |
+| `package.json`                            | Build scripts + dependencies     |
 
 ---
 
@@ -980,20 +1015,24 @@ If prerendering fails:
 ## 🎓 Learning Resources
 
 ### MDsveX
+
 - [MDsveX Docs](https://mdsvex.pngwn.io/)
 - [Remark Plugins](https://github.com/remarkjs/remark/blob/main/doc/plugins.md)
 - [Rehype Plugins](https://github.com/rehypejs/rehype/blob/main/doc/plugins.md)
 
 ### SvelteKit
+
 - [SvelteKit Docs](https://kit.svelte.dev/docs)
 - [Routing](https://kit.svelte.dev/docs/routing)
 - [Loading Data](https://kit.svelte.dev/docs/load)
 
 ### Vite
+
 - [Vite Docs](https://vitejs.dev/)
 - [import.meta.glob](https://vitejs.dev/guide/features.html#glob-import)
 
 ### Paraglide
+
 - [Paraglide Docs](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)
 
 ---
@@ -1001,11 +1040,13 @@ If prerendering fails:
 ## ⚡ Performance Optimizations
 
 ### Build Time
+
 - Pre-build scripts cache results when possible
 - Glob patterns optimized to exclude unnecessary files
 - MDsveX compilation is cached by Vite
 
 ### Runtime
+
 - Static pre-rendering eliminates server-side rendering
 - Brotli compression reduces bundle size
 - Image optimization with WebP/AVIF formats
@@ -1013,6 +1054,7 @@ If prerendering fails:
 - CSS extracted and minified
 
 ### Image Optimization
+
 - Responsive images with `srcset`
 - Lazy loading below fold
 - LQIP (Low Quality Image Placeholder) via enhanced-img
@@ -1023,11 +1065,13 @@ If prerendering fails:
 ## 🔐 Security Considerations
 
 ### Content Sanitization
+
 - Markdown is processed server-side (build time)
 - No user-generated content at runtime
 - CSP headers can be added via adapter configuration
 
 ### Dependencies
+
 - Regular updates via `npm update`
 - Security audits via `npm audit`
 - Locked versions in `package-lock.json`
@@ -1037,6 +1081,7 @@ If prerendering fails:
 ## 🌟 Best Practices
 
 ### Content Organization
+
 - ✅ Use semantic folder names
 - ✅ Co-locate assets with content
 - ✅ Use ordering prefixes sparingly
@@ -1045,6 +1090,7 @@ If prerendering fails:
 - ❌ Avoid spaces in filenames
 
 ### Development Workflow
+
 - ✅ Run pre-build scripts before testing
 - ✅ Test both dev and production builds
 - ✅ Validate across languages
@@ -1052,6 +1098,7 @@ If prerendering fails:
 - ❌ Don't edit generated files (`sitemap.js`, `static_autogenerated/`)
 
 ### Performance
+
 - ✅ Optimize images before adding to content
 - ✅ Use appropriate image formats
 - ✅ Lazy load below-fold content
@@ -1088,6 +1135,7 @@ If prerendering fails:
 ## 📞 Getting Help
 
 ### Debugging Checklist
+
 1. ✅ Pre-build scripts ran successfully?
 2. ✅ Console shows errors?
 3. ✅ Network tab shows 404s?
@@ -1119,6 +1167,7 @@ npm run check
 ## 🎉 Conclusion
 
 This architecture achieves a delicate balance:
+
 - **Content editors** work in familiar Markdown with co-located assets
 - **Developers** have full Svelte/SvelteKit power
 - **Build system** handles complexity transparently

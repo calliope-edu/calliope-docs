@@ -1,6 +1,6 @@
 <script context="module">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-		import SvelteLogo from '~icons/logos/svelte-icon';
+	import SvelteLogo from '~icons/logos/svelte-icon';
 
 	import Divider from '../../lib/components/elements/Divider.svelte';
 
@@ -9,7 +9,17 @@
 		component: Divider,
 		argTypes: {
 			color: {
-				options: ['calliope', 'rosa', 'blau', 'gruen', 'lila', 'gelb', 'apricot', 'grau', 'regenbogen'],
+				options: [
+					'calliope',
+					'rosa',
+					'blau',
+					'gruen',
+					'lila',
+					'gelb',
+					'apricot',
+					'grau',
+					'regenbogen'
+				],
 				control: { type: 'inline-radio' },
 				description: 'Color of the divider'
 			},

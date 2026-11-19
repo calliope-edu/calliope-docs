@@ -7,24 +7,26 @@ const path = require('path');
  * @returns {string[]} Array of language keys (e.g., ['de', 'en'])
  */
 function getLanguages() {
-  const storePath = path.join(__dirname, '../src/lib/scripts/store.js');
-  const storeContent = fs.readFileSync(storePath, 'utf-8');
-  
-  // Match the languagesMeta export
-  const languagesMetaMatch = storeContent.match(/export const languagesMeta = .*?\({([\s\S]*?)\}\)/);
-  
-  if (!languagesMetaMatch) {
-    throw new Error('Could not parse languagesMeta from store.js');
-  }
-  
-  // Extract language keys (e.g., "de", "en") from the object definition
-  const languageKeys = [...languagesMetaMatch[1].matchAll(/"([^"]+)":\s*{/g)].map(m => m[1]);
-  
-  if (languageKeys.length === 0) {
-    throw new Error('No languages found in languagesMeta from store.js');
-  }
-  
-  return languageKeys;
+	const storePath = path.join(__dirname, '../src/lib/scripts/store.js');
+	const storeContent = fs.readFileSync(storePath, 'utf-8');
+
+	// Match the languagesMeta export
+	const languagesMetaMatch = storeContent.match(
+		/export const languagesMeta = .*?\({([\s\S]*?)\}\)/
+	);
+
+	if (!languagesMetaMatch) {
+		throw new Error('Could not parse languagesMeta from store.js');
+	}
+
+	// Extract language keys (e.g., "de", "en") from the object definition
+	const languageKeys = [...languagesMetaMatch[1].matchAll(/"([^"]+)":\s*{/g)].map((m) => m[1]);
+
+	if (languageKeys.length === 0) {
+		throw new Error('No languages found in languagesMeta from store.js');
+	}
+
+	return languageKeys;
 }
 
 module.exports = getLanguages;

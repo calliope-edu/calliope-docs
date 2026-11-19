@@ -7,29 +7,21 @@
 		.replace(/\s/g, '-');
 
 	$: href = meta.slug ? `/${meta.slug}` : '#' + id;
-	$: formattedDate = new Date(meta.date).toDateString();
-
 </script>
 
-
 <main class="prose-base">
+	<h2 class="heading" class:large={!meta.slug} {id}>
+		<a {href}>
+			{meta.title}
+		</a>
+	</h2>
 
-		<h2 class="heading" class:large={!meta.slug} {id}>
-			<a {href}>
-				{meta.title}
-			</a>
-		</h2>
-
-	
-		<p>
-			<span class="author">{meta.author}</span>
-		</p>
-		
+	<p>
+		<span class="author">{meta.author}</span>
+	</p>
 
 	<slot />
-
 </main>
-
 
 <style>
 	h2 {
@@ -46,18 +38,17 @@
 		font-size: 2.2rem;
 	}
 
-
 	p {
-			margin: 0;
-			margin-bottom: calc(var(--spacing-unit) * 4);
-		  }
-		
-			.author {
-			font-weight: bold;
-				margin-right: calc(var(--spacing-unit) * 2);
-			}
-		
-			/* .date {
+		margin: 0;
+		margin-bottom: calc(var(--spacing-unit) * 4);
+	}
+
+	.author {
+		font-weight: bold;
+		margin-right: calc(var(--spacing-unit) * 2);
+	}
+
+	/* .date {
 				color: var(--color-text-secondary);
 			} */
 </style>

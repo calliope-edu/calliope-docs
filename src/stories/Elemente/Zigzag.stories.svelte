@@ -1,6 +1,5 @@
 <script context="module">
-    import { defineMeta } from '@storybook/addon-svelte-csf';
-		import SvelteLogo from '~icons/logos/svelte-icon';
+	import { defineMeta } from '@storybook/addon-svelte-csf';
 
 	import Zigzag from '../../lib/components/elements/Zigzag.svelte';
 
@@ -9,7 +8,17 @@
 		component: Zigzag,
 		argTypes: {
 			color: {
-				options: ['calliope', 'rosa', 'blau', 'gruen', 'lila', 'gelb', 'apricot', 'grau', 'regenbogen'],
+				options: [
+					'calliope',
+					'rosa',
+					'blau',
+					'gruen',
+					'lila',
+					'gelb',
+					'apricot',
+					'grau',
+					'regenbogen'
+				],
 				control: { type: 'inline-radio' },
 				description: 'Color of the zigzag pattern'
 			},

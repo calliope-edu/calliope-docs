@@ -17,12 +17,12 @@ let availTemplatesArray = {
 const TEMPLATES_SLUG = 'let availTemplatesArray = {}';
 // injects imports for autoloading components
 export default function autoImportComponents() {
-  return function transformer(tree) {
-      visit(tree, 'html', (node) => {        
-      if (node.value.search(TEMPLATES_SLUG) != -1) {
-          node.value = node.value.replace(TEMPLATES_SLUG, scripts)
-          // console.log(node.value);
-      }
-    });
-  };
+	return function transformer(tree) {
+		visit(tree, 'html', (node) => {
+			if (node.value.search(TEMPLATES_SLUG) != -1) {
+				node.value = node.value.replace(TEMPLATES_SLUG, scripts);
+				// console.log(node.value);
+			}
+		});
+	};
 }

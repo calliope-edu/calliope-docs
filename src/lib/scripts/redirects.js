@@ -30,11 +30,7 @@ export function resolveLegacyRedirect(slugs, { suffix = '', search = '' } = {}) 
 		return null;
 	}
 
-	const normalizedSearch = search
-		? search.startsWith('?')
-			? search
-			: `?${search}`
-		: '';
+	const normalizedSearch = search ? (search.startsWith('?') ? search : `?${search}`) : '';
 	const pathname = suffix
 		? `${localePrefix}/${targetPath}${suffix}`
 		: `${localePrefix}/${targetPath}/`;
