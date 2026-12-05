@@ -50,7 +50,7 @@
 		<div class="toggle-mobile-menu">
 			<Button
 				icon="menu"
-				fullWidth
+				size="l"
 				aria-expanded={menuVisible}
 				onclick={() => {
 					menuVisible = !menuVisible;
@@ -187,19 +187,12 @@
 
 	.toggle-mobile-menu {
 		display: none !important;
-		background-color: var(--color-grau, #333);
-		color: white;
 		position: fixed;
 		bottom: 1rem;
 		left: 1rem;
-		width: min-content;
-		border: 1px solid white;
-		width: 45% !important;
-		background: #fff;
-		border-radius: 6px;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		/* Beside the table of contents button, which takes the right half of the bottom edge. */
+		z-index: 101;
 		padding: 0.5rem;
-		width: 50%;
 
 		@media (max-width: 1024px) {
 			display: block !important;
