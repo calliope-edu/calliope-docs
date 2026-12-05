@@ -58,6 +58,9 @@
     "vite": "^5.4.14"
   },
   "dependencies": {
+    "@calliope-edu/ui": "github:calliope-edu/calliope-ui#57618fac83f4cb2761ac8399e52115c13f7d05dc",
+    "@fontsource-variable/roboto": "^5.3.0",
+    "@fontsource-variable/roboto-condensed": "^5.3.0",
     "@iconify/json": "^2.2.314",
     "@inlang/paraglide-js": "^2.0.12",
     "@rodneylab/sveltekit-components": "^3.0.2",

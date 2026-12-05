@@ -15,6 +15,8 @@
 	//   document.lazyloadInstance = new lazyload();
 	// }
 
+	// calliope-ui design tokens: --cui-* custom properties only, changes nothing visible.
+	import '@calliope-edu/ui/tokens.css';
 	import '../scss/app.scss';
 </script>
 
