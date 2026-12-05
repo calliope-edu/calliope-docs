@@ -19,8 +19,10 @@ function getLanguages() {
 		throw new Error('Could not parse languagesMeta from store.js');
 	}
 
-	// Extract language keys (e.g., "de", "en") from the object definition
-	const languageKeys = [...languagesMetaMatch[1].matchAll(/"([^"]+)":\s*{/g)].map((m) => m[1]);
+	// Extract the language keys (de, en; quoted or not) from the object definition
+	const languageKeys = [...languagesMetaMatch[1].matchAll(/^\s*["']?([\w-]+)["']?:\s*{/gm)].map(
+		(m) => m[1]
+	);
 
 	if (languageKeys.length === 0) {
 		throw new Error('No languages found in languagesMeta from store.js');
