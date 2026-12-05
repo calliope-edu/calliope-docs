@@ -1,0 +1,10 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"app_title": "Calliope Dokumentation",
+	"skip_to_content": "Zum Inhalt springen",
+	"language": "Sprache",
+	"board_version": "Board-Version",
+	"search_placeholder": "Suche …",
+	"menu_open": "Menü öffnen",
+	"menu_close": "Menü schließen"
+}

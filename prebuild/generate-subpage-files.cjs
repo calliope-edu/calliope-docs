@@ -8,6 +8,8 @@ const getLanguages = require('./getLanguages.cjs');
 const CONTENT_DIR = 'src/content';
 const OUTPUT_FILE = 'src/sitemap.js';
 const LANGUAGES = getLanguages(); // Load languages from store.js
+// Plain .page files are written in the base locale.
+const BASE_LOCALE = JSON.parse(fs.readFileSync('project.inlang/settings.json', 'utf-8')).baseLocale;
 
 // Helper function to get slug from file path
 function slugFromPath(filePath) {
@@ -34,6 +36,8 @@ function cleanFolderName(name) {
 function generateSitemap() {
 	// The structure we'll export
 	const sitemap = {};
+	// Locales with at least one page of their own (.en.page, …), besides the base locale.
+	const translatedLocales = new Set([BASE_LOCALE]);
 
 	// Get all directories with .page files
 	const contentDirs = new Set();
@@ -92,6 +96,7 @@ function generateSitemap() {
 
 				if (langSpecificFile) {
 					selectedFiles[basePath] = langSpecificFile;
+					translatedLocales.add(lang);
 				} else {
 					// Fall back to default file
 					const defaultFile = files.find((f) => !f.match(/\.(de|en)\.page$/));
@@ -228,6 +233,9 @@ function generateSitemap() {
 const sitemap = ${JSON.stringify(sitemap, null, 2)};
 
 export default sitemap;
+
+// Locales that have content of their own; a language switch only makes sense with two or more.
+export const contentLocales = ${JSON.stringify(LANGUAGES.filter((lang) => translatedLocales.has(lang)))};
 
 // Helper functions for accessing the sitemap
 export function getContentTypes(lang = 'de') {

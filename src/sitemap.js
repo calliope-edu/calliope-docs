@@ -1393,6 +1393,9 @@ const sitemap = {
 
 export default sitemap;
 
+// Locales that have content of their own; a language switch only makes sense with two or more.
+export const contentLocales = ["de"];
+
 // Helper functions for accessing the sitemap
 export function getContentTypes(lang = 'de') {
   return Object.keys(sitemap[lang] || {});
