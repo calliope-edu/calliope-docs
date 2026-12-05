@@ -6,5 +6,7 @@
 	"board_version": "Board-Version",
 	"search_placeholder": "Suche …",
 	"menu_open": "Menü öffnen",
-	"menu_close": "Menü schließen"
+	"menu_close": "Menü schließen",
+	"prev_page": "Vorherige Seite",
+	"next_page": "Nächste Seite"
 }

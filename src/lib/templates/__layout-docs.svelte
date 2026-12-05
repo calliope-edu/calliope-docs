@@ -1,4 +1,6 @@
 <script>
+	import { Card } from '@calliope-edu/ui';
+	import * as m from '$lib/paraglide/messages.js';
 	import DocsMenu from '$lib/components/menues/DocsMenu.svelte';
 	import Toc from '$lib/components/menues/Toc.svelte';
 	import Sticky from '$lib/components/Sticky.svelte';
@@ -68,57 +70,18 @@
 
 					<hr class="separator" />
 
-					<div class="next-prev-menu">
+					<nav class="next-prev-menu">
 						<div>
 							{#if prev}
-								<a data-sveltekit-prefetch class="nav-card prev-card" href="/{prev?.slug}/">
-									<div class="nav-icon">
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											height="20"
-											viewBox="0 0 24 24"
-											width="20"
-										>
-											<path d="M0 0h24v24H0V0z" fill="none" />
-											<path
-												d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"
-												fill="currentColor"
-											/>
-										</svg>
-									</div>
-									<div class="nav-content">
-										<div class="nav-label">Vorherige Seite</div>
-										<div class="nav-title">{prev.title}</div>
-									</div>
-								</a>
+								<Card eyebrow={m.prev_page()} title={prev.title} href="/{prev.slug}/" />
 							{/if}
 						</div>
-
-						<div>
+						<div class="next">
 							{#if next}
-								<a data-sveltekit-prefetch class="nav-card next-card" href="/{next?.slug}/">
-									<div class="nav-content">
-										<div class="nav-label">Nächste Seite</div>
-										<div class="nav-title">{next.title}</div>
-									</div>
-									<div class="nav-icon">
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											height="20"
-											viewBox="0 0 24 24"
-											width="20"
-										>
-											<path d="M0 0h24v24H0V0z" fill="none" />
-											<path
-												d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"
-												fill="currentColor"
-											/>
-										</svg>
-									</div>
-								</a>
+								<Card eyebrow={m.next_page()} title={next.title} href="/{next.slug}/" />
 							{/if}
 						</div>
-					</div>
+					</nav>
 
 					<a
 						href="https://github.com/calliope-edu/calliope-docs/edit/PRODUCTION{meta.filepath.startsWith(
@@ -281,70 +244,8 @@
 			flex: 1;
 		}
 
-		.nav-card {
-			display: flex;
-			align-items: center;
-			padding: 1rem 1.25rem;
-			background-color: white;
-			border-radius: 6px;
-			border: 1px solid #eaecef;
-			text-decoration: none;
-			color: inherit;
-			// width: 100%;
-			gap: 1rem;
-
-			&:hover {
-				border-color: var(--primary, #3b82f6);
-				background-color: rgba(59, 130, 246, 0.02);
-			}
-
-			&:focus {
-				outline: 2px solid var(--primary, #3b82f6);
-				outline-offset: 2px;
-			}
-		}
-
-		.nav-content {
-			flex: 1;
-		}
-
-		.nav-icon {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--primary, #3b82f6);
-			width: 36px;
-			height: 36px;
-			flex-shrink: 0;
-			border-radius: 4px;
-			background-color: rgba(59, 130, 246, 0.08);
-		}
-
-		.nav-label {
-			font-size: 0.85rem;
-			color: #64748b;
-			margin-bottom: 0.35rem;
-			font-weight: 500;
-		}
-
-		.nav-title {
-			font-weight: 600;
-			color: var(--headerColor, #1a202c);
-			line-height: 1.4;
-		}
-
-		.prev-card {
-			.nav-icon {
-				order: -1;
-			}
-		}
-
-		.next-card {
+		.next {
 			text-align: right;
-
-			.nav-content {
-				text-align: right;
-			}
 		}
 
 		@media (max-width: 768px) {
