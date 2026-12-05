@@ -1,168 +1,70 @@
 <script>
-	import IconExternalLink from '~icons/ri/external-link-line';
-	import IconDownloadLink from '~icons/ri/download-cloud-2-line';
+	// The content pages' <Button>, drawn by calliope-ui's Button. The props stay as they were so
+	// existing pages keep working.
+	import { Button } from '@calliope-edu/ui';
+	import { createEventDispatcher } from 'svelte';
+	import { browser } from '$app/environment';
 
-	export let text = ''; //
+	export let text = '';
 	export let link = undefined;
-	export let type = 'default'; // default | border
+	/** default = filled (primary), border = outlined (secondary). */
+	export let type = 'default';
+	/**
+	 * Kept for existing pages, no longer drawn: calliope-ui buttons are ink, colour marks status
+	 * and products only (DESIGN.md of calliope-ui).
+	 */
+	// eslint-disable-next-line no-unused-vars
 	export let color = 'grau';
-	export let download = false; // set download name
+	/** Name for the downloaded file; a link to a file downloads by itself. */
+	export let download = false;
+	/** Kept for existing pages; calliope-ui buttons have one corner radius. */
+	// eslint-disable-next-line no-unused-vars
 	export let rounded = 'full';
-	$: roundedClass = rounded == '' || rounded == 'rounded' ? 'rounded' : `rounded-${rounded}`;
 
-	let a = false;
+	const dispatch = createEventDispatcher();
+
 	$: linkParts = link?.split('/').length ?? 0;
 	$: fileName = link?.split('/').pop() ?? '';
+	$: isInternal = !/^(https?:)?\/\//.test(link ?? '') || (browser && sameHost(link));
+	$: isDownload = fileName.indexOf('.') > -1 && !(!isInternal && linkParts <= 3);
+	$: downloadName = download ? download : isDownload ? fileName : undefined;
+	$: variant = type === 'border' ? 'secondary' : 'primary';
+	$: iconEnd = isDownload ? 'download' : !isInternal ? 'external-link' : undefined;
 
-	$: downloadName = download ? download : isDownload ? fileName : null;
-	$: isInternal = a ? a?.host == window.location.host : link?.startsWith('http') ? false : true;
-	$: isDownload = fileName.indexOf('.') > -1 && !(!isInternal && linkParts <= 3) ? true : false;
-	$: target = isInternal ? null : '_blank';
-	$: iconCount = (!isInternal ? 1 : 0) + (isDownload ? 1 : 0);
-	$: relExternal = isDownload || !isInternal ? 'external' : undefined;
-</script>
-
-<a
-	on:click
-	style="--color: var(--color-{color});"
-	class:default={type == 'default'}
-	class:border={type == 'border'}
-	class:rainbow={color == 'regenbogen'}
-	href={link}
-	bind:this={a}
-	{target}
-	download={downloadName}
-	rel={relExternal}
-	class="button-container icons-{iconCount} {roundedClass}"
->
-	<div class="container">
-		<span class="text">
-			<slot>
-				{text}
-			</slot>
-		</span>
-
-		{#if !isInternal && link !== undefined}
-			<div class="icon">
-				<IconExternalLink />
-			</div>
-		{/if}
-		{#if isDownload}
-			<div class="icon">
-				<IconDownloadLink />
-			</div>
-		{/if}
-	</div>
-</a>
-
-<style lang="scss">
-	/* Calliope */
-	.button-container {
-		cursor: pointer;
-		box-sizing: border-box;
-		display: inline-block;
-		// margin-left: 0.25rem;
-		margin-right: 0.25rem;
-		margin-bottom: 0.5rem;
-		font-family: Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-		font-weight: 700;
-		text-align: center;
-		text-decoration: none;
-		text-transform: uppercase;
-		border: 4px solid var(--color);
-		border-radius: 9999px;
-
-		&.default {
-			background-color: var(--color);
-			color: #fff;
-			&:hover {
-				opacity: 0.7;
-			}
-		}
-
-		&.border {
-			background-color: #fff;
-			color: var(--color);
-			&:hover {
-				background-color: var(--color);
-				color: #fff;
-			}
-			&.active {
-				background-color: var(--color);
-				color: #fff;
-			}
-		}
-
-		.container {
-			display: flex;
-			padding-top: 0.25rem;
-			padding-bottom: 0.25rem;
-			padding-left: 1.5rem;
-			padding-right: 1.5rem;
-			align-items: center;
-
-			.icon {
-				padding-left: 0.75rem;
-				display: flex;
-			}
+	function sameHost(href) {
+		try {
+			return new URL(href, window.location.href).host === window.location.host;
+		} catch {
+			return false;
 		}
 	}
+</script>
 
-	.rainbow {
-		color: #ffffff;
-		background-origin: border-box;
-		background-clip: content-box, border-box;
-		border-color: transparent;
+<span class="docs-button">
+	{#if link !== undefined}
+		<Button
+			{variant}
+			{iconEnd}
+			href={link}
+			download={downloadName}
+			target={isInternal ? undefined : '_blank'}
+			rel={isDownload || !isInternal ? 'external noopener' : undefined}
+			onclick={(e) => dispatch('click', e)}
+		>
+			<slot>{text}</slot>
+		</Button>
+	{:else}
+		<Button {variant} onclick={(e) => dispatch('click', e)}>
+			<slot>{text}</slot>
+		</Button>
+	{/if}
+</span>
 
-		&.default {
-			background-image:
-				linear-gradient(transparent, transparent),
-				linear-gradient(315deg, #f7c425 10%, #e6007e 30%, #6476fd 60%, #3fc863 95%);
-		}
-
-		&.border {
-			background-color: #ffffff;
-			background-image:
-				linear-gradient(white, white),
-				linear-gradient(315deg, #f7c425 10%, #e6007e 30%, #6476fd 60%, #3fc863 95%);
-
-			.icon:last-child {
-				color: #f7c425;
-			}
-
-			.icon:nth-last-child(2) {
-				color: #e6007e;
-			}
-
-			&:hover {
-				color: #ffffff;
-				background-image:
-					linear-gradient(transparent, transparent),
-					linear-gradient(315deg, #f7c425 10%, #e6007e 30%, #6476fd 60%, #3fc863 95%);
-
-				.icon {
-					color: white;
-				}
-			}
-
-			.text {
-				background-image: linear-gradient(
-					315deg,
-					#f7c425 0%,
-					#e6007e 30%,
-					#6476fd 60%,
-					#3fc863 110%
-				);
-				color: transparent;
-				background-clip: text;
-			}
-
-			&.icons-1 .text {
-				background-image: linear-gradient(315deg, #e6007e 0%, #6476fd 50%, #3fc863 110%);
-			}
-			&.icons-2 .text {
-				background-image: linear-gradient(315deg, #6476fd 0%, #3fc863 110%);
-			}
-		}
+<style>
+	.docs-button {
+		display: inline-flex;
+		margin-right: var(--cui-space-1);
+		margin-bottom: var(--cui-space-2);
+		vertical-align: middle;
 	}
 </style>

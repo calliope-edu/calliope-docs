@@ -8,5 +8,9 @@
 	"menu_open": "Open menu",
 	"menu_close": "Close menu",
 	"prev_page": "Previous page",
-	"next_page": "Next page"
+	"next_page": "Next page",
+	"docs_menu": "Menu",
+	"edit_on_github": "Edit on GitHub",
+	"on_this_page": "On this page",
+	"close": "Close"
 }
