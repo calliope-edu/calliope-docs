@@ -2,6 +2,11 @@
 <html>
 	<head>
 		<meta charset="utf-8" />
+		<!-- calliope-ui layer order, fixed before any stylesheet: component CSS may load before
+		     styles.css and would otherwise put calliope.components below calliope.base. -->
+		<style>
+			@layer calliope.tokens, calliope.base, calliope.components;
+		</style>
 
 		<link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<link rel="icon" type="image/png" sizes="32x32" href="%sveltekit.assets%/favicon-32x32.png" />
