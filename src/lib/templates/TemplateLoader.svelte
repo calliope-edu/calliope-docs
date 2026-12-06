@@ -33,7 +33,18 @@
 	}
 </script>
 
-<PageHead title={meta.title} description={meta.description} />
+<!-- Only the outermost loader emits head tags. svelte:self recurses once per template level
+     below, and a PageHead there would repeat title, canonical and hreflang once per level. -->
+{#if depth === 0}
+	<PageHead
+		title={meta.title}
+		seotitle={meta.seotitle}
+		description={meta.description}
+		tags={meta.tags}
+		pageLocales={meta.pageLocales}
+		contentLocale={meta.contentLocale}
+	/>
+{/if}
 
 {#if depth < templatesArray.length}
 	{#if TemplateComponent != undefined}

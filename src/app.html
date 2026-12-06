@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="%lang%">
 	<head>
 		<meta charset="utf-8" />
 		<!-- calliope-ui layer order, fixed before any stylesheet: component CSS may load before
@@ -13,12 +13,12 @@
 		<link rel="icon" type="image/png" sizes="16x16" href="%sveltekit.assets%/favicon-16x16.png" />
 		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
 		<link rel="stylesheet" href="%sveltekit.assets%/fonts/fonts.css" />
-		<meta name="viewport" content="width=device-width" />
+		<!-- viewport-fit=cover: the docs' bottom bar keeps clear of the home indicator via
+		     env(safe-area-inset-bottom). -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
-
-		<script src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@1/dist/cdn/docsearch.min.js"></script>
 	</body>
 </html>
