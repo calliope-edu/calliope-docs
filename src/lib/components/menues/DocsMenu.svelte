@@ -50,6 +50,9 @@
 		categories.flatMap((cat) => [cat, ...flatten(cat.slug, getLocale())])
 	);
 
+	// A menu without any second level (python) is one list of pages, not a stack of titles.
+	const isFlat = $derived(allPagesFlat.length === categories.length);
+
 	const activePath = $derived(active.replace(/^\/?((de|en)\/)?/, '').replace(/\/$/, ''));
 	const currentIndex = $derived(allPagesFlat.findIndex((x) => x.slug === activePath));
 
@@ -63,14 +66,28 @@
 </script>
 
 <nav class="docs-nav" aria-label={label}>
-	{#each categories as item (item.slug)}
-		<DocsMenuItem {item} {activePath} />
-	{/each}
+	{#if isFlat}
+		<ul class="flat">
+			{#each categories as item (item.slug)}
+				<DocsMenuItem {item} {activePath} depth={1} />
+			{/each}
+		</ul>
+	{:else}
+		{#each categories as item (item.slug)}
+			<DocsMenuItem {item} {activePath} />
+		{/each}
+	{/if}
 </nav>
 
 <style lang="scss">
 	.docs-nav {
 		width: 100%;
 		font-size: 0.9375rem;
+	}
+
+	.flat {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 </style>
