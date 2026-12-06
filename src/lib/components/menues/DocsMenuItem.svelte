@@ -1,138 +1,230 @@
 <script>
-	import { languagesMeta } from '$lib/scripts/store.js';
-	import { getLocale } from '$lib/paraglide/runtime';
+	import { Icon } from '@calliope-edu/ui';
+	import { getSubpages } from '$lib/../sitemap.js';
+	import * as m from '$lib/paraglide/messages.js';
+	import { getLocale, localizeHref } from '$lib/paraglide/runtime';
+	import DocsMenuItem from './DocsMenuItem.svelte';
 
-	export let item;
-	export let active;
+	/**
+	 * @typedef {{ slug: string, title: string, subpages?: Page[] }} Page
+	 * @typedef {Object} Props
+	 * @property {Page} item
+	 * @property {string} activePath The current page's slug, without language and slashes.
+	 * @property {number} [depth] 0 = a top-level category, shown as a section title.
+	 */
 
-	let regex = new RegExp(`^/?(${languagesMeta[getLocale()].path})?${item.slug}(/.*)?$`);
-	$: isActive = regex.test(active);
+	/** @type {Props} */
+	let { item, activePath, depth = 0 } = $props();
+
+	// The sitemap stores each path's own `subpages`, but a subpage ENTRY only carries its
+	// frontmatter, so the next level is looked up by slug. Without this a tree deeper than two
+	// levels renders its leaves nowhere.
+	const children = $derived(
+		item.subpages && item.subpages.length > 0 ? item.subpages : getSubpages(item.slug, getLocale())
+	);
+	const hasChildren = $derived(children.length > 0);
+
+	// isActive: this entry or one of its descendants is the current page.
+	// isCurrent: this entry is the current page.
+	const isCurrent = $derived(activePath === item.slug);
+	const isActive = $derived(isCurrent || activePath.startsWith(item.slug + '/'));
+
+	// Groups start collapsed, except the one holding the current page. Opening one by hand
+	// survives navigation; landing inside a closed group opens it.
+	let open = $state(false);
+	$effect.pre(() => {
+		if (isActive) open = true;
+	});
+
+	const href = $derived(localizeHref(`/${item.slug}/`));
 </script>
 
-<div class="item category-item" class:has-active-children={isActive}>
-	<a
-		class="header"
-		href="/{item.slug}/"
-		on:click={() => {
-			active = '/' + item.slug;
-		}}
-		class:active={isActive}
-		aria-current={isActive ? 'page' : undefined}
-	>
-		{item.title}
-	</a>
-	{#if item.subpages && item.subpages.length > 0}
-		<div class="menu">
-			{#each item.subpages as page}
-				{@const regexSub = new RegExp(
-					`^/?(${languagesMeta[getLocale()].path})?${page.slug}(/.*)?$`
-				)}
-				{@const isSubActive = regexSub.test(active)}
-				<a
-					data-sveltekit-prefetch
-					href="/{page.slug}/"
-					class="item subpage-link"
-					class:active={isSubActive}
-					aria-current={isSubActive ? 'page' : undefined}
-					on:click={() => {
-						active = '/' + page.slug;
-					}}
+{#if depth === 0}
+	<div class="nav-section">
+		<a
+			class="section-title"
+			{href}
+			class:current={isCurrent}
+			aria-current={isCurrent ? 'page' : undefined}
+		>
+			{item.title}
+		</a>
+		{#if hasChildren}
+			<ul>
+				{#each children as child (child.slug)}
+					<DocsMenuItem item={child} {activePath} depth={depth + 1} />
+				{/each}
+			</ul>
+		{/if}
+	</div>
+{:else}
+	<li>
+		<div class="row">
+			<a
+				{href}
+				class="link"
+				class:group-link={hasChildren}
+				class:ancestor={isActive && !isCurrent}
+				class:current={isCurrent}
+				aria-current={isCurrent ? 'page' : undefined}
+			>
+				{item.title}
+			</a>
+			{#if hasChildren}
+				<button
+					type="button"
+					class="toggle"
+					class:open
+					aria-expanded={open}
+					aria-label="{item.title}: {open ? m.docs_collapse() : m.docs_expand()}"
+					onclick={() => (open = !open)}
 				>
-					{page.title}
-				</a>
-			{/each}
+					<Icon name="chevron-right" size="s" />
+				</button>
+			{/if}
 		</div>
-	{/if}
-</div>
+		{#if hasChildren && open}
+			<ul class="nested">
+				{#each children as child (child.slug)}
+					<DocsMenuItem item={child} {activePath} depth={depth + 1} />
+				{/each}
+			</ul>
+		{/if}
+	</li>
+{/if}
 
 <style lang="scss">
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	li {
+		margin: 0;
+		line-height: 1.3;
+	}
+
 	a {
 		text-decoration: none;
-		color: var(--bodyTextColor);
 
 		&:focus-visible {
-			outline: 1px solid var(--primary);
-			outline-offset: 2px;
-		}
-	}
-	.category-item {
-		margin-bottom: 1rem;
-
-		&.has-active-children {
-			// Highlight the parent category when a child is active
-			background-color: rgba(255, 106, 62, 0.05);
+			outline: var(--cui-border-width-focus) solid var(--cui-focus-ring);
+			outline-offset: -2px;
 		}
 	}
 
-	.header {
+	.nav-section + :global(.nav-section) {
+		margin-top: var(--cui-space-6);
+	}
+
+	/* Category: a title for the block below it, still a link to its overview page. */
+	.section-title {
 		display: block;
-		color: var(--bodyTextColor);
-		padding: 0.6rem 0;
-		font-weight: 700;
-		font-size: 1em;
-
-		&.active {
-			color: var(--primary) !important;
-			font-weight: 600;
-		}
-
-		@media (max-width: 1024px) {
-			padding: 0.8rem 0;
-			font-size: 1.05em;
-		}
-	}
-
-	.item {
-		color: var(--bodyTextColor) !important;
-		border-radius: 0 !important;
-		font-size: 0.95em;
+		padding: var(--cui-space-1) var(--cui-space-2);
+		margin-bottom: var(--cui-space-1);
+		font-size: 0.875rem;
+		font-weight: var(--cui-font-weight-bold);
+		color: var(--cui-text-default);
+		border-radius: var(--cui-radius-md);
 
 		&:hover {
-			color: var(--headerColor) !important;
-			background-color: rgba(255, 106, 62, 0.03);
+			background-color: var(--cui-action-hover);
 		}
 
-		&.active {
-			color: var(--primary) !important;
+		&.current {
+			background-color: var(--cui-surface-subtle);
+			box-shadow: inset 3px 0 0 var(--cui-accent-line);
 		}
 	}
 
-	.menu {
-		margin: 0 !important;
-		margin-top: 0.5rem !important;
-		margin-bottom: 0.75rem !important;
+	.row {
+		display: flex;
+		align-items: stretch;
+		gap: 2px;
 	}
 
-	.menu .item {
+	.link {
+		flex: 1 1 auto;
+		min-width: 0;
 		display: block;
-		border-radius: 0;
-		border-left: 1px solid #eee;
-		padding: 0.5rem 0 0.5rem 1rem;
-		margin-left: 0.25rem;
-		line-height: 1.3;
+		padding: 0.375rem var(--cui-space-2);
+		color: var(--cui-text-muted);
+		border-radius: var(--cui-radius-md);
 		transition:
-			border-color 0.2s ease,
-			background-color 0.2s ease;
+			background-color var(--cui-duration-fast) var(--cui-easing-standard),
+			color var(--cui-duration-fast) var(--cui-easing-standard);
+
+		&:hover {
+			color: var(--cui-text-default);
+			background-color: var(--cui-action-hover);
+		}
+
+		&.group-link,
+		&.ancestor {
+			color: var(--cui-text-default);
+			font-weight: var(--cui-font-weight-medium);
+		}
+
+		&.current {
+			color: var(--cui-text-default);
+			font-weight: var(--cui-font-weight-semibold);
+			background-color: var(--cui-surface-subtle);
+			box-shadow: inset 3px 0 0 var(--cui-accent-line);
+		}
 
 		@media (max-width: 1024px) {
-			padding: 0.7rem 0 0.7rem 1rem;
-			margin-left: 0.5rem;
-		}
-
-		&.active {
-			border-radius: 0;
-			border-left: 2px solid var(--primary);
-			font-weight: 500;
-			padding-left: calc(1rem - 1px); /* Adjust for thicker border */
+			padding-top: 0.625rem;
+			padding-bottom: 0.625rem;
 		}
 	}
 
-	.subpage-link {
-		text-decoration: none;
+	.toggle {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.75rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--cui-radius-md);
+		background: none;
+		color: var(--cui-text-muted);
+		cursor: pointer;
+
+		:global(svg) {
+			transition: transform var(--cui-duration-base) var(--cui-easing-standard);
+		}
+
+		&.open :global(svg) {
+			transform: rotate(90deg);
+		}
+
+		&:hover {
+			color: var(--cui-text-default);
+			background-color: var(--cui-action-hover);
+		}
 
 		&:focus-visible {
-			outline: 2px solid var(--primary);
-			outline-offset: 2px;
+			outline: var(--cui-border-width-focus) solid var(--cui-focus-ring);
+			outline-offset: -2px;
+		}
+
+		@media (max-width: 1024px) {
+			width: 2.75rem;
+		}
+	}
+
+	/* The pages of a group: one hairline marks the level. */
+	.nested {
+		margin: 0.125rem 0 0.375rem 0.75rem;
+		padding-left: 0.375rem;
+		border-left: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.toggle :global(svg) {
+			transition: none;
 		}
 	}
 </style>
