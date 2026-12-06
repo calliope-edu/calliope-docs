@@ -121,11 +121,15 @@ $outside-ui: ':where(:not([class*="cui-"] *))';
 		font-weight: 700;
 	}
 
-	/* A heading straight after the page header or another heading needs no rule. */
+	/* A heading straight after the page header, another heading or a rule (---) needs no rule. */
 	> h2:first-child,
-	:where(h2, h3) + h2 {
+	:where(h2, h3, hr) + h2 {
 		border-top: 0;
 		padding-top: 0;
+	}
+
+	hr + h2 {
+		margin-top: 0;
 	}
 
 	:where(p, li, td, th, dd, blockquote) a#{$outside-ui} {
