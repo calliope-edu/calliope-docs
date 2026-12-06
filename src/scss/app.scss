@@ -8,7 +8,7 @@
 }
 
 body {
-	font-family: 'Roboto', sans-serif;
+	font-family: var(--cui-font-family-sans);
 	margin: 0;
 	padding: 0;
 }
@@ -41,6 +41,10 @@ table thead {
 	background-color: #f9fafb;
 }
 
+// Prose rules stop at calliope-ui components (classes cui-*), which bring their own type.
+// :where() keeps the specificity as it was.
+$outside-ui: ':where(:not([class*="cui-"] *))';
+
 /* =========================
    Documentation typography
    Improve readability for long text / docs pages (applies to .docs-center and .prose)
@@ -62,8 +66,8 @@ table thead {
 	margin: auto;
 }
 
-.docs-center main p,
-.prose p {
+.docs-center main p#{$outside-ui},
+.prose p#{$outside-ui} {
 	margin: 0 0 1.15rem 0;
 	font-size: 1rem;
 	color: #334155; /* neutral reading color */
@@ -71,8 +75,8 @@ table thead {
 	letter-spacing: -0.01em;
 }
 
-.docs-center main :where(h1, h2, h3, h4, h5, h6),
-.prose :where(h1, h2, h3, h4, h5, h6) {
+.docs-center main :where(h1, h2, h3, h4, h5, h6)#{$outside-ui},
+.prose :where(h1, h2, h3, h4, h5, h6)#{$outside-ui} {
 	margin-top: 1.6rem;
 	margin-bottom: 0.6rem;
 	line-height: 1.25;
@@ -81,33 +85,33 @@ table thead {
 	letter-spacing: -0.02em;
 }
 
-.docs-center main h1,
-.prose h1 {
+.docs-center main h1#{$outside-ui},
+.prose h1#{$outside-ui} {
 	font-size: 2rem;
 }
-.docs-center main h2,
-.prose h2 {
+.docs-center main h2#{$outside-ui},
+.prose h2#{$outside-ui} {
 	font-size: 1.5rem;
 }
-.docs-center main h3,
-.prose h3 {
+.docs-center main h3#{$outside-ui},
+.prose h3#{$outside-ui} {
 	font-size: 1.25rem;
 }
-.docs-center main h4,
-.prose h4 {
+.docs-center main h4#{$outside-ui},
+.prose h4#{$outside-ui} {
 	font-size: 1.05rem;
 }
 
-.docs-center main ul,
-.prose ul,
-.docs-center main ol,
-.prose ol {
+.docs-center main ul#{$outside-ui},
+.prose ul#{$outside-ui},
+.docs-center main ol#{$outside-ui},
+.prose ol#{$outside-ui} {
 	margin: 0.6rem 0 1rem 1.25rem;
 	padding: 0;
 }
 
-.docs-center main blockquote,
-.prose blockquote {
+.docs-center main blockquote#{$outside-ui},
+.prose blockquote#{$outside-ui} {
 	margin: 1rem 0;
 	padding: 0.9rem 1rem;
 	border-left: 4px solid var(--primary, #3b82f6);
@@ -118,8 +122,8 @@ table thead {
 }
 
 /* inline code styling for readability */
-.docs-center main code,
-.prose code {
+.docs-center main code#{$outside-ui},
+.prose code#{$outside-ui} {
 	font-family: 'Fira Code', Consolas, 'Courier New', monospace;
 	background: #f3f4f6;
 	color: #0b1220;
@@ -129,22 +133,22 @@ table thead {
 	border: 1px solid rgba(15, 23, 36, 0.04);
 }
 
-.docs-center main pre,
-.prose pre {
+.docs-center main pre#{$outside-ui},
+.prose pre#{$outside-ui} {
 	font-family: 'Fira Code', Consolas, Courier, monospace;
 	font-size: 0.92rem;
 	border-radius: 8px;
 	overflow: auto;
 }
 
-.docs-center main img,
-.prose img {
+.docs-center main img#{$outside-ui},
+.prose img#{$outside-ui} {
 	border-radius: 6px;
 	box-shadow: 0 4px 18px rgba(15, 23, 36, 0.06);
 }
 
-.docs-center main small,
-.prose small {
+.docs-center main small#{$outside-ui},
+.prose small#{$outside-ui} {
 	color: #64748b;
 	font-size: 0.92em;
 }

@@ -6,6 +6,13 @@
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
 	import { blur } from 'svelte/transition';
+	import { Button, IconButton } from '@calliope-edu/ui';
+
+	function toggle(event: MouseEvent) {
+		event.preventDefault();
+		event.stopPropagation();
+		open = !open;
+	}
 
 	export let headingSelector = `main :where(h1, h2, h3, h4):not(.toc-exclude)`;
 	export let getHeadingTitles = (node: HTMLHeadingElement): string => node.innerText;
@@ -14,7 +21,7 @@
 	export let activeHeading: HTMLHeadingElement | null = null;
 	export let open = false;
 	export let title = ``;
-	export let openButtonLabel = `Inhaltsverzeichnis dieser Seite`;
+	export let closeButtonLabel = 'Schließen';
 	export let breakpoint = 1000;
 	export let flashClickedHeadingsFor = 1500;
 	export let keepActiveTocItemInView = true;
@@ -131,23 +138,15 @@
 				</div>
 			</div>
 			{#if !desktop}
-				<button
-					on:click|preventDefault|stopPropagation={() => (open = !open)}
-					aria-label="Close table of contents"
-					class="toc-close-btn"
-				>
-					<span>×</span>
-				</button>
+				<span class="toc-close-btn">
+					<IconButton icon="close" size="s" label={closeButtonLabel} onclick={toggle} />
+				</span>
 			{/if}
 		{/if}
 		{#if !desktop}
-			<button
-				on:click|preventDefault|stopPropagation={() => (open = !open)}
-				aria-label={openButtonLabel}
-				class="toc-open-btn"
-			>
+			<Button fullWidth size="l" aria-expanded={open} onclick={toggle}>
 				{title || 'Table of Contents'}
-			</button>
+			</Button>
 		{/if}
 	</aside>
 {/if}
@@ -242,6 +241,20 @@
 		// max-width: 85vw;
 		max-width: 50vw;
 		z-index: 100;
+	}
+
+	:where(aside.toc.mobile > div) {
+		border-radius: 6px;
+		// box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		background-color: white;
+		overflow: auto;
+		max-height: 80vh;
+	}
+
+	.toc-close-btn {
+		position: absolute;
+		top: var(--cui-space-1);
+		right: var(--cui-space-1);
 	}
 
 	:where(aside.toc.mobile > div) {

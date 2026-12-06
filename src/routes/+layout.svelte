@@ -15,8 +15,11 @@
 	//   document.lazyloadInstance = new lazyload();
 	// }
 
-	// calliope-ui design tokens: --cui-* custom properties only, changes nothing visible.
-	import '@calliope-edu/ui/tokens.css';
+	// calliope-ui: tokens (--cui-*) and base styles (page colours, font, focus ring).
+	import '@calliope-edu/ui/styles.css';
+	// Roboto for text, Roboto Condensed for headings and button labels of calliope-ui components.
+	import '@fontsource-variable/roboto';
+	import '@fontsource-variable/roboto-condensed';
 	import '../scss/app.scss';
 </script>
 
@@ -27,7 +30,7 @@
 <div class="page">
 	<PageHeader />
 
-	<div class="page-content">
+	<div class="page-content" id="content">
 		{#key getLocale()}
 			{@render children()}
 		{/key}

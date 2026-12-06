@@ -1,4 +1,6 @@
 <script>
+	import { Button, Card } from '@calliope-edu/ui';
+	import * as m from '$lib/paraglide/messages.js';
 	import DocsMenu from '$lib/components/menues/DocsMenu.svelte';
 	import Toc from '$lib/components/menues/Toc.svelte';
 	import Sticky from '$lib/components/Sticky.svelte';
@@ -11,6 +13,10 @@
 	$: menu = meta.docMenu ?? 'tech';
 	$: docTitle = meta.docTitle ?? '';
 	$: title = meta.title ?? '';
+	$: editUrl =
+		'https://github.com/calliope-edu/calliope-docs/edit/PRODUCTION' +
+		(meta.filepath.startsWith('/') ? '' : '/') +
+		meta.filepath.split('/').map(encodeURIComponent).join('/');
 
 	let headingSelector = 'main :where(h2, h3):not(.toc-exclude)';
 	let breakpoint = 1280;
@@ -42,11 +48,13 @@
 			</aside>
 		</Sticky>
 		<div class="toggle-mobile-menu">
-			<button
-				on:click={() => {
+			<Button
+				icon="menu"
+				size="l"
+				aria-expanded={menuVisible}
+				onclick={() => {
 					menuVisible = !menuVisible;
-				}}
-				class="toggle-button">Menü</button
+				}}>{m.docs_menu()}</Button
 			>
 		</div>
 	</div>
@@ -68,81 +76,38 @@
 
 					<hr class="separator" />
 
-					<div class="next-prev-menu">
+					<nav class="next-prev-menu">
 						<div>
 							{#if prev}
-								<a data-sveltekit-prefetch class="nav-card prev-card" href="/{prev?.slug}/">
-									<div class="nav-icon">
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											height="20"
-											viewBox="0 0 24 24"
-											width="20"
-										>
-											<path d="M0 0h24v24H0V0z" fill="none" />
-											<path
-												d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"
-												fill="currentColor"
-											/>
-										</svg>
-									</div>
-									<div class="nav-content">
-										<div class="nav-label">Vorherige Seite</div>
-										<div class="nav-title">{prev.title}</div>
-									</div>
-								</a>
+								<Card eyebrow={m.prev_page()} title={prev.title} href="/{prev.slug}/" />
 							{/if}
 						</div>
-
-						<div>
+						<div class="next">
 							{#if next}
-								<a data-sveltekit-prefetch class="nav-card next-card" href="/{next?.slug}/">
-									<div class="nav-content">
-										<div class="nav-label">Nächste Seite</div>
-										<div class="nav-title">{next.title}</div>
-									</div>
-									<div class="nav-icon">
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											height="20"
-											viewBox="0 0 24 24"
-											width="20"
-										>
-											<path d="M0 0h24v24H0V0z" fill="none" />
-											<path
-												d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"
-												fill="currentColor"
-											/>
-										</svg>
-									</div>
-								</a>
+								<Card eyebrow={m.next_page()} title={next.title} href="/{next.slug}/" />
 							{/if}
 						</div>
-					</div>
+					</nav>
 
-					<a
-						href="https://github.com/calliope-edu/calliope-docs/edit/PRODUCTION{meta.filepath.startsWith(
-							'/'
-						)
-							? ''
-							: '/'}{meta.filepath.split('/').map(encodeURIComponent).join('/')}"
-						target="_blank"
-						class="edit-link"
-					>
-						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-							><!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path
-								fill="currentColor"
-								d="M6 22q-.825 0-1.412-.587T4 20V4q0-.825.588-1.412T6 2h8l6 6v3q-.575.125-1.075.4t-.925.7l-6 5.975V22zm8 0v-3.075l5.525-5.5q.225-.225.5-.325t.55-.1q.3 0 .575.113t.5.337l.925.925q.2.225.313.5t.112.55t-.1.563t-.325.512l-5.5 5.5zm6.575-5.6l.925-.975l-.925-.925l-.95.95zM13 9h5l-5-5l5 5l-5-5z"
-							/></svg
+					<div class="edit-link">
+						<Button
+							variant="ghost"
+							size="s"
+							icon="edit"
+							href={editUrl}
+							target="_blank"
+							rel="noopener"
 						>
-						Auf Github Bearbeiten
-					</a>
+							{m.edit_on_github()}
+						</Button>
+					</div>
 				</div>
 
 				<div class="toc-menu-container">
 					<Sticky top={100}>
 						<Toc
-							title="Auf dieser Seite"
+							title={m.on_this_page()}
+							closeButtonLabel={m.close()}
 							{headingSelector}
 							{breakpoint}
 							{hide}
@@ -222,38 +187,12 @@
 
 	.toggle-mobile-menu {
 		display: none !important;
-		background-color: var(--color-grau, #333);
-		color: white;
 		position: fixed;
 		bottom: 1rem;
 		left: 1rem;
-		width: min-content;
-		border: 1px solid white;
-		width: 45% !important;
-		background: #fff;
-		border-radius: 6px;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		/* Beside the table of contents button, which takes the right half of the bottom edge. */
+		z-index: 101;
 		padding: 0.5rem;
-		width: 50%;
-
-		.toggle-button {
-			display: block;
-			width: 100%;
-			margin-left: auto;
-			padding: 1rem;
-			background-color: var(--primary, #333);
-			color: white;
-			border: none;
-			border-radius: 6px;
-			font-size: 0.875rem;
-			cursor: pointer;
-			transition: transform 0.2s ease;
-			text-align: center;
-
-			&:hover {
-				transform: translateY(-2px);
-			}
-		}
 
 		@media (max-width: 1024px) {
 			display: block !important;
@@ -281,70 +220,8 @@
 			flex: 1;
 		}
 
-		.nav-card {
-			display: flex;
-			align-items: center;
-			padding: 1rem 1.25rem;
-			background-color: white;
-			border-radius: 6px;
-			border: 1px solid #eaecef;
-			text-decoration: none;
-			color: inherit;
-			// width: 100%;
-			gap: 1rem;
-
-			&:hover {
-				border-color: var(--primary, #3b82f6);
-				background-color: rgba(59, 130, 246, 0.02);
-			}
-
-			&:focus {
-				outline: 2px solid var(--primary, #3b82f6);
-				outline-offset: 2px;
-			}
-		}
-
-		.nav-content {
-			flex: 1;
-		}
-
-		.nav-icon {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--primary, #3b82f6);
-			width: 36px;
-			height: 36px;
-			flex-shrink: 0;
-			border-radius: 4px;
-			background-color: rgba(59, 130, 246, 0.08);
-		}
-
-		.nav-label {
-			font-size: 0.85rem;
-			color: #64748b;
-			margin-bottom: 0.35rem;
-			font-weight: 500;
-		}
-
-		.nav-title {
-			font-weight: 600;
-			color: var(--headerColor, #1a202c);
-			line-height: 1.4;
-		}
-
-		.prev-card {
-			.nav-icon {
-				order: -1;
-			}
-		}
-
-		.next-card {
+		.next {
 			text-align: right;
-
-			.nav-content {
-				text-align: right;
-			}
 		}
 
 		@media (max-width: 768px) {
@@ -417,33 +294,6 @@
 
 	/* nicer, compact style for the edit link + smaller icon */
 	.edit-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.25rem 0.6rem;
-		border-radius: 6px;
-		border: 1px solid transparent;
-		text-decoration: none;
-		color: #374151; /* neutral text */
-		background-color: rgba(0, 0, 0, 0.02);
-		font-weight: 500;
-		transition:
-			background-color 0.15s ease,
-			color 0.15s ease,
-			border-color 0.15s ease;
-		margin-top: 0.5rem;
-	}
-
-	.edit-link svg {
-		width: 18px;
-		height: 18px;
-		display: block;
-		flex-shrink: 0;
-	}
-
-	.edit-link:hover {
-		background-color: rgba(59, 130, 246, 0.06);
-		color: var(--primary, #3b82f6);
-		border-color: rgba(59, 130, 246, 0.12);
+		margin-top: var(--cui-space-2);
 	}
 </style>
