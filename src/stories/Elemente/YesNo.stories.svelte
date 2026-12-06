@@ -1,5 +1,5 @@
 <script context="module">
-    import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/addon-svelte-csf';
 
 	import Yes from '../../lib/components/elements/Yes.svelte';
 	import No from '../../lib/components/elements/No.svelte';

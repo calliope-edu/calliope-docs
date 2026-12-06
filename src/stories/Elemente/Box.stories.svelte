@@ -1,6 +1,6 @@
 <script context="module">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-		import SvelteLogo from '~icons/logos/svelte-icon';
+	import SvelteLogo from '~icons/logos/svelte-icon';
 
 	import Box from '../../lib/components/elements/Box.svelte';
 
@@ -9,7 +9,17 @@
 		component: Box,
 		argTypes: {
 			color: {
-				options: ['calliope', 'rosa', 'blau', 'gruen', 'lila', 'gelb', 'apricot', 'grau', 'regenbogen'],
+				options: [
+					'calliope',
+					'rosa',
+					'blau',
+					'gruen',
+					'lila',
+					'gelb',
+					'apricot',
+					'grau',
+					'regenbogen'
+				],
 				control: { type: 'inline-radio' },
 				description: 'Color of the box'
 			},
@@ -25,7 +35,10 @@
 	});
 </script>
 
-<Story name="All Props" args={{ color: 'grau', border: false, rounded: false, content: 'Box Content' }}>
+<Story
+	name="All Props"
+	args={{ color: 'grau', border: false, rounded: false, content: 'Box Content' }}
+>
 	{#snippet template(args)}
 		<Box color={args.color} border={args.border} rounded={args.rounded}></Box>
 	{/snippet}

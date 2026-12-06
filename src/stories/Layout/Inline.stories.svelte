@@ -1,6 +1,6 @@
 <script context="module">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-		import Inline from '../../lib/components/layout/Inline.svelte';
+	import Inline from '../../lib/components/layout/Inline.svelte';
 	import Box from '../../lib/components/elements/Box.svelte';
 
 	const { Story } = defineMeta({

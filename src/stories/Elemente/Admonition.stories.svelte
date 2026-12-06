@@ -1,6 +1,5 @@
 <script context="module">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-		import SvelteLogo from '~icons/logos/svelte-icon';
 
 	import Admonition from '../../lib/components/elements/Admonition.svelte';
 
@@ -28,8 +27,8 @@
 <Story name="All Props" args={{ type: 'note', center: false, title: '' }}>
 	{#snippet template(args)}
 		<Admonition {...args}>
-            This is an admonition with interactive controls. Try changing the type, center, and title!
-        </Admonition>
+			This is an admonition with interactive controls. Try changing the type, center, and title!
+		</Admonition>
 	{/snippet}
 </Story>
 

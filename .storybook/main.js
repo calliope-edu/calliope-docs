@@ -15,18 +15,16 @@ const workaroundSvelteDocgenPluginConflictWithUnpluginIcons = (config) => {
 
 /** @type { import('@storybook/sveltekit').StorybookConfig } */
 const config = {
-    stories: [
-		'../src/**/*.stories.@(js|jsx|mjs|ts|tsx|svelte)'
-	],
+	stories: ['../src/**/*.stories.@(js|jsx|mjs|ts|tsx|svelte)'],
 
-    addons: ['@storybook/addon-svelte-csf', '@storybook/addon-docs'],
+	addons: ['@storybook/addon-svelte-csf', '@storybook/addon-docs'],
 
-    framework: {
+	framework: {
 		name: '@storybook/sveltekit',
 		options: {}
 	},
 
-    viteFinal(config) {
+	viteFinal(config) {
 		// Ensure Vite can serve files from the project root and .storybook on all platforms
 		config.server = config.server || {};
 		config.server.fs = config.server.fs || {};

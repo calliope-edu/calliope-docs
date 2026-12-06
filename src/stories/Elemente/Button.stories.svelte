@@ -1,6 +1,6 @@
 <script context="module">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-		import Button from '../../lib/components/elements/Button.svelte';
+	import Button from '../../lib/components/elements/Button.svelte';
 
 	const { Story } = defineMeta({
 		title: 'Elements/Button',
@@ -9,10 +9,23 @@
 			viewMode: 'docs'
 		},
 		argTypes: {
-			download: { control: { type: 'text' }, description: 'Definiert einen Namen für den Download.' },
+			download: {
+				control: { type: 'text' },
+				description: 'Definiert einen Namen für den Download.'
+			},
 			type: { options: ['default', 'border'], control: { type: 'radio' } },
 			color: {
-				options: ['calliope', 'rosa', 'blau', 'gruen', 'lila', 'gelb', 'apricot', 'grau', 'regenbogen'],
+				options: [
+					'calliope',
+					'rosa',
+					'blau',
+					'gruen',
+					'lila',
+					'gelb',
+					'apricot',
+					'grau',
+					'regenbogen'
+				],
 				control: { type: 'inline-radio' }
 			},
 			rounded: {
@@ -36,7 +49,7 @@
 	}}
 >
 	{#snippet template(args)}
-			<Button {...args} />
+		<Button {...args} />
 	{/snippet}
 </Story>
 
@@ -115,7 +128,9 @@
 
 		<Button link="//google.de/sample.hex">Externer Download Link</Button>
 
-		<Button link="//google.de/sample.hex" color="regenbogen">Externer Download Link Regenbogen</Button>
+		<Button link="//google.de/sample.hex" color="regenbogen"
+			>Externer Download Link Regenbogen</Button
+		>
 
 		<Button link="//google.de/sample.hex" color="regenbogen" type="border"
 			>Externer Download Link Border Regenbogen</Button

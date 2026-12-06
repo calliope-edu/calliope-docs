@@ -2,7 +2,7 @@
 import '../src/scss/app.scss';
 /** @type { import('@storybook/sveltekit').Preview } */
 const preview = {
-    parameters: {
+	parameters: {
 		actions: { argTypesRegex: '^on[A-Z].*' },
 		controls: {
 			matchers: {
@@ -12,7 +12,7 @@ const preview = {
 		}
 	},
 
-    decorators: [
+	decorators: [
 		// Adds theme switching support.
 		// NOTE: requires setting "darkMode" to "class" in your tailwind config
 		// withThemeByClassName({
@@ -24,7 +24,7 @@ const preview = {
 		// })
 	],
 
-    tags: ['autodocs']
+	tags: ['autodocs']
 };
 
 export default preview;
