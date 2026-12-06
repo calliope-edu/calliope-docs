@@ -123,18 +123,19 @@
 		display: block;
 		padding: var(--cui-space-1) var(--cui-space-2);
 		margin-bottom: var(--cui-space-1);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 		font-weight: var(--cui-font-weight-bold);
+		letter-spacing: 0.01em;
 		color: var(--cui-text-default);
 		border-radius: var(--cui-radius-md);
 
 		&:hover {
-			background-color: var(--cui-action-hover);
+			color: var(--cui-text-link);
 		}
 
 		&.current {
-			background-color: var(--cui-surface-subtle);
-			box-shadow: inset 3px 0 0 var(--cui-accent-line);
+			color: color-mix(in srgb, var(--cui-text-link) 80%, var(--cui-text-default));
+			background-color: color-mix(in srgb, var(--cui-text-link) 8%, transparent);
 		}
 	}
 
@@ -160,17 +161,20 @@
 			background-color: var(--cui-action-hover);
 		}
 
-		&.group-link,
-		&.ancestor {
+		&.group-link {
 			color: var(--cui-text-default);
 			font-weight: var(--cui-font-weight-medium);
 		}
 
-		&.current {
+		&.ancestor {
 			color: var(--cui-text-default);
 			font-weight: var(--cui-font-weight-semibold);
-			background-color: var(--cui-surface-subtle);
-			box-shadow: inset 3px 0 0 var(--cui-accent-line);
+		}
+
+		&.current {
+			color: color-mix(in srgb, var(--cui-text-link) 80%, var(--cui-text-default));
+			font-weight: var(--cui-font-weight-semibold);
+			background-color: color-mix(in srgb, var(--cui-text-link) 8%, transparent);
 		}
 
 		@media (max-width: 1024px) {
@@ -215,11 +219,9 @@
 		}
 	}
 
-	/* The pages of a group: one hairline marks the level. */
+	/* The pages of a group: indented, no line at the side. */
 	.nested {
 		margin: 0.125rem 0 0.375rem 0.75rem;
-		padding-left: 0.375rem;
-		border-left: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
