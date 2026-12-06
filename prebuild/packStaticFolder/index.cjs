@@ -81,6 +81,9 @@ function createRedirectRules() {
 	}
 
 	lines.push(...uniqueRules);
+	// German has no prefix (vite.config.js): an old /de/… address goes to the same page without
+	// it. Last, because Cloudflare Pages applies the first rule that matches.
+	lines.push('/de/* /:splat 301');
 	lines.push('');
 
 	return lines.join('\n');

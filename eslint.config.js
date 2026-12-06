@@ -12,7 +12,8 @@ const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 /** @type {import('eslint').Linter.Config[]} */
 export default [
 	includeIgnoreFile(gitignorePath),
-	{ ignores: ['src/lib/paraglide/'] },
+	// static/ holds vendored scripts (docsearch) that are not ours to lint.
+	{ ignores: ['src/lib/paraglide/', 'static/'] },
 	js.configs.recommended,
 	...svelte.configs.recommended,
 	prettier,

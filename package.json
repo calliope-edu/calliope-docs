@@ -10,6 +10,7 @@
     "deploy": "node ./prebuild/packStaticFolder/index.cjs && vite build && npx svelte-sitemap --domain https://docs.calliope.cc --ignore '/1/**'",
     "preview": "vite preview",
     "check": "svelte-kit sync && paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide && svelte-check --tsconfig ./jsconfig.json",
+    "check:pages": "node scripts/compile-check.mjs",
     "check:watch": "svelte-kit sync && paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide && svelte-check --tsconfig ./jsconfig.json --watch",
     "format": "prettier --write .",
     "lint": "prettier --check . && eslint .",
