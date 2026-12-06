@@ -1,115 +1,129 @@
 <script>
 	import { getStepsContext } from './Steps.svelte';
-	const { register } = getStepsContext();
-	let li;
-	register();
-	export let title = null;
-	export let description = null;
-	export let orientation = 'horizontal';
+
+	/**
+	 * @typedef {Object} Props
+	 * @property {string | null} [title]
+	 * @property {string | null} [description]
+	 * @property {'horizontal' | 'vertical'} [orientation] horizontal: title and description
+	 *   beside the content (from 640px); vertical: the content below them.
+	 * @property {import('svelte').Snippet} [children]
+	 */
+
+	/** @type {Props} */
+	let { title = null, description = null, orientation = 'horizontal', children } = $props();
+
+	getStepsContext()?.register();
 </script>
 
-<!-- Last: class:stepIndex={index !== $steps || true} -->
-<li class="step" class:horizontal={orientation === 'horizontal'} bind:this={li}>
-	<div class="step-box" class:horizontal={orientation === 'horizontal'}>
-		<span class="step-title">
-			{#if $$slots.title}
-				<slot name="title" />
-			{:else if title}
-				<h3>{title}</h3>
-			{/if}
-		</span>
-
-		<div class="description">
-			{#if $$slots.description}
-				<slot name="description" />
-			{:else if description}
-				<p>{description}</p>
-			{/if}
+<li class="step" class:horizontal={orientation === 'horizontal'}>
+	{#if title || description}
+		<div class="step-box">
+			{#if title}<h3 class="step-title toc-exclude">{title}</h3>{/if}
+			{#if description}<p class="description">{description}</p>{/if}
 		</div>
-	</div>
+	{/if}
 
-	<div class="step-content" class:horizontal={orientation === 'horizontal'}>
-		<slot />
-	</div>
+	{#if children}
+		<div class="step-content">
+			{@render children()}
+		</div>
+	{/if}
 </li>
 
 <style lang="scss">
+	/* Numbered steps: the number sits on the first line of the step's text, a thin rule links
+	   it to the next one. The rule stops at the last step. */
 	.step {
 		position: relative;
-		padding-left: 2.7rem; /* pl-10 */
-		padding-top: 0.2rem;
-		counter-increment: step; /* counter-increment for step */
-		display: grid;
-		grid-template-columns: repeat(4, 1fr); /* grid-cols-4 */
-		gap: 1rem; /* gap-4 */
-		margin-bottom: 1rem;
-		padding-bottom: 0.25rem; /* pb-1 */
+		padding: 0 0 1.25rem 2.75rem;
+		counter-increment: step;
 
 		&.horizontal {
-			grid-template-columns: repeat(5, 1fr); /* grid-cols-5 */
-			gap: 2.5rem; /* gap-10 */
+			@media (min-width: 640px) {
+				display: grid;
+				grid-template-columns: repeat(5, 1fr);
+				gap: 2.5rem;
+
+				.step-box {
+					grid-column: span 2 / span 2;
+					margin-bottom: 0;
+				}
+
+				.step-content {
+					grid-column: span 3 / span 3;
+				}
+			}
 		}
 
 		&::before {
 			content: counter(step);
 			position: absolute;
 			left: 0;
+			top: 0.05rem;
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			width: 2rem; /* w-6 */
-			height: 2rem; /* h-6 */
-			font-size: 0.7rem; /* text-[0.7rem] */
-			font-weight: bold; /* font-bold */
-			color: white; /* text-white */
-			border-radius: 50%; /* rounded-full */
-			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* shadow-md */
-			background-color: var(--color-calliope); /* bg-calliope */
-			// border: 1px solid rgba(0,0,0,.1); /* border-gray-soft */
+			width: 1.75rem;
+			height: 1.75rem;
+			font-size: 0.8125rem;
+			font-weight: var(--cui-font-weight-bold);
+			font-variant-numeric: tabular-nums;
+			color: var(--cui-accent-highlight-on);
+			border-radius: var(--cui-radius-full);
+			background-color: var(--cui-accent-highlight);
 		}
 
 		&::after {
 			content: '';
 			position: absolute;
-			top: 2rem; /* top-8 */
-			bottom: -1rem; /* bottom-[-1rem] */
-			left: 1rem; /* left-3 */
-			width: 1px; /* w-px */
-			background-color: var(--color-calliope); /* bg-calliope */
+			top: 2.25rem;
+			bottom: 0.5rem;
+			left: calc(0.875rem - 0.5px);
+			width: 1px;
+			background-color: var(--cui-border-subtle);
+		}
+
+		&:last-child {
+			padding-bottom: 0.25rem;
+
+			&::after {
+				display: none;
+			}
 		}
 	}
 
 	.step-box {
-		margin-bottom: 1.5rem; /* mb-6 */
-		grid-column: span 4 / span 4; /* col-span-4 */
-
-		@media (min-width: 1200px) {
-			margin-bottom: 0.5rem; /* 1200:mb-2 */
-		}
-
-		&.horizontal {
-			grid-column: span 2 / span 2; /* col-span-2 */
-		}
+		margin-bottom: 0.5rem;
 	}
 
-	.step-title {
-		font-size: 1rem; /* text-base */
-		font-weight: 600; /* font-semibold */
-		line-height: 1.5rem; /* leading-6 */
-		color: var(--color-calliope); /* text-calliope */
-		margin-bottom: 1rem; /* mb-4 */
+	/* :global() so the prose heading rules of the page (margins, rule above h3) stay out. */
+	.step-box :global(h3.step-title) {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-size: 1rem;
+		font-weight: var(--cui-font-weight-semibold);
+		line-height: 1.5rem;
+		color: var(--cui-text-default);
+	}
+
+	.step-box :global(p.description) {
+		margin: 0.125rem 0 0;
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--cui-text-muted);
 	}
 
 	.step-content {
-		grid-column: span 4 / span 4;
+		min-width: 0;
 
-		&.horizontal {
-			grid-column: span 3 / span 3; /* col-span-3 */
+		> :global(*:first-child) {
+			margin-top: 0;
 		}
-	}
 
-	.description {
-		font-size: 0.875rem;
-		line-height: 1.25rem;
+		> :global(*:last-child) {
+			margin-bottom: 0;
+		}
 	}
 </style>
