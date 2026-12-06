@@ -1,53 +1,131 @@
+<script module>
+	// Shared by every search field of the page (header and mobile menu).
+	/** @type {Promise<void> | null} */
+	let scriptLoading = null;
+	// Whether the collection has embeddings. Only the nightly crawl computes them, so after a
+	// push the first search asks in vain and every later one searches by words only.
+	let semantic = true;
+
+	/** docsearch is loaded when a search field is about to be used, not with every page. */
+	function loadDocsearch() {
+		scriptLoading ??= new Promise((resolve, reject) => {
+			const script = document.createElement('script');
+			script.src = '/scripts/docsearch/docsearch.min.js';
+			script.onload = () => resolve();
+			script.onerror = () => {
+				scriptLoading = null;
+				reject(new Error('Failed to load docsearch'));
+			};
+			document.head.appendChild(script);
+		});
+		return scriptLoading;
+	}
+</script>
+
 <script>
-	/* global docsearch -- loaded from the CDN in app.html */
+	/* global docsearch -- typesense-docsearch.js 1.x from static/scripts/docsearch */
 	import { onMount } from 'svelte';
 	import { Icon } from '@calliope-edu/ui';
 	import * as m from '$lib/paraglide/messages.js';
+	import { getLocale } from '$lib/paraglide/runtime';
 
-	let inputValue = '';
-	export let inline = false;
+	let { inline = false } = $props();
 
-	onMount(() => {
-		docsearch({
-			inputSelector: inline ? '#typesenseInline' : '#typesense',
-			typesenseCollectionName: 'calliope-docs',
-			typesenseServerConfig: {
-				nodes: [
-					{
-						host: 'search.docs.calliope.cc',
-						port: '443',
-						protocol: 'https'
+	let inputValue = $state('');
+	/** @type {HTMLInputElement | undefined} */
+	let input = $state();
+	let started = false;
+
+	const COLLECTION = 'calliope-docs';
+	const LEXICAL_FIELDS =
+		'hierarchy.lvl0,hierarchy.lvl1,hierarchy.lvl2,hierarchy.lvl3,hierarchy.lvl4,hierarchy.lvl5,hierarchy.lvl6,content';
+
+	/*
+	 * Hybrid search: the words of the query plus its meaning, so "Strom messen" also finds the
+	 * page about the power supply. Typesense embeds the query with the model of the `embedding`
+	 * field (docsearch.config.json) and fuses both rankings; alpha is the weight of the semantic
+	 * one, so pages that contain the words come first. distance_threshold leaves out passages
+	 * that are only vaguely related, which would otherwise fill the list when no word matches.
+	 * It depends on the model: with multilingual-e5-small, fitting passages lie below 0.14
+	 * (cosine distance), unrelated ones from about 0.14 up.
+	 */
+	const SEMANTIC_PARAMS = {
+		query_by: `${LEXICAL_FIELDS},embedding`,
+		vector_query: 'embedding:([], alpha: 0.3, distance_threshold: 0.14)'
+	};
+
+	/**
+	 * Adds the semantic part to every search of docsearch, and drops it for good once the
+	 * collection turns out to have no embeddings (between a push and the next nightly crawl).
+	 */
+	function searchSemantically(search) {
+		const documents = search.client.collections(COLLECTION).documents();
+		const searchByWords = documents.search.bind(documents);
+		documents.search = (params, ...rest) => {
+			if (!semantic) return searchByWords(params, ...rest);
+			return searchByWords({ ...params, ...SEMANTIC_PARAMS }, ...rest).catch((error) => {
+				// 404 "Could not find a field named `embedding`": a rejected query rules the
+				// semantic part out; any other failure still gets a search by words.
+				if (error?.httpStatus >= 400 && error?.httpStatus < 500) semantic = false;
+				return searchByWords(params, ...rest);
+			});
+		};
+	}
+
+	async function start() {
+		if (started || !input) return;
+		started = true;
+		try {
+			await loadDocsearch();
+			searchSemantically(
+				docsearch({
+					inputSelector: `#${input.id}`,
+					typesenseCollectionName: COLLECTION,
+					typesenseServerConfig: {
+						nodes: [{ host: 'search.docs.calliope.cc', port: '443', protocol: 'https' }],
+						apiKey: 'tNEoljSnhaBUD3To5spLNEuPWNKLiVxQ'
+					},
+					typesenseSearchParams: {
+						query_by: LEXICAL_FIELDS,
+						// Only hits in the language of the page (the crawler reads it from the
+						// docsearch:language_tag meta tag of +layout.svelte).
+						filter_by: `language_tag:=${getLocale()}`,
+						group_by: 'url',
+						group_limit: 1,
+						include_fields: 'hierarchy.*,content,url,type,anchor',
+						page_size: 7,
+						prefix: true
 					}
-				],
-				apiKey: 'tNEoljSnhaBUD3To5spLNEuPWNKLiVxQ'
-			},
-			typesenseSearchParameters: {
-				query_by:
-					'hierarchy.lvl0,hierarchy.lvl1,hierarchy.lvl2,hierarchy.lvl3,hierarchy.lvl4,hierarchy.lvl5,hierarchy.lvl6,content,embedding',
-				vector_query: 'embedding:([], k: 5, distance_threshold: 1.0, alpha: 0.2)' // Optional vector search fine-tuning
+				})
+			);
+			// Typed before docsearch was ready: search for it now.
+			if (document.activeElement === input && input.value) {
+				input.dispatchEvent(new Event('input', { bubbles: true }));
 			}
-		});
+		} catch (error) {
+			started = false;
+			console.error('Error initializing search:', error);
+		}
+	}
+
+	// Load once the page is idle, or earlier when the field is about to be used.
+	onMount(() => {
+		const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 2000));
+		idle(() => start());
 	});
 </script>
 
 <div class="search-input" class:inline>
-	{#if inline}
-		<input
-			type="search"
-			placeholder={m.search_placeholder()}
-			aria-label={m.search_placeholder()}
-			bind:value={inputValue}
-			id="typesenseInline"
-		/>
-	{:else}
-		<input
-			type="search"
-			placeholder={m.search_placeholder()}
-			aria-label={m.search_placeholder()}
-			bind:value={inputValue}
-			id="typesense"
-		/>
-	{/if}
+	<input
+		bind:this={input}
+		type="search"
+		placeholder={m.search_placeholder()}
+		aria-label={m.search_label()}
+		bind:value={inputValue}
+		id={inline ? 'typesenseInline' : 'typesense'}
+		onfocus={start}
+		onpointerenter={start}
+	/>
 	{#if inputValue.length == 0}
 		<span class="search-icon" aria-hidden="true"><Icon name="search" size="s" /></span>
 	{/if}
@@ -88,22 +166,20 @@
 	}
 
 	.inline :global(.algolia-autocomplete .ds-dropdown-menu) {
-		position: static !important; /* Remove the floating behavior */
-		width: 100%; /* Make it the same width as the input */
-		margin-top: 10px; /* Add some space between the input and the dropdown */
-		border: 1px solid #ccc; /* Optional: Add a border around the dropdown */
-		box-shadow: none; /* Remove shadow if there's any */
+		position: static !important; /* in the mobile menu the list flows below the field */
+		width: 100%;
+		margin-top: var(--cui-space-2);
+		border: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
+		box-shadow: none;
 	}
 
 	.inline :global(.algolia-autocomplete .ds-dropdown-menu .ds-suggestions) {
 		width: 100%;
-		max-height: 600px; /* Set a max-height for the dropdown */
-		overflow-y: auto; /* Allow scrolling if content exceeds max-height */
+		max-height: 600px;
+		overflow-y: auto;
 	}
 
-	/* (intentionally left no-op) */
-
-	/* Make the search icon sit inside the input on the right */
+	/* The search icon sits inside the input on the right. */
 	.search-input {
 		position: relative;
 		display: inline-block;
@@ -119,14 +195,12 @@
 		opacity: 0.75;
 	}
 
-	/* category/subcategory styling intentionally omitted - default styles used */
-
 	:global(.algolia-autocomplete .typesense-docsearch-suggestion--title) {
 		font-weight: bold;
 	}
 
 	:global(.algolia-autocomplete .typesense-docsearch-suggestion--text) {
-		color: gray;
+		color: var(--cui-text-muted);
 	}
 
 	:global(.algolia-autocomplete .typesense-docsearch-suggestion--highlight) {
