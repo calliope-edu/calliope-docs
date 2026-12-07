@@ -1,0 +1,42 @@
+---
+title: Calliope mini WiFi Module Update
+docTitle: Tools
+seotitle: "Calliope mini WiFi Module Update"
+description: "With a MakeCode project, the Calliope mini 3 updates the firmware of the ESP32-C3 WiFi module over the internet to a version of your choice."
+tags: "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode"
+template: docs
+published: true
+---
+
+<Admonition type='note' title='FOR EXPERIENCED USERS ONLY'>
+
+This guide is meant for experienced users. It is **not needed** to use the WiFi module with the Calliope mini: the module ships with working firmware.
+
+</Admonition>
+
+The WiFi module with the ESP32-C3 can update its firmware (Espressif ESP-AT) over the internet by itself. The Calliope mini 3 only sends the commands. The MakeCode project below has a block that lets you pick the version from a list.
+
+<Button text="Open project in MakeCode" link="https://makecode.calliope.cc/_0jDgcDCV2VTw"/>
+
+## How it works
+
+1. In the project, enter the name and password of your WiFi (`SSID`, `WIFI_PASSWORD`) and load the program onto the Calliope mini 3.
+2. Connect the WiFi module to the Grove connector **A1**.
+3. **Button A** shows the module's current firmware version (`?` if the module does not answer).
+4. **Buttons A+B** connect to the WiFi and start the update to the version chosen in the block.
+
+The block `update WiFi module firmware to` offers:
+
+- **server's recommended version:** the version Espressif's update server recommends. The update always runs, even if the module already has this version.
+- **v4.2.0.0, v4.1.1.0, v4.1.0.0, v3.3.0.0:** exactly this version. If the module already runs it, nothing is changed.
+
+While the update runs, the display shows an animation. At the end it shows a check mark if the update worked, or an X if not.
+
+## Notes
+
+- **WiFi with internet:** The update only works with a WiFi connection. Without one, an X appears right away and the module stays unchanged.
+- **Duration:** The update takes one to three minutes. Do not unplug the module or the Calliope mini meanwhile. If it fails, the module keeps running its previous firmware.
+- **Reconnecting:** After an update the module restarts and is no longer connected to the WiFi. The project reconnects by itself afterwards.
+- **Older versions:** Choosing an older version than the current one is a downgrade. Espressif advises against it; test the module afterwards.
+- **Official firmware only:** The update only works if the module runs Espressif's official ESP-AT firmware.
+- **Troubleshooting:** The project prints all AT commands and replies over the USB serial port (115200 baud), e.g. with `python3 -m serial.tools.miniterm /dev/ttyACM0 115200`.

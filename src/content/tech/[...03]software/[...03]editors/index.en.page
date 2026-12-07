@@ -1,0 +1,301 @@
+---
+title: Editors
+docTitle: Software
+seotitle: "Calliope mini editors"
+description: "Learn more about the different programming editors for the Calliope mini, including MakeCode, MicroPython and Open Roberta Lab. Compare features and discover other editors available for the Calliope mini."
+tags: "Calliope mini, programming editors, Calliope mini Blocks, Scratch, Blocks, MakeCode, Micropython, Open Roberta Lab, MindPlus, Swift Playground, TigerJython, microblocks, abbozza!, SEGGER Embedded Studio, Arduino IDE"
+template: docs
+published: true
+---
+
+<script>
+import EditorComparison from "./editors.en.svx";
+</script>
+
+<style>
+	.info {
+	font-size: inherit;
+	 border-collapse: collapse;
+	}
+	.info td {
+	vertical-align: top;
+	  border-bottom: 1px solid black;
+	padding: 2px 0px 2px 0px;
+	border-color: #ddd;
+	}
+	.info td:first-child {
+	white-space: nowrap;
+	}
+	.info td:last-child {
+	padding-left: 20px;
+	width: 100%;
+	}
+	.info tr:last-child td {
+	  border-bottom: none;
+	}
+	@media (max-width: 752px) {
+	.info td:first-child {
+	white-space: unset;
+	}
+	}
+	</style>
+
+You can program the Calliope mini and bring it to life with both block-based and text-based editors.
+
+
+## MakeCode
+
+<Grid m="3">
+	<div>	<img src="/images/makecode.svg" alt="" width="200px" /></div>
+    <div style="grid-column: span 2;">
+
+		<table class="info">
+			<tbody>
+			<tr>
+			<td>Developer/provider:</td><td>Microsoft Research</td>
+			</tr>
+			<tr>
+			<td>Application type:</td><td>Web application</td>
+			</tr>
+			<tr>
+			<td>Operating system:</td><td>Cross-platform</td>
+			</tr>
+			<tr>
+			<td>Calliope mini version:</td><td><V>V3</V> <V>V2</V> <V>V1</V></td>
+			</tr>
+			<tr>
+			<td>Account required:</td><td>No</td>
+			</tr>
+			<tr>
+			<td>Installation:</td><td>No, only for the offline version</td>
+			</tr>
+			<tr>
+			<td>Usable offline:</td><td> Yes, after the first save in the local cache or as a program. You can also download offline versions for different operating systems <a href="https://github.com/calliope-edu/pxt-calliope/releases" target="_blank">here</a>.</td>
+			</tr>
+			</tbody>
+			</table>
+	</div>
+
+	</Grid>
+	<Gap h="2" />
+
+MakeCode is a programming editor developed by Microsoft Research. You can use it to program microcontrollers with blocks or with text. The editor is extensible and scalable: you can add packages, some of them created by users.
+
+
+<Button text='Open the editor' link='https://makecode.calliope.cc/' />
+<br><br>
+
+You find more information on the Calliope **[website](https://calliope.cc/programmieren/editoren/makecode)**
+
+### Event-based programming
+
+With MakeCode, you can program the Calliope mini as a reactive system that responds to outside events in parallel. An event scheduler makes sure that several subprograms or tasks run in parallel.
+
+You can read more about how MakeCode works here:
+
+[The Calliope mini - a reactive system](https://makecode.calliope.cc/device/reactive)
+
+----
+
+## Micropython
+
+<Grid m="3">
+	<div>	<img src="/images/python.svg" alt="" width="200px" /></div>
+    <div style="grid-column: span 2;">
+
+		<table class="info">
+		<tbody>
+			<tr>
+			<td>Developer/provider:</td><td>Calliope and Lulububu (optimizations and adaptation to the Calliope mini), open source development by the Micro:bit Educational Foundation with many other people from the community</td>
+			</tr>
+			<tr>
+			<td>Application type:</td><td> Web application </td>
+			</tr>
+			<tr>
+			<td>Operating system:</td><td>Windows, Mac, Linux or Chromebook computers</td>
+			</tr>
+			<tr>
+			<td>Calliope mini version:</td><td><V>V3</V>; <V>V1</V> and <V>V2</V> are currently only partly supported</td>
+			</tr>
+			<tr>
+			<td>Account required:</td><td>No</td>
+			</tr>
+			<tr>
+			<td>Installation:</td><td>No</td>
+			</tr>
+			<tr>
+			<td>Usable offline:</td><td>Yes, once loaded it also works offline.</td>
+			</tr>
+			</tbody>
+			</table>
+	</div>
+
+	</Grid>
+	<Gap h="2" />
+
+MicroPython is a version of Python made for microcontrollers. The biggest difference is that MicroPython does not need an operating system: once you use it, it acts as the system running on the Calliope mini.
+Python is an excellent first text-based programming language. Its statements and syntax are close to natural language, so the code is easy to read, understand and change.
+Python is not only widely used in education, but also in industry, especially in data science and machine learning.
+
+ <Button text="Open the editor" link="https://python.calliope.cc"/>
+ <Button text="GitHub repository" link="https://github.com/calliope-edu/calliope-mini-python-editor"/>
+ <br><br>
+
+ You find more information on the Calliope **[website](https://calliope.cc/programmieren/editoren/python)**
+
+----
+
+<Versions>
+<div slot="mini2-3">
+	<Gap h="2" />
+
+## Calliope mini Blocks (Scratch)
+
+<Grid m="3">
+	<div>	<img src="/images/blocks.svg" alt="" width="200px" /></div>
+    <div style="grid-column: span 2;">
+		<table class="info">
+		<tbody>
+			<tr>
+			<td>Developer/provider:</td><td>Calliope, Scratch Foundation, Konek.to</td>
+			</tr>
+			<tr>
+			<td>Application type:</td><td> Web application, iOS app </td>
+			</tr>
+			<tr>
+			<td>Operating system:</td><td>Windows, Mac, Linux or Chromebook computers</td>
+			</tr>
+			<tr>
+			<td>Calliope mini version:</td><td><V>V3</V> <V>V2</V></td>
+			<tr>
+			<td>Account required:</td><td>No</td>
+			</tr>
+			<tr>
+			<td>Installation:</td><td>No</td>
+			</tr>
+			<tr>
+			<td>Usable offline:</td><td>Yes, once loaded it also works offline.</td>
+			</tr>
+			</tbody>
+			</table>
+	</div>
+
+	</Grid>
+	<Gap h="2" />
+
+The new Calliope mini Blocks editor, based on Scratch, offers another intuitive way to program the Calliope mini.
+You can now control applications on the computer with the Calliope mini and the other way round: your own images, your own sounds and endless new possibilities. There are no limits to your creativity.
+
+<Button text='Open the editor' link='https://blocks.calliope.cc/' />
+
+
+
+You find more information on the Calliope **[website](https://calliope.cc/programmieren/editoren/calliope-mini-blocks-scratch-programmieren)**
+
+----
+
+</div>
+
+</Versions>
+
+## Open Roberta Lab
+
+<!-- ![Pinout](./editors_logo_nepo.png)  -->
+
+<Grid m="3">
+	<div>	<img src="/images/nepo.svg" alt="" width="200px" /></div>
+    <div style="grid-column: span 2;">
+
+			<table class="info">
+			<tbody>
+				<tr>
+				<td>Developer/provider:</td><td>Fraunhofer IAIS</td>
+				</tr>
+				<tr>
+				<td>Application type:</td><td>Web application</td>
+				</tr>
+				<tr>
+				<td>Operating system:</td><td>Cross-platform</td>
+				</tr>
+				<tr>
+				<td>Calliope mini version:</td><td><V>V3</V> <V>V2</V> <V>V1</V></td>
+				</tr>
+				<tr>
+				<td>Account required:</td><td>No, optional for more features</td>
+				</tr>
+				<tr>
+				<td>Installation:</td><td>No</td>
+				</tr>
+				<tr>
+				<td>Usable offline:</td><td>Yes, you can host your own complete server with an Open Roberta image:  <a href="https://www.open-roberta.org/lokale-installation/" target="_blank">Local installation</a></td>
+				</tr>
+				</tbody>
+				</table>
+	</div>
+
+	</Grid>
+	<Gap h="2" />
+
+	Open Roberta is an editor developed by the Fraunhofer Institute. You can use it to program different microcontrollers and robots in the graphical programming language NEPO®. The [Open Roberta wiki](https://jira.iais.fraunhofer.de/wiki/display/ORInfo/Das+Open+Roberta+Lab) has general information on using the editor and an [introduction to programming](https://jira.iais.fraunhofer.de/wiki/display/ORInfo/Programmieren+Calliope+mini) the Calliope mini.
+
+
+
+
+<Button text='Open the editor' link='https://lab.open-roberta.org/' />
+
+You find more information on the Calliope **[website](https://calliope.cc/programmieren/editoren/makecode)**
+
+----
+
+## Feature comparison
+
+In all editors listed below, you can program the internal sensors and actuators of the Calliope mini, digital and analog pins (PWM), DC motors and servo motors. Basic programming elements such as variables, conditional statements/branches and loops are available in all editors.
+
+<EditorComparison />
+
+## Other editors
+
+### MindPlus
+
+The Mind+ editor is a version of Scratch that connects directly to the Calliope mini and lets you program it intuitively.
+You can control applications on the computer with the Calliope mini and the other way round.
+
+<Button text='More info' link='https://calliope.cc/programmieren/editoren/mindplus' />
+
+### Swift Playground
+
+The Calliope mini Swift Playground is a good way to start text-based programming on a Mac or iPad. In the first chapters, you learn the Swift programming language in an easy way by entering and changing parameters.
+
+<Button text='More info' link='https://calliope.cc/playground' />
+
+### TigerJython for Kids
+
+TigerJython is a MicroPython editor with detailed instructions for an easy start in text-based programming. TigerJython is available as a web application or as a downloadable application, whichever you need.
+
+<Button text='Editor' link='https://www.tigerjython4kids.ch/index.php?inhalt_links=robotik/navigation.inc.php&inhalt_mitte=robotik/calliope/loslegen.inc.php' />
+
+### MicroBlocks
+
+MicroBlocks is a block programming language for programming microcontroller platforms such as the Calliope mini directly. Programs run in real time and are saved on the board automatically, without transferring files.
+You can read these programs back later and keep editing them. MicroBlocks suits beginners and advanced users.
+
+<Button text='Editor' link='https://microblocks.fun/run-pilot/microblocks.html' />
+
+### abbozza! Calliope
+
+abbozza! Calliope is a graphical development environment for the Calliope mini, developed for use in schools and for makers of all ages. abbozza! is developed at the chair for computer science education at Osnabrück University.
+
+<Button text='Editor' link='https://abbozza.informatik.uni-osnabrueck.de/abbozza/web/' />
+
+### SEGGER Embedded Studio
+
+SEGGER Embedded Studio is a professional tool and a complete developer package. With this development environment, you can write your own software for the Calliope mini in the "C" programming language.
+
+<Button text='Editor' link='https://www.segger.com/evaluate-our-software/nordic-semiconductor/calliope-mini/' />
+
+### Arduino IDE
+
+The Arduino IDE is popular in higher school grades and with university students. For everyone who enjoys a purely text-based programming environment, it now also supports the Calliope mini. Once it is set up, you can transfer sketches directly to the Calliope mini and show data on the serial output.
+
+<Button text='More info' link='https://calliope.cc/programmieren/editoren/arduino' />
+

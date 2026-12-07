@@ -1,0 +1,78 @@
+---
+title: Protocols
+docTitle: Software
+seotitle: "Communication protocols of the Calliope mini"
+description: "Learn more about the different communication protocols the Calliope mini supports, including Bluetooth, radio, I2C, UART/serial, USB/serial monitors, SPI and Jacdac."
+tags: "Calliope mini, communication protocols, Bluetooth, radio, I2C, UART, Serial, USB, WebUSB, SPI"
+template: docs
+published: true
+---
+
+## Bluetooth
+
+Bluetooth Low Energy (BLE) is a wireless communication technology made specifically for applications with low power use.
+
+## Radio
+
+The Calliope mini can communicate wirelessly by radio on the 2.4 GHz band, which is provided by the application processor (Nordic nRF52833).
+
+## I2C
+
+The I2C bus (Inter-Integrated Circuit) is a serial communication bus for exchanging data between microcontrollers and other integrated circuits. It uses two signal lines, one for data (SDA) and one for the clock (SCL). Thanks to addresses, several devices can communicate on the same bus.
+
+<Versions>
+    <div slot="mini1-2">
+
+        On the Calliope mini, the I2C protocol runs on the left Grove port A0 with the pins <b>C19 (SCL)</b> and <b>C18 (SDA)</b>.
+
+      </div>
+      <div slot="mini3">
+
+        On the Calliope mini, the I2C protocol runs on the left Grove port A0 with the pins <b>C19 (SCL)</b> and <b>C20 (SDA)</b>.
+
+      </div>
+</Versions>
+
+
+## UART/Serial
+
+UART (Universal Asynchronous Receiver/Transmitter) serial is a serial communication technology for two-way data exchange between electronic devices. It works asynchronously: sender and receiver are not synchronized to a shared clock. UART uses start and stop bits to mark the beginning and end of each data byte.
+
+On the Calliope mini, the UART protocol runs on the right Grove port A1 with the pins <b>C16 (RX)</b> and <b>C17 (TX)</b>.
+
+## USB / Serial monitors
+
+You can also communicate with the Calliope mini over USB and the serial interface, e.g. to read sensors or debug your code.
+#### MakeCode
+With the Calliope mini V3, the latest MakeCode version can show and plot the serial data in the editor over WebUSB.
+#### Micropython
+The Micropython editor also lets you read the serial data over WebUSB, using ```print('Calliope mini ist prima')```.
+#### Other serial editors
+There are many other serial monitors, such as PuTTY or the Arduino IDE, that you can use to read the serial data.
+
+
+
+## SPI
+
+SPI (Serial Peripheral Interface) is a serial interface technology for two-way communication between one master device and several slave devices in a synchronous transfer mode. It uses separate lines for data (MOSI - Master Out Slave In, MISO - Master In Slave Out), clock (SCLK) and slave select (SS/CS - Slave Select/Chip Select). SPI allows fast and efficient communication and is often used for communication between microcontrollers and peripheral devices.
+
+<Versions>
+
+  <div slot="mini3">
+
+<h2>Jacdac </h2>
+
+Jacdac is a hardware and software system that lets you easily connect external modules such as sensors and actuators to the Calliope mini <V>V3</V>. The advantages are:
+
+- control and visualization of measurement data in real time
+- automatic detection of the modules
+- child-friendly plug system
+- sensors can be connected in series and in parallel
+- power-hungry modules can be supplied with Jacdac power supplies
+
+You need a Calliope mini V3, the MakeCode editor (or the Jacdac dashboard) and a WebUSB connection, see:
+[USB interface](../usb-interface/)
+
+</div>
+
+</Versions>

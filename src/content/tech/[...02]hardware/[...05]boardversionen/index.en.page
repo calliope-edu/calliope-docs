@@ -1,0 +1,69 @@
+---
+title: Board versions
+docTitle: Hardware
+seotitle: "Calliope mini board versions: V0.3, V1.3, V2.0, V2.1, V3.0"
+description: "Learn more about the different versions of the Calliope mini. From V0.3 to V3.0, the differences and similarities in board color, logo position, back side and other features are described in detail. Find out which version of the Calliope mini you have and get an overview of the technical features of each version."
+tags: "Calliope mini, Board versions, V0.3, V1.3, V2.0, V2.1, V3.0, Hardware, Differences, Similarities"
+template: docs
+published: true
+---
+
+## Telling board versions apart
+
+### Version number
+The version number is on the back, at the top right next to the USB connector. This is the most reliable way to identify your Calliope mini.
+
+<Grid s={1} gap={0}>
+
+    ![Position of the production series number](./mini3_num.png)
+
+</Grid>
+
+<Grid s={2} gap={0}>
+
+    ![Position of the production series number](./mini2_num.png)
+    ![Position of the production series number](./mini1_num.png)
+
+</Grid>
+
+<!-- <Admonition type='note'>
+Some Calliope mini boards carry V1.2 as their version number. They are identical to the V1.3 boards and are therefore treated as V1.3.
+</Admonition> -->
+
+### Other features
+You can tell which Calliope mini you have by a few features:
+
+|                      | <V>V3</V>                    | <V>V2</V>                     | <V>V1.3</V>                               | <V>V0.3</V>             |
+| -------------------- | ---------------------- | ---------------------- | ---------------------------------- | ---------------- |
+| Board color          | black                  | blue                   | blue                               | blue             |
+| Back side            | all white              | all white              | white name field on blue           | all blue         |
+| Logo on front        | left                   | left                   | left                               | right            |
+| Flash memory         | none                   | soldered on at top right | none, solder pads present        | none             |
+
+## Versions
+
+### <V>V3.0</V>
+
+The Calliope mini 3 now has faster processors, USB-C, 3 RGB LEDs, a better motor driver, Jacdac connectors and a pin header.
+
+
+### <V>V2.1</V>
+
+Because of changes in the availability of parts, small hardware changes were made to version 2.0. This revised version has the number 2.1. It works the same way and has the same features as version 2.0.
+
+### <V>V2.0</V>
+
+Calliope mini REV2 is a revised version of the Calliope mini 1.3. The biggest new feature is an additional 128Mb flash memory that can hold up to 25 HEX files.
+
+### <V>V1.3</V>
+
+ V1.3 added another ground line to the motor port and updated the power supply so that battery and USB are separated when both are connected at the same time.
+
+
+ ### <V>V1.0</V>
+
+ Revision 1.0 is a revised version of the Calliope mini. Important changes: the buttons and the Grove connectors swapped places, so the buttons are easier to use. Also, two analog inputs were made available on the Grove connectors. In addition, better protection against electrostatic discharge was added. On this version, the logo is printed on the left side of the board, on the antenna
+
+ ### <V>V0.3</V>
+
+ Revision 0.3 of the Calliope mini was produced for the German government's IT Summit (IT-Gipfel) in 2016 and handed out to various schools and testers. You can recognize it by the Calliope mini logo printed to the right of the 5x5 LED matrix and by the buttons placed above the Grove connectors.

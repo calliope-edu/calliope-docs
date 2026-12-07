@@ -1,0 +1,56 @@
+---
+title: What's in the Box
+description: Here you can find an overview of what comes in the different Calliope mini packages.
+template: docs
+published: true
+docTitle: Getting started
+---
+
+# {title}
+
+The Calliope mini is available as a class set and individually as a starter box.
+
+## Calliope mini Starter Box
+
+
+Besides the Calliope mini, the Calliope mini starter box contains a battery holder, 2 AAA batteries, a USB cable, a rubber band and a quick start guide.
+
+### Contents
+- Calliope mini
+- Battery holder
+- 2 AAA batteries
+- USB cable
+- Rubber band
+- Quick start guide
+
+<Button text='Go to the Calliope shop' link='https://shop.calliope.cc' type='border' color="calliope" />
+  
+
+## Class Sets
+
+The Calliope mini class set for primary schools includes guides for students and teachers as well as alligator clips, copper tape and LEDs. You can buy it from Cornelsen Experimenta. You can request a quote at <info@cornelsen-experimenta.de>.  
+
+The class set for secondary school (from SEK I, grade 5 and up) lets you extend the Calliope mini quickly and easily with external sensors and actuators, thanks to the built-in Grove connectors.
+
+<Grid>
+<div>
+
+### Class Set Primary School
+- 20 Calliope mini starter boxes
+- 20 student workbooks
+- Teacher's guide
+- 40 alligator clips
+- Copper tape
+- LEDs 
+
+</div>
+<div>
+
+### Class Set SEK I
+- 20 Calliope mini starter boxes
+- 10 moisture sensors
+- 10 ultrasonic distance sensors
+
+</div>
+</Grid>
+

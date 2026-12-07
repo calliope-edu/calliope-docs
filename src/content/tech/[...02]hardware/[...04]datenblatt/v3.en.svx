@@ -1,0 +1,15 @@
+## Schematic Calliope mini 3
+
+<Button link="./assets/calliope-mini-3-schaltplan.pdf">PDF</Button>
+
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-01.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-02.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-03.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-04.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-05.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-06.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-07.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-08.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-09.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-10.png)
+![Schematic Calliope 3.0](./assets/Calliope_mini_3-11.png)

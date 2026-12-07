@@ -1,0 +1,18 @@
+## Schematic Calliope mini 1.3
+
+<Button link="./assets/Calliope-mini-1-3.pdf">PDF</Button>
+<Button link="./assets/Calliope-mini-1-3-seite1.png">PNG page 1</Button>
+<Button link="./assets/Calliope-mini-1-3-seite2.png">PNG page 2</Button><br>
+<Button link="./assets/Calliope-mini-1-3.sch">SCH</Button>
+<Button link="./assets/Calliope-mini-1-3.brd">BRD</Button>
+
+![Schematic Calliope mini 1.3 page 1](./assets/Calliope-mini-1-3-seite1.png)
+
+![Schematic Calliope mini 1.3 page 2](./assets/Calliope-mini-1-3-seite2.png)
+
+## Block diagram Calliope mini 1.3
+
+<Button link="./assets/calliope-mini-1.3-blockschaltbild.png">PNG</Button>
+
+![Block diagram Calliope mini 1.3](./assets/calliope-mini-1.3-blockschaltbild.png)
+

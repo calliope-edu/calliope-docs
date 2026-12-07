@@ -1,0 +1,104 @@
+---
+title: USB interface
+docTitle: Software
+seotitle: "USB interface"
+description: "Here you find information on how to update the USB firmware of your Calliope mini and how to load programs onto the Calliope mini over USB or WebUSB."
+tags: "Calliope mini, USB firmware, update, guide"
+template: docs
+published: true
+---
+
+<VersionNav/>
+
+## Firmware update
+
+You can download the USB firmware for the interface processor, formerly also called the "bootloader", here:
+
+<Versions>
+    <div slot="mini1">
+
+        ![mini1](./mini1_num.png)
+
+        <Button text="USB firmware V1" link="/downloads/v1_calliope_usbfirmware.hex"/>
+        <Button text="USB firmware V1.3" link="/downloads/v1_3_calliope_usbfirmware.hex"/>
+    </div>
+    <div slot="mini2">
+
+        ![mini3](./mini2_num.png)
+
+        <Button text="USB firmware V2" link="https://calliope.cc/faq/250818jlink_ob_calliope_mini_v2_0.hex"/>
+        <Button text="USB firmware V2.1" download link="https://calliope.cc/faq/250818jlink_ob_calliope_mini_v2_1.zip"/>
+    </div>
+    <div slot="mini3">
+
+        ![mini3](./mini3_num.png)
+
+        <Button text="USB firmware V3" link="/downloads/v3_calliope_usbfirmware.hex"/>
+
+    </div>
+</Versions>
+
+<Admonition type="note">
+The USB firmware differs between Calliope mini versions, because it needs different features and supports different processors. You find the version number on the back of the Calliope mini, next to the USB connector.
+</Admonition>
+
+**Installing the USB firmware:**
+
+1. Disconnect the Calliope mini from power!
+2. Hold down the reset button while you plug in the USB cable.
+3. The Calliope mini now shows up as a drive named "MAINTENANCE".
+4. Copy the USB firmware file to this drive.
+
+
+## HEX file format
+
+For drag-and-drop transfer to the Calliope mini, compiled programs are saved in the Intel HEX file format.
+Because of their different application processor, the Calliope mini <V>V1</V> and <V>V2</V> need different HEX files than the Calliope mini <V>V3</V>.
+<!-- To store programs for all Calliope minis in a single file, you can use the Universal HEX format. It simply joins the individual HEX files one after the other in one file, which is why the file is noticeably larger, at over 1 megabyte. You find more about the HEX format on the tech site of the micro:bit, which created the format, at https://tech.microbit.org/software/hex-format/. -->
+
+
+<Versions>
+    <div slot="mini1-2">
+
+<Admonition type="info">
+    Note: Calliope minis of version <V>V1</V> and <V>V2</V> support transferring Universal HEX files with the latest version of the USB firmware, see the section "Firmware update" at the top of this page.
+    </Admonition>
+
+
+<!-- ### Universal HEX Creator
+You can use the Universal HEX Creator to store HEX files for the Calliope mini V1-2 together with HEX files for the Calliope mini V3 in one file. The result is a program in a single file (Universal HEX format) that you can transfer to any Calliope mini.  -->
+</div>
+
+</Versions>
+
+
+## Web USB
+
+WebUSB creates a direct connection between the Calliope mini and the browser on your computer. Over this connection you can transfer programs quickly and easily and exchange serial data. To use it, you need MakeCode or the Python Editor and a Chromium-based browser such as Google Chrome, Microsoft Edge, Opera, or the free and open source browsers Chromium, Brave and Bromite.
+
+
+
+
+
+        <Versions>
+            <div slot="mini1">
+                <Admonition type="note">
+                WebUSB transfer works on the Calliope mini <V>V1.x</V> with the latest USB firmware.
+        </Admonition>
+    </div>
+    <div slot="mini2">
+        <Admonition type="note">
+         WebUSB works unofficially on the Calliope mini <V>V2.0</V> with the USB firmware for the Calliope mini <V>V1</V>.
+        </Admonition>
+</div>
+</Versions>
+<Versions>
+
+    <div slot="mini2">
+    <Admonition type="warning">
+        This disables the separate flash drive. It only works again once you install the USB firmware for <V>V2</V>.
+        </Admonition>
+    </div>
+
+
+</Versions>

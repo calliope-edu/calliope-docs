@@ -1,0 +1,91 @@
+---
+title: Error Codes
+docTitle: Software
+seotitle: "Calliope mini error codes and what they mean"
+description: "Learn more about the different error codes of the Calliope mini. Understand what each error message means and use it to fix problems."
+tags: "Calliope mini, error codes, board system errors, memory errors, garbage collector errors, JavaScript runtime errors, troubleshooting"
+template: docs
+published: true
+---
+
+Sometimes the Calliope mini cannot run code. In that case, the LED matrix shows a sad face, followed by an error number.
+This number is an error code. Different numbers have different meanings and can help you fix the problem.
+
+## Board system errors
+
+| Error code | Description                                                                   |
+|------------|-------------------------------------------------------------------------------|
+| **010**     | The internal I2C bus is not working                                          |
+| **020**     | There is no free memory on the Calliope mini                                 |
+| **030**     | A problem in the heap                                                        |
+| **040**     | The Calliope mini cannot run the script correctly. Flash a different .hex file and try again. |
+| **042**     | The Calliope mini cannot run the script correctly. Flash a different .hex file and try again. |
+| **043**     | An error occurred with the radio component of the Calliope mini              |
+| **050**     | An error occurred with the accelerometer component of the Calliope mini      |
+| **051**     | An error occurred with the magnetometer component of the Calliope mini       |
+| **090**     | A peripheral (e.g. SPI) was initialized incorrectly. Make sure that the "start" or "init" blocks in MakeCode appear only once, in "on start". |
+| **98**     | Assertion failed. This error occurs when a condition in MakeCode is false. |
+
+
+## Memory errors
+
+### Garbage collector errors
+
+| Error code | Description                                                                  |
+|------------|------------------------------------------------------------------------------|
+| **840**    | Allocation pointer is null or invalid                                        |
+| **841**    | Error in the garbage collection queue                                        |
+| **843**    | VTable entry is not free                                                     |
+| **844**    | GC allocation failed for the requested number of bytes                       |
+| **846**    | Invalid allocation thread                                                    |
+| **848**    | Allocation pointer beyond the allocation header                              |
+| **849**    | Allocation pointer is null                                                   |
+
+
+### Program access errors
+
+| Error code | Description                                                                   |
+|------------|-------------------------------------------------------------------------------|
+| **901**    | The object's type header is not valid                                         |
+| **902**    | The object's data part is larger than the length set for it                   |
+| **903**    | The object reference was deleted and the object is no longer valid            |
+| **904**    | The object size does not match the size defined for the type                  |
+| **905**    | An object vtable is invalid or not initialized                                |
+| **906**    | An internal resource error                                                    |
+| **907**    | The specified device resource does not exist                                  |
+| **909**    | The argument's value is out of range, or the type or format is invalid        |
+| **927**    | The program is not compatible with the Calliope mini version used. |
+| **928**    | The Calliope mini data log is full. Delete the existing data or flash a new program. |
+
+
+## JavaScript runtime errors
+
+### Invalid cast codes
+
+If the static type of x is a class C, but the dynamic type of x is not C, and you try to access a field of x or call a method of x, you get one of the following codes, depending on the dynamic type of x.
+
+
+| Error code | Description                                                                   |
+|------------|-------------------------------------------------------------------------------|
+| **980**    | If the value of x is undefined                                                |
+| **981**    | If the value of x is true or false                                            |
+| **982**    | If x is a number                                                              |
+| **983**    | If x is a string                                                              |
+| **984**    | If x is an object of a certain type                                           |
+| **985**    | If x is a function                                                            |
+| **989**    | If x is null                                                                  |
+
+
+
+
+## USB DAPLink errors
+
+| Error code | Description                                                                   |
+|------------|-------------------------------------------------------------------------------|
+| **502**    | The Calliope mini detected an internal error. This can happen during drag-and-drop flashing. Try disconnecting and reconnecting the Calliope mini. |
+| **503**    | An error occurred during the transfer. The Calliope mini detected an inconsistency in the transfer progress. |
+| **504**    | Transferring the hex file to the Calliope mini took too long and was stopped. |
+| **506**    | The hex file is out of the expected order. This can happen if you transfer a new hex file before the previous transfer has finished. |
+| **521**    | Transferring the hex file was interrupted because of a checksum error in the file format. |
+| **528**    | The Calliope mini detected an unsupported update. |
+| **529**    | The Calliope mini detected an incompatible image. |

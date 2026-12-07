@@ -1,0 +1,35 @@
+---
+title: Setup
+description: Here you learn how to get the Calliope mini up and running.
+template: docs
+published: true
+docTitle: Getting started
+---
+
+# {title}
+
+You can power the Calliope mini with the external battery pack or with the included USB cable. **[Here](https://calliope.cc/los-geht-s/erste-schritte#yellow)** you can find the guide with pictures.
+
+## Battery pack
+
+<ol>
+  <li>Put two AAA batteries into the battery pack.</li>
+  <li>Carefully plug the small white plastic end (JST plug) into the battery connector on the Calliope mini.</li>
+</ol>
+
+<Admonition type='warning'>
+Sometimes the cable of the battery pack is hard to unplug. In that case //Joern&Jasper please add
+</Admonition>
+
+## Computer / USB cable
+
+<ol>
+  <li>Take the USB cable and plug the smaller, narrower end into the USB port of the Calliope mini. It is at the top center of the board.</li>
+  <li>Plug the other end of the cable into the USB port of your computer.</li>
+</ol>
+
+<br>
+
+<Admonition type='tip'>
+Make sure that all cables and connectors are the right way round and firmly connected.
+</Admonition>

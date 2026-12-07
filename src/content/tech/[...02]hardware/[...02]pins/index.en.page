@@ -1,0 +1,243 @@
+---
+title: Pins
+docTitle: Hardware
+seotitle: "Calliope mini pins: hardware, pin header, functions"
+description: "The Calliope mini has various pins that you can program and use to exchange data. Learn more about the pin assignment, functions and technical details. Pinout images for the different versions are also provided."
+tags: "Calliope mini pins, Hardware, Pin header, Functions, Pinout, MakeCode"
+template: docs
+published: true
+---
+
+<script>
+    import { selectedBoardVersion } from '$lib/scripts/store.js';
+    import PinoutV3 from './PinoutV3.svelte';
+</script>
+
+{description}
+
+## Overview
+
+<VersionNav />
+
+<ul>
+
+    <!-- <li>Pins for the LED display: <br>To use display pins for other things, the LED matrix has to be turned off in the editor with <a href="https://makecode.calliope.cc/reference/led/enable">enable LED display</a>.</li> -->
+
+<Versions>
+    <div slot="mini1-2">
+        <li>The pin header has 20 programmable general purpose input/output (GPIO) pins.<br>Some pins are already used by other functions.</li>
+        <li>6 ring pads for banana plugs or alligator clips, 4 of them are programmable touch pins</li>
+        <li>P0, P1, P2, P3 are free I/O pins for general use</li>
+        <li>C4 - C15 are display pins and can be used when the display is turned off.</li>
+        <li>C16, C17 are shared with the right Grove connector A1</li>
+        <li>C18, C19 are shared with the left Grove connector A0</li>
+        <li>A+ and B+ are motor pins for connecting up to two motors</li>
+    </div>
+    <div slot="mini3">
+        <li>The pin header has 21 programmable general purpose input/output (GPIO) pins.<br>Some pins are already used by other functions.</li>
+        <li>6 ring pads for banana plugs or alligator clips, 4 of them are programmable touch pins</li>
+        <li>P0, P1, P2, P3, C8, C9, C13, C14, C15 are free I/O pins for general use</li>
+        <li>C4, C6, C7, C10, C18 are display pins and can be used when the display is turned off.</li>
+        <li>C12 is used for the Jacdac connector.</li>
+        <li>C13, C14, C15 can be used as SPI pins.</li>
+        <li>C16, C17 are shared with the right Grove connector A1</li>
+        <li>C19, C20 are shared with the left Grove connector A0</li>
+        <li>M0-, M1-, M0+, M1+ are motor pins for connecting two motors</li>
+        <li>Logo pin on the back</li>
+        <li> The display pins are <b>high drive</b> pins and supply up to about 15mA. <b>Caution</b>: turn off the display if you want to use them. </li>
+</div>
+    </Versions>
+</ul>
+
+<Versions>
+  <div slot="mini1">
+
+    ![Pinout](./calliope_mini_1.3_pinout_fin.jpg)
+
+  </div>
+  <div slot="mini2">
+
+    ![Pinout](./calliope_mini_pinout_de_21.svg)
+
+  </div>
+  <div slot="mini3">
+
+    ![Pinout](./calliopev3_front.svg)
+
+
+    ----
+
+    ## Pin header
+
+    <PinoutV3 />
+
+
+  </div>
+</Versions>
+
+<!-- Insert graphic of the pin header here: -->
+
+<!-- {#if activePin !== ""}
+    <h3>{activePin.name}</h3>
+    {#if activePin.interface !== ""}
+        <p>The pin {activePin.name} uses the interface {activePin.interface}.</p>
+    {/if}
+{/if} -->
+
+----
+
+## Output voltage
+
+<!--
+
+Voltage:
+- Vcc (usually 3.3V)
+- Sensors and actuators that run on 5V do not work in most cases and should be powered by an external power source and connected to the Calliope mini through a level shifter.
+
+Current:
+- Standard drive: max 5mA, pins: P0, P1, P3, C4, C6, C8, C9, C10, C11, C16, C17, C18,
+- High drive: max 15mA, pins: P2, C7, C12, C15, C5, C13, C14, C19, C20
+
+- for all pins it is **100 mA in total**
+
+<Admonition type='warning'>
+<No>
+Never connect several loads of 15mA, such as 2 LEDs, to one I/O pin.
+</No>
+
+<Yes>
+Use different I/O pins or a transistor circuit instead. Make sure that the total of <b>100 mA</b> is not exceeded.
+</Yes>
+</Admonition> -->
+
+The output voltage of the pins is as high as the VCC voltage.
+
+
+    <Admonition type='note'>
+
+        You can find more detailed information about powering the Calliope mini through the pins under <a href="../stromversorgung/">Power supply</a>
+
+    </Admonition>
+
+----
+
+## Touch pins
+
+Each of the 6 corners of the star-shaped Calliope mini has a large pin. You can connect alligator clips to them, or use them to react to touch. Two of the pins are GND and 3.3V, and 4 of them are programmable I/O pins.
+All 4 pins can send and receive both analog and digital values.
+
+### Touch mode
+To set one of the touch pins to 1 in **resistive touch mode**, you also have to touch GND. If you want to use it in **capacitive touch mode**, you can set this in your program, e.g. in MakeCode.
+You can find more information about the different touch modes [here](https://makecode.microbit.org/reference/pins/touch-set-mode).
+<!-- change URL to the makecode.calliope.cc docs later -->
+
+<Admonition type='info'>
+
+There are two kinds of touch:
+
+- **Capacitive touch**: With capacitive touch, the Calliope mini detects a change in the capacitance of a pin or a conductive surface (like the touch logo) when your finger touches it or comes very close to it.
+- **Resistive touch**: With resistive touch, a current flow from the touched pin to the GND pin is detected. Your body needs a connection to GND (either by touching it or by attaching a cable to your clothes) while you touch the input pin, to close the circuit between the two pins.
+
+</Admonition>
+
+<Admonition type='note'>
+<V>V1</V> and <V>V2</V> do not support capacitive touch.
+</Admonition>
+
+----
+
+## Analog and digital pins
+
+<li>All pins can write analog and digital values and read digital values</li>
+    <Versions>
+        <div slot="mini1-2">
+            <li>several pins can read analog values: P1, P2, C4, C5, C6, C16, C17 (see table below)</li>
+        </div>
+        <div slot="mini3">
+            <li>several pins can read analog values: P0, P1, P2, C4, C10, C16, C18 (see table below)</li>
+        </div>
+    </Versions>
+
+
+<Admonition type='info'>
+
+In signal processing, data is generally transmitted in two different forms:
+
+- **Digital**: A binary, digital signal is on or off, 1 or 0. It is stepped, countable and lossy (discrete values).
+- **Analog**: An analog signal, on the other hand, changes continuously and smoothly over time. In theory, it can take an infinite number of values within a range.
+
+</Admonition>
+
+### Digital-to-analog converter (DAC)
+The built-in digital-to-analog converter of the Calliope mini converts the analog signals for the processor, which can only process digital signals. The data is written in the range **0 - 1023** and can be read in the same way as analog values in the editor or over the serial connection.
+
+### PWM
+
+To dim an LED or change the speed of a motor, you would have to change the voltage in an analog way. But the output of the pins is always 3.3 V. Pulse-width modulation simulates an analog signal by switching on and off quickly with different period lengths. This signal can take different stepped values. <br>
+{#if $selectedBoardVersion == 3}
+    You can generate up to 4 PWM signals at the same time before they start to become uneven and stepped.
+{:else}
+    You can generate up to 3 PWM signals at the same time before they start to become uneven and stepped.
+{/if}
+
+
+<Versions>
+
+<div slot="mini3">
+
+## Complete pinout
+
+
+| Calliope mini V3<br>Pinout / signal name | Calliope mini V3<br>Pin header | MakeCode                |
+| ------------------------------- | ---------------------- | ----------------------- |
+| Speaker                         |                        |                         |
+| SPI_EXT_MISO                    | C14                    | C14                     |
+| PAD0                            | P0                     | P0                      |
+| PAD1                            | P1                     | P1                      |
+| PAD2                            | P2                     | P2                      |
+| MIC_IN                          |                        | MIC                     |
+| UART_INT_RX                     |                        |                         |
+| RGB_DIN                         |                        | RGB LED                 |
+| I2C_INT_SCL                     |                        |                         |
+| GPIO2                           | C9                     | C9                      |
+| GPIO1                           | C8                     | C8                      |
+| COL2                            | C7                     | C7                      |
+| GPIO4                           | C12                    | C12                     |
+| SPI_EXT_MOSI                    | C15                    | C15                     |
+| BTN_A                           | C5                     | C5                      |
+| ROW3                            |                        |                         |
+| I2C_INT_SDA                     |                        |                         |
+| SPI_EXT_SCK                     | C13                    | C13                     |
+| NC                              |                        |                         |
+| ROW5                            |                        |                         |
+| RUN_MIC                         |                        |                         |
+| ROW1                            |                        |                         |
+| ROW2                            |                        |                         |
+| BTN_B                           | C11                    | Button B                |
+| ROW4                            |                        |                         |
+| I2C_INT_INT                     |                        |                         |
+| I2C_EXT_SCL                     | C19                    | A0 SCL                  |
+| MOTOR_AIN2                      |                        | Leads to motor M0.      |
+| COL1                            | C4                     | C4                      |
+| Grove1.A0                       | C16                    | A1 RX                   |
+| COL5                            | C10                    |                         |
+| COL3                            | C18                    |                         |
+| I2C_EXT_SDA                     | C20                    | A0 SDA                  |
+| MOTOR_AIN1                      |                        | Leads to motor M0.      |
+| GPIO3                           | C17                    | A1 TX                   |
+| PAD3                            | P3                     | P3                      |
+| LOGO                            |                        | Touch logo              |
+| COL4                            | C6                     | C6                      |
+| MOTOR_MODE                      |                        |                         |
+| MOTOR_BIN1                      |                        | Leads to motor M1.      |
+| UART_INT_TX                     |                        |                         |
+| MOTOR_BIN2                      |                        | Leads to motor M1.      |
+
+</div>
+
+</Versions>
+
+<style>
+
+
+        </style>

@@ -1,0 +1,15 @@
+| Part/Component | Manufacturer part | Properties |
+| :------ | :-- | :------------- |
+| Application processor | Nordic nRF51822 | 32-bit ARM Cortex M0 processor (16MHz)<br>Memory Size: 256kB Flash, 16kB RAM |
+| Interface processor | NXP KL26z | 512KB flash, 128KB SRAM |
+| Motion sensor | Bosch BMX055 | Accelerometer, gyroscope, magnetometer |
+| 5x5 LED matrix | - | Red, light sensor |
+| MEMS microphone | SPU0410HR5H-PB | -42dB ±3dB at 94dB SPL, SNR: 59dB |
+| DC motor driver | TI DRV8837 | Connection for 2 DC motors |
+| Speaker | MLT-8530 | - |
+| RGB LED | SK6812MINI | - |
+| Reset button | -  | Restart |
+| 2 buttons | - | A and B |
+| 2 Grove ports | 1125S-SMT-XP | I2C, UART |
+| JST battery connector | S2B-PH-SM4-TB(LF)(SN) | Power supply, 3.3 V |
+| USB Micro B connector | - | Power supply and programming |

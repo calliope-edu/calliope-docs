@@ -1,3 +1,4 @@
 {
-	"tech/tools/ml-machine": "tech/tools/ki-training"
+	"tech/tools/ml-machine": "tech/tools",
+	"tech/tools/ki-training": "tech/tools"
 }

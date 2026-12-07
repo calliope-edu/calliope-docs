@@ -1,0 +1,127 @@
+---
+title: Modules
+description: 
+template: docs
+published: True
+docMenu: python
+---
+
+The Calliope module gives you access to all the hardware built into the Calliope mini.
+
+### Functions
+
+```js
+panic(n)
+```
+
+```python
+panic(255)
+```
+
+Enters panic mode. This stops all execution, shows an error code on the Calliope mini display and requires a restart:
+
+**Parameters:** n - Any whole number between 0 and 255 to set an error code.
+
+```js
+reset()
+```
+
+Restart the board.
+
+```python
+running_time()
+```
+
+**Returns:** The number of milliseconds since the board was switched on or restarted.
+
+```js
+scale(value, from_, to)
+```
+
+Converts a value from one range to another range.
+For example, to convert 30 degrees from Celsius to Fahrenheit:
+
+```python
+temp_fahrenheit = scale(30, from_=(0.0, 100.0), to=(32.0, 212.0))
+```
+
+This can be useful to convert values between inputs and outputs, for example an accelerometer value to a speaker volume.
+
+If one of the numbers in the to parameter is a floating point number (for example a decimal number like 10.0), the function returns a floating point number. If both are whole numbers (for example 10), it returns a whole number:
+
+```python
+returns_int = scale(accelerometer.get_x(), from_=(-2000, 2000), to=(0, 255))
+```
+
+Negative scaling is also supported. For example, scale(25, from_=(0, 100), to=(0, -200)) returns -50.
+
+**Parameters:**<br>    
+• value - A number to convert.<br>
+• from - A tuple that defines the range to convert from.<br>
+• to - A tuple that defines the range to convert to.<br>
+
+**Returns:** The value converted to the to range.
+
+```js
+set_volume(volume)
+```
+
+Set the output volume of the Calliope mini speaker and the pins:
+
+```python
+set_volume(127)
+```
+
+**Parameters:** volume - A whole number between 0 and 255 to set the volume.
+
+
+```js
+sleep(n)
+```
+
+Wait for n milliseconds. One second is 1000 milliseconds, so sleep(1000) pauses execution for one second.
+
+**Parameters:** n - A whole number or floating point number that sets the number of milliseconds to wait.
+
+```js
+un_every(callback, days=None, h=None, min=None, s=None, ms=None)
+```
+
+Schedules a function to run at the interval given by the time arguments.
+
+run_every can be used in two ways:
+
+As a **decorator** - placed above the function to schedule. For example:
+
+```python
+set_volume(127)
+```
+
+As a **function** - pass the callback as a positional argument. For example:
+
+```python
+set_volume(127)
+```
+
+Each argument stands for a different time unit, and they add up. So run_every(min=1, s=30) runs the callback every one and a half minutes.
+
+If an exception is raised inside the callback function, the function stops. To avoid this, you can catch exceptions with try/except.
+
+**Parameters:**
+
+- *callback* - Function that is called at the given interval.
+- *days* - Sets the day mark for the schedule.
+- *h* - Sets the hour mark for the schedule.
+- *min* - Sets the minute mark for the schedule.
+- *s* - Sets the second mark for the schedule.
+- *ms* - Sets the millisecond mark for the schedule.
+
+
+```js
+temperature()
+```
+
+**Returns:** A whole number with the temperature of the Calliope mini in degrees Celsius.
+
+
+

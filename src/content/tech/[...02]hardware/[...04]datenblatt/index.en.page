@@ -1,0 +1,28 @@
+---
+title: Schematics
+docTitle: Hardware
+seotitle: "Calliope mini schematics: hardware, versions V1, V2, V3"
+description: "Learn more about the technical details of the Calliope mini from its schematics."
+tags: "Calliope mini schematic, Hardware, Versions, V1, V2, V3, Schematics"
+template: docs
+published: true
+---
+
+<script>
+  import V1 from './v1.en.svx'
+  import V2 from './v2.en.svx'
+  import V3 from './v3.en.svx'
+
+</script>
+
+<Versions navbar>
+  <div slot="mini1">
+    <V1 />
+  </div>
+  <div slot="mini2">
+    <V2 />
+  </div>
+  <div slot="mini3">
+    <V3 />
+    </div>
+  </Versions>

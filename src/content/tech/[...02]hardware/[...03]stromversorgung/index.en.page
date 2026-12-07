@@ -1,0 +1,81 @@
+---
+title: Power supply
+docTitle: Hardware
+seotitle: "Calliope mini power supply: batteries, USB-C, VM pin"
+description: "Learn more about the ways to power the Calliope mini. Get important information about power consumption and the power available at the pins and for external sensors."
+tags: "Calliope mini power supply, Batteries, USB-C, VM pin, Voltage, Power consumption"
+template: docs
+published: true
+---
+
+<script>
+import { selectedBoardVersion } from '$lib/scripts/store.js';
+</script>
+
+<VersionNav />
+
+## Input voltage and current of the Calliope mini
+You can power the Calliope mini in the following ways:
+<Versions>
+    <div slot="mini1-2">
+        <ul>
+        <li>with 2x AAA batteries through the JST battery connector (max 3.3V) </li>
+        <li>through the Micro USB connector (5V)</li>
+        <li>through the plus pin (VCC), max 3.3V
+            <ul>
+                <li>Protect the circuit against reverse polarity and overvoltage here!</li></ul></li>
+        <li>The Calliope mini needs up to 40mA, depending on how many components are turned on. </li>
+    </ul>
+
+        <Admonition type='info'>
+            The VM pin does not power the Calliope mini, only the motors, with up to 9V.
+            </Admonition>
+    </div>
+
+
+    <div slot="mini3">
+        <ul>
+        <li> through the JST battery connector (max 5V):
+<ul> <li> with 2x AAA batteries (default)
+<li> or a LiPo cell.
+<br> <b> Caution: the Calliope mini 1 and 2 only handle up to 3.3V here! A higher voltage would damage them. </b> </li> </ul>
+<li>through the USB-C connector (5V)</li>
+<li>through the VM pin (max 9V)</li>
+<li>through the plus pin (VCC), max 3.3V
+    <ul>
+        <li>Protect the circuit against reverse polarity and overvoltage here!</li></ul></li>
+<li>The Calliope mini needs up to 60mA, depending on how many components are turned on.</li>
+</ul>
+    </div>
+
+
+</Versions>
+
+
+
+## Output voltage and current at the pins
+The Calliope mini can power external devices in the following ways.
+### Voltage:
+    - VCC corner (usually 3.3V)
+        - with batteries, the actual voltage depends on the battery charge.
+    - Sensors and actuators that run on 5V do not work in most cases and should be powered by an external
+    power source. {#if $selectedBoardVersion == 3} You can connect the external power source to the VM pin (max 9V) on the pin header
+    to power the Calliope mini as well.{:else} The Calliope mini can also be powered with 3.3V at the VCC and GND corners through a level shifter.{/if}
+
+
+### Current:
+    - With the RGB LEDs turned off, the Calliope mini can supply a total of <b>{#if $selectedBoardVersion == 3}200{:else}
+100{/if}mA </b> to external loads.
+    - Each pin can supply 5mA{#if $selectedBoardVersion == 3}, but the display pins C4, C6, C7, C10 and C18 are **high drive** pins and supply up to about 15mA. Caution: turn off the display{/if}
+
+<!--
+    <Admonition type='warning'>
+    <No>
+    Never connect several loads of 15mA, such as 2 LEDs, to one I/O pin.
+    </No>
+
+    <Yes>
+    Use different I/O pins or a transistor circuit instead. Make sure that the total of
+    <b>{#if $selectedBoardVersion == 3}200{:else}100{/if}mA</b> is not exceeded.
+    </Yes>
+    </Admonition> -->

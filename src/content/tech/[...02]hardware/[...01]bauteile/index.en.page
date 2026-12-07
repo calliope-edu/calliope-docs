@@ -1,0 +1,256 @@
+---
+title: Components
+docTitle: Hardware
+seotitle: "Calliope mini components: hardware, processors, LEDs, buttons, sensors and more"
+description: "Explore the many components of the Calliope mini hardware, including processors, LEDs, buttons, sensors and more. Learn about specifications, features and technical details."
+tags: "Calliope mini hardware, Microcontroller components, Processor specifications, LED matrix, Programmable buttons, Sensor integration, RGB LEDs, Audio components, Motor driver, Calliope mini documentation"
+template: docs
+published: true
+---
+
+<script>
+    import V1Datenblatt from './v1.en.svx';
+    import V2Datenblatt from './v2.en.svx';
+    import V3Datenblatt from './v3.en.svx';
+</script>
+
+<VersionNav/>
+
+## Overview
+<Versions>
+    <div slot="mini1">
+        <V1Datenblatt />
+    </div>
+    <div slot="mini2">
+        <V2Datenblatt />
+    </div>
+    <div slot="mini3">
+        <V3Datenblatt />
+    </div>
+</Versions>
+
+## Application processor
+
+
+<Versions>
+
+    <div slot="mini1-2">
+
+        <i>Manufacturer part: Nordic nRF51822</i>
+
+    - Memory size: 256kB Flash, 16kB RAM
+
+
+    </div>
+    <div slot="mini3">
+        <i>Manufacturer part: NRF52833-QIAA-R</i>
+
+    - Memory size: 512kB Flash, 128kB RAM
+
+
+    </div>
+
+    - Runs programs and is connected to all components of the Calliope mini
+    - Interfaces: ADC, I²C, PWM, SPI, UART, USB
+    - Bluetooth antenna, temperature measurement
+
+
+</Versions>
+
+
+----
+
+## Interface processor
+
+<Versions>
+    <div slot="mini1">
+        <i>Manufacturer part: NXP KL26z</i>
+    </div>
+    <div slot="mini2">
+        NXP KL26z
+
+        In Calliope mini version <V>2.1</V>, this processor was replaced by the
+        Raspberry Pi RP2040.
+
+    </div>
+    <div slot="mini3">
+        <i>Manufacturer part: NRF52820-QDAA-D</i>
+    </div>
+
+    - receives the program over USB and loads it onto the application processor
+    - provides a serial connection to the application processor (virtual COM port)
+    - no Bluetooth
+
+
+</Versions>
+
+----
+
+<Versions>
+
+    <div slot="mini2" >
+        <Gap h="1" />
+
+## Flash
+
+<i>Manufacturer part: ISSI IS25LP, 16MB, 166MHZ</i>
+
+The Calliope mini 2 has built-in flash memory that can store up to 25 programs.
+You can find more information about the 25 programs on the **[Calliope website](https://calliope.cc/calliope-mini/25programme )**
+
+----
+
+    </div>
+</Versions>
+
+## LED matrix
+
+The LED matrix of the Calliope mini has 25 red LEDs in a 5x5 grid. You can use it to show numbers and text, but also images and even animations. You can change the brightness of each pixel.
+
+### Light measurement
+
+Some of the LEDs can also measure the light level.
+Most editors give the light level as a number from 0 to 255, where 0 is the darkest and 255 the brightest value.
+
+<Admonition type='note'>
+Note that the LED columns and rows are mapped differently on the Calliope mini V3 than on the V1 or V2.
+On a Calliope mini V3, the top LED row is used to measure light, while on a V1 or V2 it is spread over the whole display. In practice, this means that a Calliope mini V3 shows a light level of 0 when you cover the top LED row.
+</Admonition>
+
+----
+
+## Buttons
+
+The Calliope mini has 3 buttons.
+**Buttons A and B** are programmable. You can use them as input to control your programs. The **reset button** is not programmable. It is built into the firmware and restarts the program on the Calliope mini.
+
+----
+
+## Motion sensor
+
+<Versions>
+    <div slot="mini1-2">
+
+        <i>Manufacturer part:Bosch BMX055</i>
+        <Gap h="1" />
+        <li>Accelerometer, gyroscope, magnetometer, 9-axis sensor</li>
+
+    </div>
+    <div slot="mini3">
+        <i>Manufacturer part:LSM303AGR</i>
+        <Gap h="1" />
+        <li>Accelerometer, magnetometer, temperature</li>
+        <li>6-axis sensor</li>
+        <li><a href="https://www.mouser.de/datasheet/2/389/lsm303agr-1849768.pdf">Datasheet</a></li>
+
+    </div>
+
+    <li>connected via I2C</li>
+    <Gap h="1" />
+    With the motion sensor, the Calliope mini can measure its position and in which direction and how strongly it is moved.
+
+</Versions>
+
+----
+
+## RGB LEDs
+
+
+
+<Versions>
+    <div slot="mini1-2">
+
+        <i>Manufacturer part: SK6812MINI</i>
+        <Gap h="1" />
+        The Calliope mini has a built-in RGB LED that can show 255 colors per color channel (red, green, blue). This adds up to 256^3 = 16,777,216 colors.
+    </div>
+    <div slot="mini3">
+        <i>Manufacturer part: WS2812C-2020</i>
+        <Gap h="1" />
+        The Calliope mini has three built-in RGB LEDs that can show 255 colors per color channel (red, green, blue). This adds up to 256^3 = 16,777,216 colors.
+    </div>
+    The RGB LEDs are addressable pixels, so-called NeoPixels. These are special RGB LEDs that you can program one by one, similar to the single pixels on a display.
+</Versions>
+
+
+----
+
+## Speaker
+
+<Versions>
+    <div slot="mini3">
+        <i>Manufacturer part: piezo speaker (MLT-8530)<i>
+            <Gap h="1" />
+    </div>
+
+The Calliope mini can play music and sounds with its built-in piezo speaker. A piezo speaker is based on the piezoelectric effect. The name comes from the ancient Greek word piezein, which means to press or squeeze. When you apply a voltage to the material, it changes shape in the rhythm of the frequency. This way, an audio signal made of different frequencies is turned into sound waves.
+</Versions>
+
+----
+
+## Microphone
+
+<i>Manufacturer part: SPU0410HR5H-PB</i>
+<Gap h="1" />
+With the MEMS microphone, you can measure the sound pressure level (SPL) and the volume.
+
+----
+
+## Motor driver
+
+<Versions>
+    <div slot="mini1-2">
+        <i>Manufacturer part: DRV8837</i>
+
+        This motor driver is made of an H-bridge circuit.
+        You can connect up to two motors. With one motor connected, you can use all motor modes. With two motors connected, they have to share the H-bridge: both motors can only drive forward or backward at the same time, but not in opposite directions.
+
+        **One motor logic:**
+
+        | IN1 | IN2 | OUT1 | OUT2  | Mode      |
+        |-----|-----|------|-------|-----------|
+        | 0   | 0   | Z    | Z     | Coast     |
+        | 0   | 1   | L    | H     | Reverse   |
+        | 1   | 0   | H    | L     | Forward   |
+        | 1   | 1   | L    | L     | Brake     |
+
+        *H = high-side switch on, L = low-side switch on, Z = both switches off*
+
+        [Datasheet DRV8837](https://www.ti.com/lit/ds/symlink/drv8837.pdf?ts=1654067963185&ref_url=https%253A%252F%252Fwww.google.com%252F)
+
+        <b>Two motors logic:</b>
+
+        | IN1 | IN2 | OUT1 | OUT2  | Motor1        | Motor2        |
+        |-----|-----|------|-------|---------------|---------------|
+        | 0   | 0   | Z    | Z     | Brake         | Brake         |
+        | 0   | 1   | L    | H     | Accelerate    | Brake         |
+        | 1   | 0   | H    | L     | Brake         | Accelerate    |
+        | 1   | 1   | L    | L     | Forward       | Forward       |
+
+        *H = high-side switch on, L = low-side switch on, Z = both switches off*
+
+    </div>
+    <div slot="mini3">
+
+        <i>Manufacturer part: DRV8835</i>
+        <Gap h="1" />
+
+        This motor driver has 2 separate H-bridge drivers, so it can control 2 DC motors independently of each other. We specify the maximum input voltage as 9V. The maximum current is limited by protection diodes and is 1A in total.
+        Here is a link to the [datasheet](https://www.ti.com/lit/ds/symlink/drv8835.pdf)
+
+
+        **Quick facts:**
+
+
+        - Controls 2 motors, each motor can run forward and backward
+        - You can connect the motors to the pin header at M0+- and M1+-
+        - Maximum input voltage 9V; maximum current 1A in total, or 0.5A per motor with two motors
+        - Runs in phase/enable mode (Mode=1), which means that in the firmware a digital signal controls the motor direction and a [PWM](https://en.wikipedia.org/wiki/Pulse-width_modulation) signal controls the speed
+
+
+
+        You can find more information, as well as the schematic, block diagram and pin assignment, **[here](https://calliope-mini.github.io/v30/)**
+    </div>
+</Versions>
+
+

@@ -1,0 +1,115 @@
+---
+title: Seeed Grove UART Wifi V2 Modul Update
+docTitle: Tools
+seotitle: "Firmware des Grove WiFi-Moduls V2.0 mit dem Calliope mini 3 flashen"
+description: "Erfahre hier, wie du die Firmware des Seeed Grove UART WiFi V2.0 mit dem Calliope mini 3 ausliest, sicherst und neu flashst."
+tags: "Calliope mini, WiFi, WLAN, Grove, Seeed, ESP8266, ESP8285, esptool, Firmware, AT"
+template: docs
+published: true
+---
+
+<Admonition type='note' title='NUR FÜR ERFAHRENE NUTZER:INNEN'>
+
+Diese Anleitung richtet sich an erfahrene Nutzer:innen. Für den Betrieb des WiFi-Moduls mit dem Calliope mini ist sie **nicht nötig**: Das Modul wird mit einer funktionierenden Firmware ausgeliefert.
+
+</Admonition>
+
+Das [Seeed Grove UART WiFi V2.0](https://wiki.seeedstudio.com/Grove-UART_Wifi_V2/) basiert auf einem ESP8285 (ESP8266 mit 1 MB Flash). Mit dem Calliope mini 3 als USB-Seriell-Brücke und dem Programm `esptool` kann die Firmware des Moduls ausgelesen, gesichert und neu geschrieben werden, ganz ohne zusätzlichen USB-Seriell-Adapter.
+
+## Downloads
+
+#### ESP-Brücke für den Calliope mini 3
+
+Programm für den Calliope mini 3, das ihn zur USB-Seriell-Brücke macht.
+
+<Button text="Brücke herunterladen (.hex)" link="/downloads/calliope-mini-3-esp-bridge.hex" download="calliope-mini-3-esp-bridge.hex"/>
+
+#### Werksfirmware (AT v1.6.1)
+
+Die Firmware, mit der das Modul ausgeliefert wird: Espressif NonOS AT v1.6.1. Vollständiges 1-MB-Abbild, ohne gespeicherte WLAN-Zugangsdaten.
+
+<Button text="Werksfirmware herunterladen (.bin)" link="/downloads/grove-wifi-v2-stock-at-v1.6.1.bin" download="grove-wifi-v2-stock-at-v1.6.1.bin"/>
+
+#### ESP-AT v2.3.0
+
+Espressif ESP-AT v2.3.0 (`ESP8266_1MB`), eingestellt auf die Pins des Grove-Moduls (TX GPIO1, RX GPIO3, 115200 Baud). Vollständiges 1-MB-Abbild.
+
+<Button text="ESP-AT v2.3.0 herunterladen (.bin)" link="/downloads/grove-wifi-v2-esp-at-v2.3.0.bin" download="grove-wifi-v2-esp-at-v2.3.0.bin"/>
+
+## Voraussetzungen
+
+- Calliope mini 3 und USB-Kabel
+- Seeed Grove UART WiFi V2.0
+- [esptool](https://docs.espressif.com/projects/esptool/) (Version 5), z.B. installiert mit `pip install esptool`
+
+Die Befehle unten verwenden den Anschluss `/dev/ttyACM0` (Linux). Unter macOS heißt er z.B. `/dev/cu.usbmodem…`, unter Windows `COM3` o.ä. Unter Linux muss der Benutzer Mitglied der Gruppe `dialout` sein, siehe [Linux](../../software/linux/).
+
+## Anleitung
+
+<Steps>
+    <Step title="Brücke auf den Calliope mini 3 laden" orientation="vertical">
+
+Die Datei `calliope-mini-3-esp-bridge.hex` auf das Laufwerk **MINI** kopieren. Läuft die Brücke, zeigt das Display ein **B**.
+
+    </Step>
+    <Step title="WiFi-Modul anschließen" orientation="vertical">
+
+Das Modul an den Grove-Anschluss **A1** anschließen.
+
+    </Step>
+    <Step title="Bootloader des Moduls starten" orientation="vertical">
+
+Am Modul **BOOT** gedrückt halten, **RESET** drücken und loslassen, dann **BOOT** loslassen. Das ist **vor jedem** `esptool`-Befehl nötig, da `esptool` das Modul über die Brücke nicht selbst zurücksetzen kann.
+
+    </Step>
+    <Step title="Verbindung prüfen" orientation="vertical">
+
+```bash
+esptool --chip esp8266 -p /dev/ttyACM0 -b 115200 --before no-reset --after no-reset --no-stub flash-id
+```
+
+Die Ausgabe sollte einen `ESP8285` mit `1MB` Flash melden. Mit `--no-stub` spricht `esptool` direkt den Bootloader des Moduls an, ohne vorher ein Hilfsprogramm (Stub) in den Arbeitsspeicher des Moduls zu laden. Zum Sichern und Schreiben wird der Stub gebraucht, dort also kein `--no-stub` angeben.
+
+    </Step>
+    <Step title="Aktuelle Firmware sichern (empfohlen)" orientation="vertical">
+
+Vor jedem Befehl den Bootloader neu starten (Schritt 3). Ein Auslesevorgang dauert etwa 2 Minuten. Die Prüfsummen beider Dateien müssen gleich sein.
+
+```bash
+esptool --chip esp8266 -p /dev/ttyACM0 -b 115200 --before no-reset --after no-reset read-flash 0 0x100000 sicherung-a.bin
+esptool --chip esp8266 -p /dev/ttyACM0 -b 115200 --before no-reset --after no-reset read-flash 0 0x100000 sicherung-b.bin
+md5sum sicherung-*.bin
+```
+
+    </Step>
+    <Step title="Neue Firmware schreiben" orientation="vertical">
+
+Bootloader neu starten (Schritt 3), dann z.B. ESP-AT v2.3.0 schreiben:
+
+```bash
+esptool --chip esp8266 -p /dev/ttyACM0 -b 115200 --before no-reset --after no-reset write-flash --flash-mode dout --flash-size 1MB 0x0 grove-wifi-v2-esp-at-v2.3.0.bin
+```
+
+Für die Werksfirmware stattdessen `grove-wifi-v2-stock-at-v1.6.1.bin` angeben. `esptool` prüft das Geschriebene und meldet am Ende `Hash of data verified`.
+
+    </Step>
+    <Step title="Firmware prüfen" orientation="vertical">
+
+Am Modul nur **RESET** drücken. Die Brücke läuft weiter, das Modul kann direkt per AT-Befehl angesprochen werden:
+
+```bash
+python3 -m serial.tools.miniterm --eol CRLF /dev/ttyACM0 115200
+```
+
+`AT+GMR` eingeben: Das Modul antwortet mit seiner Firmware-Version. Beenden mit `Strg` + `]`.
+
+    </Step>
+</Steps>
+
+## Hinweise
+
+- **Baudrate:** Die Brücke arbeitet fest mit 115200 Baud. Bei `esptool` daher immer `-b 115200` angeben, sonst bricht die Verbindung nach dem Start ab.
+- **Webseiten-Tools:** Browser-Tools wie esptool-js wechseln oft die Baudrate oder senden große Datenblöcke ohne Pause und funktionieren über die Brücke nicht zuverlässig. Wir empfehlen das Kommandozeilen-Programm `esptool`.
+- **WLAN-Zugangsdaten:** Beim Schreiben eines vollständigen Abbilds werden im Modul gespeicherte WLAN-Zugangsdaten gelöscht. Umgekehrt enthält eine eigene Sicherung (Schritt 5) diese Zugangsdaten, sie sollte daher nicht weitergegeben werden.
+- **Fehler beim Laden des Stubs:** Meldet `esptool` z.B. `Packet content transfer stopped` oder `Failed to write to target RAM`, den Bootloader neu starten (Schritt 3) und den Befehl wiederholen.
+- **Fehlgeschlagenes Schreiben:** Bricht das Schreiben ab, startet das Modul nicht mehr. Der Bootloader liegt aber in einem nicht löschbaren Speicher: Schritt 3 funktioniert weiterhin, die Firmware kann einfach erneut geschrieben werden.

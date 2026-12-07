@@ -1,0 +1,40 @@
+
+## Schematic Calliope mini 2.0
+
+<Button link="./assets/calliope-mini-2-schaltplan.pdf">PDF</Button>
+<Button link="./assets/calliope-mini-2-schaltplan-1.png">PNG page 1</Button>
+<Button link="./assets/calliope-mini-2-schaltplan-2.png">PNG page 2</Button><br>
+<Button link="https://calliope-mini.github.io/assets/v20/eagle/Calliope%20mini%20rev2.0.sch">SCH</Button>
+<Button link="https://calliope-mini.github.io/assets/v20/eagle/Calliope%20mini%20rev2.0.brd">BRD</Button>
+
+![Schematic Calliope mini 2.0 page 1](./assets/Calliope-mini-1-3-seite1.png)
+
+![Schematic Calliope mini 2.0 page 2](./assets/Calliope-mini-1-3-seite2.png)
+
+## Block diagram Calliope mini 2.0
+
+<Button link="./assets/calliope-mini-2-blockschaltbild.png">PNG</Button>
+
+![Block diagram Calliope mini 2.0](./assets/calliope-mini-2-blockschaltbild.png)
+
+
+----
+
+## Schematic Calliope mini 2.1
+
+<Button link="./assets/calliope-mini-2.1-schaltplan.pdf">PDF</Button>
+<Button link="./assets/calliope-mini-2.1-schaltplan-1.png">PNG page 1</Button>
+<Button link="./assets/calliope-mini-2.1-schaltplan-2.png">PNG page 2</Button><br>
+<Button link="https://calliope-mini.github.io/assets/v21/eagle/Calliope%20mini%20rev2.1.sch">SCH</Button>
+<Button link="https://calliope-mini.github.io/assets/v21/eagle/Calliope%20mini%20rev2.1.brd">BRD</Button>
+
+![Schematic Calliope mini 2.1 page 1](./assets/calliope-mini-2.1-schaltplan-1.png)
+
+![Schematic Calliope mini 2.1 page 2](./assets/calliope-mini-2.1-schaltplan-2.png)
+
+
+## Block diagram Calliope mini 2.1
+
+<Button link="./assets/calliope-mini-2.1-blockschaltbild.png">PNG</Button>
+
+![Block diagram Calliope mini 2.1](./assets/calliope-mini-2.1-blockschaltbild.png)

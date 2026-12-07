@@ -1,0 +1,135 @@
+---
+title: Accelerometer
+description: Accelerometer
+template: docs
+published: True
+docMenu: python
+---
+
+This object gives you access to the built-in accelerometer.
+
+By default, MicroPython sets the range of the accelerometer to +/- 2000 mg (g is a unit of acceleration based on standard gravity). This sets the maximum and minimum values that the accelerometer functions return.<br>
+You can change the range with accelerometer.set_range().
+
+The accelerometer also offers convenience functions to detect gestures. The detected gestures are shown as strings: 
+up, down, left, right, face up, face down, freefall, 3g, 6g, 8g, shake.
+
+<Admonition type='tip'>
+
+Gestures are not updated in the background, so you need to keep calling an accelerometer method to detect gestures. Usually you can detect gestures in a loop with a short sleep() delay.
+
+</Admonition>
+
+### Functions
+
+```js
+accelerometer.get_x()
+```
+
+
+
+Returns:        The measured acceleration on the x-axis in milli-g, as a positive or negative whole number.
+
+```js
+accelerometer.get_y()
+```
+
+Returns:        The measured acceleration on the y-axis in milli-g, as a positive or negative whole number.
+
+```js
+accelerometer.get_z()
+```
+Returns:        The acceleration measurement on the z-axis in milli-g, as a positive or negative whole number.
+
+
+```js
+accelerometer.get_values()
+```
+Returns:        The acceleration measurements on all axes at once, as a tuple of three whole numbers in the order X, Y, Z.
+
+```js
+accelerometer.get_strength()
+```
+
+Gets the acceleration measurement of all axes combined, as a positive whole number. This is the Pythagorean sum of the X, Y and Z axes.
+Returns:        The combined acceleration strength of all axes, in milli-g.
+
+```js
+accelerometer.current_gesture()
+```
+
+Returns:        String with the name of the current gesture.
+
+```js
+accelerometer.is_gesture(name)
+```
+Parameters: name - String with the name of the gesture to check.
+Returns:        Boolean value that tells you if the named gesture is active right now.
+
+```js
+accelerometer.was_gesture(name)
+```
+
+Parameters: name - String with the name of the gesture to check.
+Returns:        Boolean value that tells you if the named gesture was active since the last call.
+
+```js
+accelerometer.get_gestures()
+```
+
+Gets a history list of the registered gestures.
+
+Calling this function clears the gesture history before it returns.
+Returns:        A tuple of the gesture history, with the most recent gesture listed last.
+
+```js
+accelerometer.set_range(value)
+```
+
+Set the sensitivity range of the accelerometer in g (standard gravity) to the nearest value the hardware supports, so either 2, 4 or 8 g.
+Parameters: value - New range for the accelerometer, a whole number in g.
+
+### Examples
+
+A fortune-telling ball: ask a question and shake the Calliope mini to get an answer.
+
+```python title="hello.js"
+# Magic 8 ball by Nicholas Tollervey. February 2016.
+#
+# Ask a question then shake.
+#
+# This program has been placed into the public domain.
+from calliopemini import *
+import random
+
+answers = [
+    "It is certain",
+    "It is decidedly so",
+    "Without a doubt",
+    "Yes, definitely",
+    "You may rely on it",
+    "As I see it, yes",
+    "Most likely",
+    "Outlook good",
+    "Yes",
+    "Signs point to yes",
+    "Reply hazy try again",
+    "Ask again later",
+    "Better not tell you now",
+    "Cannot predict now",
+    "Concentrate and ask again",
+    "Don't count on it",
+    "My reply is no",
+    "My sources say no",
+    "Outlook not so good",
+    "Very doubtful",
+]
+
+while True:
+    display.show('8')
+    if accelerometer.was_gesture('shake'):
+        display.clear()
+        sleep(1000)
+        display.scroll(random.choice(answers))
+    sleep(10)
+```

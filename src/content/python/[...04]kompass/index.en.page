@@ -1,0 +1,49 @@
+---
+title: Modules
+description: 
+template: docs
+published: True
+docMenu: python
+---
+
+## Functions
+
+```js
+Calliopemini.compass.calibrate()
+```
+Starts the calibration process. The user sees an instruction message and then has to rotate the device to draw a circle on the LED display. <br>
+
+```js
+Calliopemini.compassis_calibrate()
+```
+Returns True if the compass was calibrated successfully, and False otherwise. <br>
+
+```js
+Calliopemini.compass.clear_calibrate()
+```
+Undoes the calibration, so the compass is uncalibrated again. <br>
+
+```js
+Calliopemini.compass.get_x()
+```
+Returns the magnetic field strength on the x-axis in nanotesla, as a positive or negative whole number depending on the direction of the field. <br>
+
+```js
+Calliopemini.compass.get_y()
+```
+Returns the magnetic field strength on the y-axis in nanotesla, as a positive or negative whole number depending on the direction of the field. <br>
+
+```js
+Calliopemini.compass.get_z()
+```
+Returns the magnetic field strength on the z-axis in nanotesla, as a positive or negative whole number depending on the direction of the field. <br>
+
+```js
+Calliopemini.compass.heading()
+    ```
+Returns the compass heading calculated from the readings above, as a whole number from 0 to 360. It gives the angle in degrees clockwise, with north as 0. <br>
+
+```js
+Calliopemini.compass.get_filed_strength()
+```
+Returns a whole number for the strength of the magnetic field around the device in nanotesla.

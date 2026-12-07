@@ -1,0 +1,36 @@
+---
+title: Autouploader
+docTitle: Tools
+seotitle: "Calliope mini Autouploader"
+description: "You can use the Calliope mini Autouploader to load programs automatically from the downloads folder onto the Calliope mini. This can help if, for example, WebUSB is not supported."
+tags: "Calliope mini, Autouploader, Code transfer, Programming, Efficiency"
+template: docs
+published: true
+---
+
+You can use the Calliope mini Autouploader to load programs automatically from the downloads folder onto the Calliope mini. This is especially helpful for the Calliope mini versions <V>V1</V>  and <V>V2</V>, or if WebUSB is not supported. 
+
+
+
+<Steps>
+    <Step title="Download CalliopeMiniUploader.exe" orientation="vertical">
+        <Button link="https://calliope.cc/downloads/CalliopeMiniUploader.exe">Download</Button>
+    </Step>
+    <Step title="Run CalliopeMiniUploader.exe" orientation="vertical">
+        Leave the window open in the background.
+    </Step>
+    <Step title="Download files" orientation="vertical">
+        New .hex files in the Downloads folder are now copied to the Calliope mini in the background.
+    </Step>
+    <Step title="Settings" orientation="vertical">
+
+        Under `Einstellungen` (Settings) you can choose a custom path from which the .hex files are loaded onto the Calliope mini.
+
+    </Step>
+</Steps>
+
+<Admonition type='note'>
+
+The `22H2` update for Windows 10 and Windows 11 causes copy problems with many microcontrollers, and unfortunately this affects all Calliope mini boards too. **Microsoft has since fixed the problem**, so installing any missing updates should be enough. If that is not possible, the Calliope mini Autouploader can serve as a workaround.
+
+</Admonition>

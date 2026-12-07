@@ -1,0 +1,40 @@
+---
+title: Modules
+description: 
+template: docs
+published: True
+docMenu: python
+---
+
+## Functions
+
+```js
+audio.play(source, wait=True, pin=pin0, return_pin=None)
+```
+
+Play the audio source to the end.
+
+**Parameters:** 
+
+- **source:** There are three types of data you can use as a source:
+  - *Sound:* The Calliope mini module contains a list of built-in sounds, for example audio.play(Sound.TWINKLE). You can find a complete list in the Built-in sounds section.
+  - *SoundEffect:* A sound effect or an iterable of sound effects, created with the audio.SoundEffect() class.
+  - *AudioFrame:* An iterable of AudioFrame instances, as described in the AudioFrame Technical details section
+- **wait** - If wait is True, this function blocks until the source is used up.
+- **pin** - An optional argument to set the output pin. You can use it to override the default of pin0. If no sound should play, you can use pin=None.
+- **return_pin** - sets a differential edge connector pin that connects to an external speaker instead of ground.
+
+
+```js
+audio.is_playing()
+```
+
+Returns:        True if audio is playing, otherwise False. <br>
+
+```js
+audio.stop()
+```
+
+Stops all audio playback. <br>
+
+

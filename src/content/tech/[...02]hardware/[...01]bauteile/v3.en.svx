@@ -1,0 +1,16 @@
+
+| Part/Component | Manufacturer part | Properties |
+| :------ | :-- | :------------- |
+| Application processor | NRF52833-QIAA-R | 64 MHz Arm Cortex-M4 with FPU<br>Memory Size: 512kB Flash, 128kB RAM |
+| Interface processor | NRF52820-QDAA-D-R7 |  |
+| Motion sensor | LSM303AGR | Accelerometer, gyroscope, magnetometer |
+| 5x5 LED matrix | - | Red, light sensor |
+| MEMS microphone | SPU0410HR5H-PB | -42dB ±3dB at 94dB SPL, SNR: 59dB |
+| DC motor driver | TI DRV8835 | Connection for 2 DC motors |
+| Speaker | MLT-8530 | - |
+| 3 RGB LEDs | WS2812C-2020 | - |
+| Reset button | - | Restart |
+| 2 buttons | -  | A and B |
+| 2 Grove ports | 1125S-SMT-XP | I2C, UART |
+| JST battery connector | S2B-PH-SM4-TB(LF)(SN) | Power supply, 3.3 V |
+| USB C connector | - | Power supply and programming |

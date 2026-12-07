@@ -1,0 +1,18 @@
+---
+title: "Technical Documentation"
+description: "Redirect to the technical documentation"
+template:
+published: true
+---
+
+<svelte:head>
+    <meta http-equiv="refresh" content="0; url=/tech" />
+    <link rel="canonical" href="/tech" />
+</svelte:head>
+
+
+## We are taking you to the [Technical Documentation](/tech) ...
+
+<style lang="scss">
+
+</style>

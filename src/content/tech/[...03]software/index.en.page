@@ -1,0 +1,9 @@
+---
+title: Software
+seotitle: "Calliope mini software documentation"
+description: "Explore the software side of the Calliope mini, including the available editors (MakeCode, MicroPython, Open Roberta Lab), firmware updates, supported protocols (Bluetooth, radio, I2C, UART/serial, USB, SPI) and information on error codes. Here you find the essential information for programming and using the Calliope mini."
+tags: "Calliope mini, software, editors, firmware, protocols, error codes, programming"
+template: docs_contents
+published: true
+---
+

@@ -1,0 +1,90 @@
+---
+title: Linux
+docTitle: Software
+seotitle: "Using the Calliope mini on Linux"
+description: "Learn how to use the Calliope mini on Linux: transfer programs via the MINI drive, set up WebUSB in the browser and read the serial interface."
+tags: "Calliope mini, Linux, Ubuntu, WebUSB, udev, Serial, ttyACM, flashing"
+template: docs
+published: true
+---
+
+You can also program and use the Calliope mini on Linux. Most features need no extra software, but for WebUSB and the serial interface you may have to set up permissions.
+
+## Transfer programs
+
+When you connect the Calliope mini via USB, it shows up as the **MINI** drive. Most desktop environments mount the drive automatically. You can then simply copy a downloaded `.hex` file to the drive.
+
+You can also do this in the terminal, e.g.:
+
+```bash
+cp programm.hex /media/$USER/MINI/
+sync
+```
+
+The exact path can differ between distributions.
+
+## udev rules
+
+You need a udev rule so that the browser may access the Calliope mini via WebUSB and the **MINI** drive is mounted automatically with the `sync` option (so files are transferred completely right away).
+
+<Button text="Download udev rules" link="/downloads/50-calliope-mini.rules"/>
+
+Copy the file to `/etc/udev/rules.d/`, reload the rules and reconnect the Calliope mini:
+
+```bash
+sudo cp 50-calliope-mini.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+
+The file contains the following rules:
+
+```
+# Segger JLink (Calliope mini V2.x)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1366", ATTRS{idProduct}=="1025", MODE="0666"
+
+# CMSIS DAP (Calliope mini V1 und V3)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0d28", MODE="0666", GROUP="plugdev"
+
+# Skip if not a block device or if requested by other rules
+#
+SUBSYSTEM!="block", GOTO="calliope_mini_udisks_mount_options_end"
+ENV{DM_MULTIPATH_DEVICE_PATH}=="1", GOTO="calliope_mini_udisks_mount_options_end"
+ENV{DM_UDEV_DISABLE_OTHER_RULES_FLAG}=="?*", GOTO="calliope_mini_udisks_mount_options_end"
+
+#
+# Add sync option
+#
+SUBSYSTEMS=="usb", ENV{ID_FS_USAGE}=="filesystem", \
+ATTRS{idVendor}=="0d28", ENV{UDISKS_MOUNT_OPTIONS_DEFAULTS}="sync"
+
+LABEL="calliope_mini_udisks_mount_options_end"
+```
+
+## WebUSB
+
+Editors such as MakeCode or the Micropython editor can transfer programs directly to the Calliope mini via WebUSB. WebUSB is only supported by Chromium-based browsers (e.g. Google Chrome, Chromium, Microsoft Edge), not by Firefox. You need the [udev rules](#udev-rules) described above.
+
+#### Chromium as a snap
+
+If Chromium is installed as a snap package (e.g. on Ubuntu), you also have to allow USB access:
+
+```bash
+sudo snap connect chromium:raw-usb
+```
+
+## Serial interface
+
+Over USB, the Calliope mini also provides a serial interface, usually at `/dev/ttyACM0`. To access it, the user has to be a member of the `dialout` group:
+
+```bash
+sudo usermod -aG dialout $USER
+```
+
+After logging in again, you can read the data e.g. with `screen`:
+
+```bash
+screen /dev/ttyACM0 115200
+```
+
+You find more information on serial communication under [Protocols](../protocols/).

@@ -1,0 +1,16 @@
+---
+title: "Sitemap"
+description: ""
+template: 
+published: true
+---
+
+<svelte:head>
+    <meta http-equiv="refresh" content="0; url=/tech" />
+    <link rel="canonical" href="/sitemap" />
+</svelte:head>
+
+
+## The sitemap is only available in German.
+
+We are taking you to the [Sitemap](/sitemap) ...

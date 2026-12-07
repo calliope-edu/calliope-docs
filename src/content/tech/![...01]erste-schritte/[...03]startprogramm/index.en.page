@@ -1,0 +1,45 @@
+---
+title: The Start Program
+description: The Calliope mini comes with a preinstalled program that gives you a starting point for using it.
+template: docs
+published: true
+---
+
+<script>
+// import {Button} from '@svelteness/kit-docs';
+</script>
+
+# {title} (Program 25)
+
+{description}
+
+## Calliope mini start program (firmware)
+
+The start program resets the Calliope mini to its original state with the intro sequence and the 5 modes. It also turns on Bluetooth.
+
+The start program walks you through the basic functions of the Calliope mini once and also offers five modes to get to know the Calliope mini. The fifth mode is started for Playground.
+
+You can find an overview of the 5 modes of the start program [HERE](https://calliope.cc/los-geht-s/erste-schritte#turquoise) 
+
+<Admonition type='note'>
+The start program is sometimes also called "demo program" or "Program 25".
+</Admonition>
+
+### Where do I find the start program?
+
+When delivered, the start program is already on the Calliope mini and you can use it right away.
+
+If you want to put the start program back onto the Calliope mini later, you can find it among the **[25 programs](https://calliope.cc/calliope-mini/25programme)** that come ready-made for the Calliope mini. The start program is the last one, number 25.
+
+## Load the start program from flash memory
+<Steps>
+    <Step title="Hold the reset button for 5 seconds" description="Press the reset button for 5-6 seconds until the LED matrix lights up." />
+    <Step title="Press button A" description="Go to program 25 by pressing button A to go back one step." />
+    <Step title="Press A+B" description="Press buttons A and B at the same time. The demo program is now loaded onto the Calliope mini." />
+</Steps>
+
+<Button text='Download 25 programs' link='https://calliope.cc/media/pages/calliope-mini/25programme/589dc979af-1601938460/25originalprogramme.zip' />
+
+<Admonition type='tip'>
+Press the small white reset button at the top right next to the micro USB port to start the program.
+</Admonition>

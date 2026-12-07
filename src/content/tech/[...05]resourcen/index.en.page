@@ -1,0 +1,37 @@
+---
+title: Resources
+seotitle: "Calliope mini resources"
+description: "Here you can find a collection of resources provided by Calliope or the community. They offer more useful information about the hardware, software and programming of the Calliope mini."
+tags: "Calliope mini, Resources, Community"
+template: docs
+published: true
+---
+
+
+## Calliope
+
+- [Calliope website](https://calliope.cc/) - Getting started and programming help, teaching content, projects, courses - all about the Calliope mini
+- [Github Calliope-mini](https://github.com/calliope-mini) - Calliope mini software such as DAL, firmware and MicroPython
+- [Github Calliope-Edu](https://github.com/calliope-edu) - Repositories for PXT/MakeCode, the Python editor, various extensions and apps for the Calliope mini
+    <!-- - [pxt-calliope](https://github.com/calliope-edu/ml-machine) -  Microsoft Programming Experience Toolkit (PXT) / MakeCode for the Calliope mini
+    - [ML-Machine](https://github.com/calliope-edu/ml-machine) - Machine learning for the Calliope mini -->
+- [Calliope Forum](https://forum.calliope.cc/) - The place to share questions and knowledge about the Calliope mini.
+
+## Extensions
+
+- [Github Michael Klein](https://github.com/MKleinSB) - A wide range of extensions for the Calliope mini and the MakeCode editor
+
+## More teaching content
+- [Calliope school material](https://calliope.cc/schulen/schulmaterial) - Collection of teaching material
+- [Hackster Calliope mini](https://www.hackster.io/calliope-mini) - Collection of Calliope mini projects for beginners to advanced users
+- [Hackster Thorsten Kimmeskamp](https://www.hackster.io/thorsten-kimmeskamp) - Collection of projects and experiments with the Calliope mini
+- [Calliope mini info](https://calliopemini.info/) - Teaching content for the Calliope mini, for both MakeCode and Open Roberta Lab
+
+## Social media
+- [Calliope mini Twitter](https://twitter.com/calliopemini)
+- [Calliope mini Facebook](https://www.facebook.com/calliopemini)
+- [Calliope mini Instagram](https://www.instagram.com/calliope_mini/)
+
+## Rust development
+- [Calliope mini on crates.io](https://crates.io/crates/calliope-mini) - Rust crate for developing applications for the Calliope mini
+  -   This package provides all the tools you need to build firmware for the Calliope mini with Rust. It supports the Calliope mini 1 and 3; compatibility with the mini 2 has not been tested yet. Since the project is under active development, the APIs may still change.
