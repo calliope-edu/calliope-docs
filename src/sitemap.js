@@ -161,7 +161,7 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul",
+              "slug": "tech/tools/seeed-wifi-modul",
               "title": "Seeed Grove UART Wifi V2 Module Update",
               "docTitle": "Tools",
               "seotitle": "Flash the firmware of the Grove WiFi module V2.0 with the Calliope mini 3",
@@ -171,12 +171,12 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul-c3",
+              "slug": "tech/tools/calliope-mini-wifi-modul",
               "title": "Calliope mini WiFi Module Update",
               "docTitle": "Tools",
               "seotitle": "Calliope mini WiFi Module Update",
-              "description": "With a MakeCode project, the Calliope mini 3 updates the firmware of the ESP32-C3 WiFi module over the internet to a version of your choice.",
-              "tags": "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode",
+              "description": "With a MakeCode project, the Calliope mini 3 updates the firmware of the Calliope mini WiFi module over the internet to a version of your choice.",
+              "tags": "Calliope mini, WiFi, WLAN, Calliope mini WiFi module, ESP-AT, Firmware, Update, OTA, MakeCode",
               "template": "docs",
               "published": true
             }
@@ -276,7 +276,7 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul",
+              "slug": "tech/tools/seeed-wifi-modul",
               "title": "Seeed Grove UART Wifi V2 Module Update",
               "docTitle": "Tools",
               "seotitle": "Flash the firmware of the Grove WiFi module V2.0 with the Calliope mini 3",
@@ -286,12 +286,12 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul-c3",
+              "slug": "tech/tools/calliope-mini-wifi-modul",
               "title": "Calliope mini WiFi Module Update",
               "docTitle": "Tools",
               "seotitle": "Calliope mini WiFi Module Update",
-              "description": "With a MakeCode project, the Calliope mini 3 updates the firmware of the ESP32-C3 WiFi module over the internet to a version of your choice.",
-              "tags": "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode",
+              "description": "With a MakeCode project, the Calliope mini 3 updates the firmware of the Calliope mini WiFi module over the internet to a version of your choice.",
+              "tags": "Calliope mini, WiFi, WLAN, Calliope mini WiFi module, ESP-AT, Firmware, Update, OTA, MakeCode",
               "template": "docs",
               "published": true
             }
@@ -302,19 +302,19 @@ const sitemap = {
           "template": "docs_contents",
           "published": true
         },
-        "tech/tools/wifi-modul-c3": {
-          "slug": "tech/tools/wifi-modul-c3",
+        "tech/tools/calliope-mini-wifi-modul": {
+          "slug": "tech/tools/calliope-mini-wifi-modul",
           "title": "Calliope mini WiFi Module Update",
           "subpages": [],
           "docTitle": "Tools",
           "seotitle": "Calliope mini WiFi Module Update",
-          "description": "With a MakeCode project, the Calliope mini 3 updates the firmware of the ESP32-C3 WiFi module over the internet to a version of your choice.",
-          "tags": "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode",
+          "description": "With a MakeCode project, the Calliope mini 3 updates the firmware of the Calliope mini WiFi module over the internet to a version of your choice.",
+          "tags": "Calliope mini, WiFi, WLAN, Calliope mini WiFi module, ESP-AT, Firmware, Update, OTA, MakeCode",
           "template": "docs",
           "published": true
         },
-        "tech/tools/wifi-modul": {
-          "slug": "tech/tools/wifi-modul",
+        "tech/tools/seeed-wifi-modul": {
+          "slug": "tech/tools/seeed-wifi-modul",
           "title": "Seeed Grove UART Wifi V2 Module Update",
           "subpages": [],
           "docTitle": "Tools",
@@ -886,7 +886,7 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul",
+              "slug": "tech/tools/seeed-wifi-modul",
               "title": "Seeed Grove UART Wifi V2 Modul Update",
               "docTitle": "Tools",
               "seotitle": "Firmware des Grove WiFi-Moduls V2.0 mit dem Calliope mini 3 flashen",
@@ -896,12 +896,12 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul-c3",
+              "slug": "tech/tools/calliope-mini-wifi-modul",
               "title": "Calliope mini WiFi-Modul Update",
               "docTitle": "Tools",
               "seotitle": "Calliope mini WiFi-Modul Update",
-              "description": "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des ESP32-C3 WiFi-Moduls über das Internet, auf eine wählbare Version.",
-              "tags": "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode",
+              "description": "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des Calliope mini WiFi-Moduls über das Internet, auf eine wählbare Version.",
+              "tags": "Calliope mini, WiFi, WLAN, Calliope mini WiFi-Modul, ESP-AT, Firmware, Update, OTA, MakeCode",
               "template": "docs",
               "published": true
             }
@@ -1001,7 +1001,7 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul",
+              "slug": "tech/tools/seeed-wifi-modul",
               "title": "Seeed Grove UART Wifi V2 Modul Update",
               "docTitle": "Tools",
               "seotitle": "Firmware des Grove WiFi-Moduls V2.0 mit dem Calliope mini 3 flashen",
@@ -1011,12 +1011,12 @@ const sitemap = {
               "published": true
             },
             {
-              "slug": "tech/tools/wifi-modul-c3",
+              "slug": "tech/tools/calliope-mini-wifi-modul",
               "title": "Calliope mini WiFi-Modul Update",
               "docTitle": "Tools",
               "seotitle": "Calliope mini WiFi-Modul Update",
-              "description": "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des ESP32-C3 WiFi-Moduls über das Internet, auf eine wählbare Version.",
-              "tags": "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode",
+              "description": "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des Calliope mini WiFi-Moduls über das Internet, auf eine wählbare Version.",
+              "tags": "Calliope mini, WiFi, WLAN, Calliope mini WiFi-Modul, ESP-AT, Firmware, Update, OTA, MakeCode",
               "template": "docs",
               "published": true
             }
@@ -1027,19 +1027,19 @@ const sitemap = {
           "template": "docs_contents",
           "published": true
         },
-        "tech/tools/wifi-modul-c3": {
-          "slug": "tech/tools/wifi-modul-c3",
+        "tech/tools/calliope-mini-wifi-modul": {
+          "slug": "tech/tools/calliope-mini-wifi-modul",
           "title": "Calliope mini WiFi-Modul Update",
           "subpages": [],
           "docTitle": "Tools",
           "seotitle": "Calliope mini WiFi-Modul Update",
-          "description": "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des ESP32-C3 WiFi-Moduls über das Internet, auf eine wählbare Version.",
-          "tags": "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode",
+          "description": "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des Calliope mini WiFi-Moduls über das Internet, auf eine wählbare Version.",
+          "tags": "Calliope mini, WiFi, WLAN, Calliope mini WiFi-Modul, ESP-AT, Firmware, Update, OTA, MakeCode",
           "template": "docs",
           "published": true
         },
-        "tech/tools/wifi-modul": {
-          "slug": "tech/tools/wifi-modul",
+        "tech/tools/seeed-wifi-modul": {
+          "slug": "tech/tools/seeed-wifi-modul",
           "title": "Seeed Grove UART Wifi V2 Modul Update",
           "subpages": [],
           "docTitle": "Tools",

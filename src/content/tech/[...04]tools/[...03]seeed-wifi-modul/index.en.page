@@ -8,6 +8,8 @@ template: docs
 published: true
 ---
 
+![Seeed Grove UART WiFi V2.0](./seeed-wifi-modul.jpg)
+
 <Admonition type='note' title='FOR EXPERIENCED USERS ONLY'>
 
 This guide is meant for experienced users. It is **not needed** to use the WiFi module with the Calliope mini: the module ships with working firmware.

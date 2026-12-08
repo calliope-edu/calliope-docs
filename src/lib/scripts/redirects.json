@@ -1,4 +1,6 @@
 {
 	"tech/tools/ml-machine": "tech/tools",
-	"tech/tools/ki-training": "tech/tools"
+	"tech/tools/ki-training": "tech/tools",
+	"tech/tools/wifi-modul": "tech/tools/seeed-wifi-modul",
+	"tech/tools/wifi-modul-c3": "tech/tools/calliope-mini-wifi-modul"
 }

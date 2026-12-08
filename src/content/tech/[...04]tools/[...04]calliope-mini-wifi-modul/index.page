@@ -2,11 +2,13 @@
 title: Calliope mini WiFi-Modul Update
 docTitle: Tools
 seotitle: "Calliope mini WiFi-Modul Update"
-description: "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des ESP32-C3 WiFi-Moduls über das Internet, auf eine wählbare Version."
-tags: "Calliope mini, WiFi, WLAN, ESP32-C3, ESP-AT, Firmware, Update, OTA, MakeCode"
+description: "Mit einem MakeCode-Projekt aktualisiert der Calliope mini 3 die Firmware des Calliope mini WiFi-Moduls über das Internet, auf eine wählbare Version."
+tags: "Calliope mini, WiFi, WLAN, Calliope mini WiFi-Modul, ESP-AT, Firmware, Update, OTA, MakeCode"
 template: docs
 published: true
 ---
+
+![Calliope mini WiFi-Modul](./calliope-mini-wifi-modul.webp)
 
 <Admonition type='note' title='NUR FÜR ERFAHRENE NUTZER:INNEN'>
 
@@ -14,9 +16,9 @@ Diese Anleitung richtet sich an erfahrene Nutzer:innen. Für den Betrieb des WiF
 
 </Admonition>
 
-Das WiFi-Modul mit ESP32-C3 kann seine Firmware (Espressif ESP-AT) selbst über das Internet aktualisieren. Der Calliope mini 3 gibt dazu nur die Befehle. Das folgende MakeCode-Projekt enthält einen Block, mit dem die Version aus einer Liste gewählt wird.
+Das Calliope mini WiFi-Modul kann seine Firmware (Espressif ESP-AT) selbst über das Internet aktualisieren. Der Calliope mini 3 gibt dazu nur die Befehle. Das folgende MakeCode-Projekt enthält einen Block, mit dem die Version aus einer Liste gewählt wird.
 
-<Button text="Projekt in MakeCode öffnen" link="https://makecode.calliope.cc/_0jDgcDCV2VTw"/>
+<Button text="Projekt in MakeCode öffnen" link="https://makecode.calliope.cc/_J6jcrye8JLAA"/>
 
 ## So funktioniert es
 
