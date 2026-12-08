@@ -26,11 +26,11 @@ Program for the Calliope mini 3 that turns it into a USB-serial bridge.
 
 <Button text="Download bridge (.hex)" link="/downloads/calliope-mini-3-esp-bridge.hex" download="calliope-mini-3-esp-bridge.hex"/>
 
-#### Stock firmware (AT v1.6.1)
+#### Stock firmware (AT v1.6.0.0)
 
-The firmware the module ships with: Espressif NonOS AT v1.6.1. Complete 1 MB image, without stored WiFi credentials.
+The firmware the module ships with: Espressif AT v1.6.0.0, based on the ESP8266 NonOS SDK 2.2.1. Complete 1 MB image, without stored WiFi credentials.
 
-<Button text="Download stock firmware (.bin)" link="/downloads/grove-wifi-v2-stock-at-v1.6.1.bin" download="grove-wifi-v2-stock-at-v1.6.1.bin"/>
+<Button text="Download stock firmware (.bin)" link="/downloads/grove-wifi-v2-stock-at-v1.6.0.0.bin" download="grove-wifi-v2-stock-at-v1.6.0.0.bin"/>
 
 #### ESP-AT v2.3.0
 
@@ -92,7 +92,7 @@ Restart the bootloader (step 3), then write e.g. ESP-AT v2.3.0:
 esptool --chip esp8266 -p /dev/ttyACM0 -b 115200 --before no-reset --after no-reset write-flash --flash-mode dout --flash-size 1MB 0x0 grove-wifi-v2-esp-at-v2.3.0.bin
 ```
 
-For the stock firmware, use `grove-wifi-v2-stock-at-v1.6.1.bin` instead. `esptool` checks what was written and reports `Hash of data verified` at the end.
+For the stock firmware, use `grove-wifi-v2-stock-at-v1.6.0.0.bin` instead. `esptool` checks what was written and reports `Hash of data verified` at the end.
 
     </Step>
     <Step title="Check the firmware" orientation="vertical">

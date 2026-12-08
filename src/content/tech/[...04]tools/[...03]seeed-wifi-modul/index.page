@@ -26,11 +26,11 @@ Programm für den Calliope mini 3, das ihn zur USB-Seriell-Brücke macht.
 
 <Button text="Brücke herunterladen (.hex)" link="/downloads/calliope-mini-3-esp-bridge.hex" download="calliope-mini-3-esp-bridge.hex"/>
 
-#### Werksfirmware (AT v1.6.1)
+#### Werksfirmware (AT v1.6.0.0)
 
-Die Firmware, mit der das Modul ausgeliefert wird: Espressif NonOS AT v1.6.1. Vollständiges 1-MB-Abbild, ohne gespeicherte WLAN-Zugangsdaten.
+Die Firmware, mit der das Modul ausgeliefert wird: Espressif AT v1.6.0.0 auf Basis des ESP8266 NonOS SDK 2.2.1. Vollständiges 1-MB-Abbild, ohne gespeicherte WLAN-Zugangsdaten.
 
-<Button text="Werksfirmware herunterladen (.bin)" link="/downloads/grove-wifi-v2-stock-at-v1.6.1.bin" download="grove-wifi-v2-stock-at-v1.6.1.bin"/>
+<Button text="Werksfirmware herunterladen (.bin)" link="/downloads/grove-wifi-v2-stock-at-v1.6.0.0.bin" download="grove-wifi-v2-stock-at-v1.6.0.0.bin"/>
 
 #### ESP-AT v2.3.0
 
@@ -92,7 +92,7 @@ Bootloader neu starten (Schritt 3), dann z.B. ESP-AT v2.3.0 schreiben:
 esptool --chip esp8266 -p /dev/ttyACM0 -b 115200 --before no-reset --after no-reset write-flash --flash-mode dout --flash-size 1MB 0x0 grove-wifi-v2-esp-at-v2.3.0.bin
 ```
 
-Für die Werksfirmware stattdessen `grove-wifi-v2-stock-at-v1.6.1.bin` angeben. `esptool` prüft das Geschriebene und meldet am Ende `Hash of data verified`.
+Für die Werksfirmware stattdessen `grove-wifi-v2-stock-at-v1.6.0.0.bin` angeben. `esptool` prüft das Geschriebene und meldet am Ende `Hash of data verified`.
 
     </Step>
     <Step title="Firmware prüfen" orientation="vertical">
