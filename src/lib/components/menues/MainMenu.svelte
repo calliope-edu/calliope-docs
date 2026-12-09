@@ -5,6 +5,7 @@
     import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
     import { page } from '$app/state';
     import BoardVersionSelector from '$lib/components/BoardVersionSelector.svelte';
+    import LocaleSelector from '$lib/components/LocaleSelector.svelte';
     
     let active = page?.params?.slugs ?? '';
     let menuOpen = false;
@@ -86,6 +87,7 @@
     <div class="mobile-menu-content">
         <div class="mobile-board-selector">
             <BoardVersionSelector dropdown />
+            <LocaleSelector />
         </div>
         
         <div class="mobile-search">
@@ -132,8 +134,9 @@
         <SearchBar />
     </div>
 
-    <div class="item">
+    <div class="item selectors">
         <BoardVersionSelector dropdown />
+        <LocaleSelector />
     </div>
 </nav>
 
@@ -280,6 +283,9 @@
     
     /* Mobile board selector */
     .mobile-board-selector {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
         padding: 1.25rem 1.5rem;
         border-bottom: 1px solid #eaeaea;
         background-color: #fafafa;
@@ -400,6 +406,12 @@
         
         .search-wrapper {
             margin-left: 1.5rem;
+        }
+
+        .selectors {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
         }
     }
 </style>

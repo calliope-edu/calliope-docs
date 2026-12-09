@@ -12,7 +12,7 @@ published: true
 
 <Admonition type='note' title='FOR EXPERIENCED USERS ONLY'>
 
-This guide is meant for experienced users. It is **not needed** to use the WiFi module with the Calliope mini: the module ships with working firmware.
+This guide is meant for experienced users. It is **not needed** to use the WiFi module with the Calliope mini: the module ships with working firmware (**v3.3.0.0**).
 
 </Admonition>
 
@@ -41,4 +41,3 @@ While the update runs, the display shows an animation. At the end it shows a che
 - **Reconnecting:** After an update the module restarts and is no longer connected to the WiFi. The project reconnects by itself afterwards.
 - **Older versions:** Choosing an older version than the current one is a downgrade. Espressif advises against it; test the module afterwards.
 - **Official firmware only:** The update only works if the module runs Espressif's official ESP-AT firmware.
-- **Troubleshooting:** The project prints all AT commands and replies over the USB serial port (115200 baud), e.g. with `python3 -m serial.tools.miniterm /dev/ttyACM0 115200`.

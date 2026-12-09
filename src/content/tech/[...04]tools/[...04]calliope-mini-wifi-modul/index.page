@@ -12,7 +12,7 @@ published: true
 
 <Admonition type='note' title='NUR FÜR ERFAHRENE NUTZER:INNEN'>
 
-Diese Anleitung richtet sich an erfahrene Nutzer:innen. Für den Betrieb des WiFi-Moduls mit dem Calliope mini ist sie **nicht nötig**: Das Modul wird mit einer funktionierenden Firmware ausgeliefert.
+Diese Anleitung richtet sich an erfahrene Nutzer:innen. Für den Betrieb des WiFi-Moduls mit dem Calliope mini ist sie **nicht nötig**: Das Modul wird mit einer funktionierenden Firmware (**v3.3.0.0**) ausgeliefert.
 
 </Admonition>
 
@@ -41,4 +41,3 @@ Während des Updates läuft auf dem Display eine Animation. Am Ende erscheint ei
 - **Neu verbinden:** Nach einem Update startet das Modul neu und ist nicht mehr mit dem WLAN verbunden. Das Projekt verbindet sich danach selbst neu.
 - **Ältere Versionen:** Die Wahl einer älteren Version als der aktuellen ist ein Downgrade. Espressif rät davon ab, das Modul sollte danach getestet werden.
 - **Nur offizielle Firmware:** Das Update funktioniert nur, wenn auf dem Modul die offizielle ESP-AT-Firmware von Espressif läuft.
-- **Fehlersuche:** Das Projekt gibt alle AT-Befehle und Antworten über die USB-Schnittstelle aus (115200 Baud), z.B. mit `python3 -m serial.tools.miniterm /dev/ttyACM0 115200`.
