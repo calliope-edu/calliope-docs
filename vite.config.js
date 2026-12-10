@@ -29,14 +29,19 @@ export default defineConfig(({ command }) => {
 			paraglideVitePlugin({
 				project: './project.inlang',
 				outdir: './src/lib/paraglide',
-				strategy: ['url', 'localStorage', 'preferredLanguage', 'baseLocale'],
+				// The language comes only from the address: /en/… is English, everything else
+				// German. No localStorage or browser language, so an unprefixed page never turns
+				// English after hydration.
+				strategy: ['url', 'baseLocale'],
 				disableAsyncLocalStorage: true,
 				urlPatterns: [
 					{
 						pattern: '/:path(.*)?',
+						// Most specific first: German has no prefix, so its pattern matches every
+						// path. /de/… redirects to /… (packStaticFolder writes the rule).
 						localized: [
-							['de', '/de/:path(.*)?'],
-							['en', '/en/:path(.*)?']
+							['en', '/en/:path(.*)?'],
+							['de', '/:path(.*)?']
 						]
 					}
 				]

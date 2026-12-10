@@ -1,335 +1,287 @@
-<script context="module" lang="ts">
-	export const ssr = false;
-</script>
-
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { tick } from 'svelte';
 	import { blur } from 'svelte/transition';
-	import { Button, IconButton } from '@calliope-edu/ui';
+	import { Icon } from '@calliope-edu/ui';
 
-	function toggle(event: MouseEvent) {
-		event.preventDefault();
-		event.stopPropagation();
-		open = !open;
-	}
+	type Props = {
+		headingSelector?: string;
+		title?: string;
+		/** Name of the button that opens the list on small screens. */
+		openButtonLabel?: string;
+		/** Above this window width the list is always shown (desktop column). */
+		breakpoint?: number;
+		flashClickedHeadingsFor?: number;
+		keepActiveTocItemInView?: boolean;
+		/** A heading counts as current once its top is above this many pixels. */
+		activeTopOffset?: number;
+		headings?: HTMLHeadingElement[];
+		desktop?: boolean;
+		hide?: boolean;
+		open?: boolean;
+	};
 
-	export let headingSelector = `main :where(h1, h2, h3, h4):not(.toc-exclude)`;
-	export let getHeadingTitles = (node: HTMLHeadingElement): string => node.innerText;
-	export let getHeadingIds = (node: HTMLHeadingElement): string => node.id;
-	export let getHeadingLevels = (node: HTMLHeadingElement): number => Number(node.nodeName[1]); // get the number from H1, H2, ...
-	export let activeHeading: HTMLHeadingElement | null = null;
-	export let open = false;
-	export let title = ``;
-	export let closeButtonLabel = 'Schließen';
-	export let breakpoint = 1000;
-	export let flashClickedHeadingsFor = 1500;
-	export let keepActiveTocItemInView = true;
-	export let activeTopOffset = 100;
-	export let headings: HTMLHeadingElement[] = [];
-	export let desktop = true;
-	export let hide = false;
+	let {
+		headingSelector = `main :where(h1, h2, h3, h4):not(.toc-exclude)`,
+		title = '',
+		openButtonLabel = 'Inhaltsverzeichnis dieser Seite',
+		breakpoint = 1000,
+		flashClickedHeadingsFor = 1500,
+		keepActiveTocItemInView = true,
+		activeTopOffset = 100,
+		headings = $bindable([]),
+		desktop = $bindable(true),
+		hide = false,
+		open = $bindable(false)
+	}: Props = $props();
 
-	let windowWidth: number = 0;
-	let windowHeight: number = 0;
+	let windowWidth = $state(0);
+	let activeHeading: HTMLHeadingElement | null = $state(null);
+	let aside: HTMLElement | undefined = $state();
 
-	let aside: HTMLElement;
-	$: levels = headings.map(getHeadingLevels);
-	$: minLevel = Math.min(...levels);
-	$: desktop = windowWidth > breakpoint;
+	const getLevel = (node: HTMLHeadingElement) => Number(node.nodeName[1]);
+	const levels = $derived(headings.map(getLevel));
+	const minLevel = $derived(Math.min(...levels));
+
+	$effect.pre(() => {
+		desktop = windowWidth > breakpoint;
+	});
 
 	function close(event: MouseEvent) {
-		if (!aside?.contains(event.target as Node)) open = false;
+		if (open && !aside?.contains(event.target as Node)) open = false;
 	}
 
-	// (re-)query headings on mount and on route changes
-	function requery_headings() {
-		if (typeof document === `undefined`) return; // for SSR safety
-		headings = [...document.querySelectorAll(headingSelector)] as HTMLHeadingElement[];
-		setActiveHeading();
+	function onKeydown(event: KeyboardEvent) {
+		if (open && event.key === 'Escape') open = false;
 	}
-	page.subscribe(requery_headings);
-	onMount(requery_headings);
+
+	// (Re-)query the headings on mount and after every navigation.
+	$effect(() => {
+		void page.url.pathname;
+		tick().then(() => {
+			headings = [...document.querySelectorAll(headingSelector)] as HTMLHeadingElement[];
+			setActiveHeading();
+		});
+	});
 
 	function setActiveHeading() {
 		let idx = headings.length;
 		while (idx--) {
 			const { top } = headings[idx].getBoundingClientRect();
-
-			// loop through headings from last to first until we find one that the viewport already
-			// scrolled past. if none is found, set make first heading active
+			// From last to first, the first heading the viewport scrolled past is the current
+			// one; if none, the first.
 			if (top < activeTopOffset || idx === 0) {
 				activeHeading = headings[idx];
-				if (keepActiveTocItemInView) {
-					// get the currently active ToC list item
-					const activeTocLi = document.querySelector(`aside.toc > nav > ul > li.active`);
-					activeTocLi?.scrollIntoView({ block: `nearest` });
-				}
+				if (keepActiveTocItemInView) tick().then(revealActive);
 				return;
 			}
 		}
 	}
 
-	function getOffsetTop(element) {
-		return element ? element.offsetTop + getOffsetTop(element.offsetParent) : 0;
+	// Keep the current entry in view inside the list's own scroll box. scrollIntoView would
+	// also scroll the page, which jumps away from what the reader is looking at.
+	function revealActive() {
+		const item = aside?.querySelector<HTMLElement>('.toc-link.active');
+		let box = item?.parentElement ?? null;
+		while (
+			box &&
+			box !== document.body &&
+			!(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))
+		) {
+			box = box.parentElement;
+		}
+		if (!item || !box || box === document.body) return;
+		const r = item.getBoundingClientRect();
+		const b = box.getBoundingClientRect();
+		if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - b.height / 2;
 	}
 
-	const clickHandler = (node: HTMLHeadingElement) => () => {
+	function offsetTop(element: HTMLElement | null): number {
+		return element ? element.offsetTop + offsetTop(element.offsetParent as HTMLElement) : 0;
+	}
+
+	function go(event: MouseEvent, node: HTMLHeadingElement) {
+		event.preventDefault();
 		open = false;
-		// Chrome doesn't (yet?) support multiple simultaneous smooth scrolls (https://stackoverflow.com/q/49318497)
-		// with node.scrollIntoView(). Use window.scrollTo() instead.
-		const scrollMargin = Number(getComputedStyle(node).scrollMarginTop.replace(`px`, ``)) || 92;
-		window.scrollTo({ top: getOffsetTop(node) - scrollMargin, behavior: `smooth` });
-
-		// const scrollMargin = Number(getComputedStyle(node).scrollMarginTop.replace(`px`, ``)) || 92;
-		// window.scrollBy({left: 0, top: node.getBoundingClientRect().top - scrollMargin, behavior: `smooth`})
-
-		const id = getHeadingIds && getHeadingIds(node);
-		if (id) history.replaceState({}, ``, `#${id}`);
-
+		// Chrome does not run several smooth scrollIntoView() at once; window.scrollTo does.
+		const margin = Number(getComputedStyle(node).scrollMarginTop.replace('px', '')) || 92;
+		window.scrollTo({ top: offsetTop(node) - margin, behavior: 'smooth' });
+		if (node.id) history.replaceState(history.state, '', `#${node.id}`);
 		if (flashClickedHeadingsFor) {
-			node.classList.add(`toc-clicked`);
-			setTimeout(() => node.classList.remove(`toc-clicked`), flashClickedHeadingsFor);
+			node.classList.add('toc-clicked');
+			setTimeout(() => node.classList.remove('toc-clicked'), flashClickedHeadingsFor);
 		}
-	};
+	}
 </script>
 
 <svelte:window
 	bind:innerWidth={windowWidth}
-	bind:innerHeight={windowHeight}
-	on:scroll={setActiveHeading}
-	on:click={close}
+	onscroll={setActiveHeading}
+	onclick={close}
+	onkeydown={onKeydown}
 />
+
 {#if !hide}
 	<aside
 		class="toc"
 		class:desktop
 		class:mobile={!desktop}
 		bind:this={aside}
-		aria-label="Table of Contents"
+		aria-label={title || openButtonLabel}
 	>
 		{#if open || desktop}
-			<div class="toc-container" transition:blur={{ duration: 200 }}>
-				<div class="toc-section">
-					{#if title}
-						<!-- <div class="toc-title">
-          {title}
-        </div> -->
-					{/if}
-					<div class="toc-content">
-						{#each headings as heading, idx}
-							{@const level = levels[idx] - minLevel}
-							<a
-								href="#{getHeadingIds(heading)}"
-								class="toc-link {`level${level}`}"
-								class:active={activeHeading === heading}
-								aria-current={activeHeading === heading ? 'location' : undefined}
-								on:click|preventDefault={clickHandler(heading)}
-							>
-								<!-- {#if level > 0}
-                  <span class="toc-bullet"></span>
-                {/if} -->
-								<slot name="tocItem" {heading} {idx}>
-									{getHeadingTitles(heading)}
-								</slot>
-							</a>
-						{/each}
-					</div>
-				</div>
+			<div class="toc-container" transition:blur={{ duration: desktop ? 0 : 160 }}>
+				{#if title}
+					<div class="toc-title">{title}</div>
+				{/if}
+				<nav class="toc-content">
+					{#each headings as heading, idx (heading)}
+						<a
+							href="#{heading.id}"
+							class="toc-link level{levels[idx] - minLevel}"
+							class:active={activeHeading === heading}
+							aria-current={activeHeading === heading ? 'location' : undefined}
+							onclick={(event) => go(event, heading)}
+						>
+							{heading.innerText}
+						</a>
+					{/each}
+				</nav>
 			</div>
-			{#if !desktop}
-				<span class="toc-close-btn">
-					<IconButton icon="close" size="s" label={closeButtonLabel} onclick={toggle} />
-				</span>
-			{/if}
 		{/if}
 		{#if !desktop}
-			<Button fullWidth size="l" aria-expanded={open} onclick={toggle}>
-				{title || 'Table of Contents'}
-			</Button>
+			<button
+				type="button"
+				onclick={(event) => {
+					event.stopPropagation();
+					open = !open;
+				}}
+				aria-label={openButtonLabel}
+				aria-expanded={open}
+				class="toc-open-btn"
+			>
+				{#if open}<Icon name="close" size="s" />{/if}
+				<span>{title || openButtonLabel}</span>
+			</button>
 		{/if}
 	</aside>
 {/if}
 
 <style lang="scss">
 	.toc {
-		background: #fff;
-		border-radius: 6px;
-		// box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-		padding: 0.5rem;
 		width: 100%;
-		bottom: 1rem;
-		right: 1rem;
-	}
-
-	.toc-container {
-		width: 100%;
-		display: flex;
-		flex-direction: column;
-	}
-
-	.toc-section {
-		padding: 0.5rem;
+		font-size: 0.875rem;
+		line-height: 1.35;
 	}
 
 	.toc-title {
-		font-weight: 600;
-		font-size: 1rem;
-		margin-bottom: 0.75rem;
-		color: #333;
+		margin: 0 0 0.625rem;
+		font-size: 0.8125rem;
+		font-weight: var(--cui-font-weight-bold);
+		color: var(--cui-text-default);
 	}
 
+	/* One hairline carries the whole list; the current heading lights up its stretch of it. */
 	.toc-content {
 		display: flex;
 		flex-direction: column;
-		gap: 0.15rem;
+		border-left: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
 	}
 
 	.toc-link {
 		display: block;
-		padding: 0.35rem 0;
-		color: #333;
+		margin-left: -1px;
+		padding: 0.3125rem 0 0.3125rem 0.875rem;
+		border-left: 2px solid transparent;
+		color: var(--cui-text-muted);
 		text-decoration: none;
-		font-size: 0.95rem;
-		line-height: 1.3;
-		transition: color 0.15s ease;
+		transition:
+			color var(--cui-duration-fast) var(--cui-easing-standard),
+			border-color var(--cui-duration-fast) var(--cui-easing-standard);
 
 		&:hover {
-			color: var(--primary, #0066cc);
-			text-decoration: none;
+			color: var(--cui-text-default);
+		}
+
+		&:focus-visible {
+			outline: var(--cui-border-width-focus) solid var(--cui-focus-ring);
+			outline-offset: -2px;
+			border-radius: 2px;
 		}
 	}
 
-	.level0 {
-		font-weight: 700;
-		margin-bottom: 0.5rem;
-	}
-
-	.level1 {
-		padding-left: 0.8rem;
-		// border-left: 2px solid #eee;
-		margin-top: 0.25rem;
-	}
-
+	.level1,
 	.level2,
 	.level3 {
-		padding-left: 1.6rem;
-		font-size: 0.92em;
-		color: rgba(0, 0, 0, 0.7);
+		padding-left: 1.625rem;
+		font-size: 0.8125rem;
 	}
 
 	.active {
-		color: var(--primary, #0066cc);
-		font-weight: 600;
-		position: relative;
+		color: var(--cui-text-default);
+		border-left-color: var(--cui-accent-line);
+		font-weight: var(--cui-font-weight-semibold);
 	}
 
-	.active::before {
-		content: '';
-		position: absolute;
-		left: -6px;
-		top: 0;
-		height: 100%;
-		width: 2px;
-		background-color: var(--primary, #0066cc);
-	}
-
-	:where(aside.toc.mobile) {
+	/* Small screens: the button sits in the layout's bottom bar, the list opens above it. */
+	.toc.mobile .toc-container {
 		position: fixed;
-		bottom: 1.5em;
-		right: 1.5em;
-		// max-width: 85vw;
-		max-width: 50vw;
-		z-index: 100;
-	}
+		z-index: calc(var(--cui-z-index-header) + 1);
+		left: 0.75rem;
+		right: 0.75rem;
+		bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem);
+		max-height: 60vh;
+		max-height: 60dvh;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 1rem 1rem 0.75rem;
+		background-color: var(--cui-surface-raised);
+		border: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
+		border-radius: var(--cui-radius-xl);
+		box-shadow: var(--cui-shadow-menu);
+		font-size: 0.9375rem;
 
-	:where(aside.toc.mobile > div) {
-		border-radius: 6px;
-		// box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-		background-color: white;
-		overflow: auto;
-		max-height: 80vh;
-	}
-
-	.toc-close-btn {
-		position: absolute;
-		top: var(--cui-space-1);
-		right: var(--cui-space-1);
-	}
-
-	:where(aside.toc.mobile > div) {
-		border-radius: 6px;
-		// box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-		background-color: white;
-		overflow: auto;
-		max-height: 80vh;
-	}
-
-	.toc-close-btn {
-		position: absolute;
-		top: 0.5rem;
-		right: 0.5rem;
-		width: 24px;
-		height: 24px;
-		border-radius: 50%;
-		background: rgba(0, 0, 0, 0.1);
-		border: none;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		cursor: pointer;
-		font-size: 18px;
-		line-height: 1;
-
-		&:hover {
-			background: rgba(0, 0, 0, 0.15);
+		@media (min-width: 1025px) {
+			left: auto;
+			width: 22rem;
 		}
+	}
+
+	.toc.mobile .toc-link {
+		padding-top: 0.5rem;
+		padding-bottom: 0.5rem;
 	}
 
 	.toc-open-btn {
-		display: block;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
 		width: 100%;
-		margin-left: auto;
-		padding: 1rem;
-		background-color: var(--grey, #333);
-		color: white;
-		border: none;
-		border-radius: 6px;
-		font-size: 0.875rem;
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border: 0;
+		border-radius: var(--cui-radius-lg);
+		background-color: var(--cui-surface-subtle);
+		color: var(--cui-text-default);
+		font-family: var(--cui-typography-action-font-family);
+		font-size: 0.9375rem;
+		font-weight: var(--cui-typography-action-font-weight);
+		white-space: nowrap;
 		cursor: pointer;
-		transition: transform 0.2s ease;
-		text-align: center;
+
+		span {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
 
 		&:hover {
-			transform: translateY(-2px);
+			background-color: var(--cui-action-hover);
 		}
-	}
 
-	:where(aside.toc.mobile > div) {
-		transition:
-			opacity 0.3s ease,
-			transform 0.3s ease;
-	}
-
-	@media (max-width: 1000px) {
-		.toc-content {
-			max-height: 60vh;
-			overflow-y: auto;
-			padding-right: 0.5rem;
-
-			/* Scrollbar styling for webkit browsers */
-			&::-webkit-scrollbar {
-				width: 4px;
-			}
-
-			&::-webkit-scrollbar-track {
-				background: #f1f1f1;
-			}
-
-			&::-webkit-scrollbar-thumb {
-				background: #ccc;
-				border-radius: 4px;
-			}
+		&:focus-visible {
+			outline: var(--cui-border-width-focus) solid var(--cui-focus-ring);
+			outline-offset: 2px;
 		}
 	}
 </style>

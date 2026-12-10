@@ -1,4 +1,4 @@
-<script context="module">
+<script module>
 	const CONTEXT_KEY = Symbol();
 	export function getStepsContext() {
 		return getContext(CONTEXT_KEY);
@@ -8,7 +8,10 @@
 <script>
 	import { getContext, onDestroy, setContext } from 'svelte';
 	import { get, writable } from 'svelte/store';
-	const steps = writable(null);
+
+	let { children } = $props();
+
+	const steps = writable(0);
 	setContext(CONTEXT_KEY, {
 		steps,
 		register() {
@@ -22,15 +25,16 @@
 </script>
 
 <ol class="steps">
-	<slot />
+	{@render children?.()}
 </ol>
 
 <style lang="scss">
 	.steps {
 		position: relative;
-		margin: 0;
+		margin: 1.5rem 0 1.75rem;
+		padding: 0;
+		max-width: 70ch;
 		list-style-type: none;
-		padding: 1rem 0;
 		counter-reset: step;
 	}
 </style>

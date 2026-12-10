@@ -4,7 +4,7 @@
 
 	import { getSubpages } from '$lib/../sitemap.js';
 	import { page } from '$app/state';
-	import { getLocale } from '$lib/paraglide/runtime';
+	import { getLocale, localizeHref } from '$lib/paraglide/runtime';
 
 	let { meta, children } = $props();
 
@@ -24,7 +24,7 @@
 				<Card
 					title={subpage.title ?? ''}
 					description={subpage.description}
-					href="/{subpage.slug}/"
+					href={localizeHref(`/${subpage.slug}/`)}
 					padding="l"
 					media={subpage.image ? image : undefined}
 				/>

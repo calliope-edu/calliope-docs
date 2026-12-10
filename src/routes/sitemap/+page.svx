@@ -72,8 +72,8 @@
                                 ❌
                             {/if}
                             <br>
-                            <a hreflang="{key}" href="/{key}/{page.slug}/">Seite</a> |
-                            <a hreflang="{key}" href="/{key}/{page.slug}.json">.json</a>
+                            <a hreflang="{key}" href={localizeHref(`/${page.slug}/`, { locale: key })}>Seite</a> |
+                            <a hreflang="{key}" href={localizeHref(`/${page.slug}.json`, { locale: key })}>.json</a>
                         </td>
                     {/each}
                     <td>

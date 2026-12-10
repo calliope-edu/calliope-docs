@@ -1,27 +1,30 @@
 <script>
 	import { onMount } from 'svelte';
 	import hljs from 'highlight.js';
-	// import 'highlight.js/styles/vs2015.css'; // Import a VSCode-like theme
-	import 'highlight.js/styles/atom-one-dark.css'; //
+	import 'highlight.js/styles/github.css';
+	import { IconButton } from '@calliope-edu/ui';
+	import * as m from '$lib/paraglide/messages.js';
 
 	const props = $props();
-	let codeElement;
+	// `class` is set explicitly below; spreading it would overwrite ours.
+	const { class: languageClass = '', children, ...rest } = props;
+	let codeElement = $state();
 	let copied = $state(false);
 	let timeout;
 
-	// Extract language from class
-	const languageClass = props.class || '';
 	const languageMatch = languageClass.match(/language-(\w+)/);
-	const language = languageMatch ? languageMatch[1].toUpperCase() : '';
 	const languageId = languageMatch ? languageMatch[1] : '';
+	const language = languageId.toUpperCase();
+	// Inline code carries no language. A fenced block without one also lands here; it keeps the
+	// outer <pre> from markdown, and the styles below turn it back into a block.
 	const isInline = !language;
+	// `text` and `plaintext` say nothing a reader needs; no label for them.
+	const showLabel = language && !['TEXT', 'PLAINTEXT', 'TXT'].includes(language);
 
 	function copyToClipboard() {
 		if (!codeElement) return;
-
-		const text = codeElement.textContent || '';
 		navigator.clipboard
-			.writeText(text)
+			.writeText(codeElement.textContent || '')
 			.then(() => {
 				copied = true;
 				clearTimeout(timeout);
@@ -32,183 +35,114 @@
 
 	onMount(() => {
 		try {
-			if (!languageId || !codeElement) return;
-			hljs.highlightElement(codeElement);
+			if (languageId && codeElement) hljs.highlightElement(codeElement);
 		} catch (error) {
 			console.error('Error highlighting code:', error);
 		}
 	});
 </script>
 
-<div class="code-container" class:inline={isInline}>
-	{#if language}<div class="language-label">{language}</div>{/if}
-	<pre class:inline={isInline}><code
-			class="hljs {languageId}"
-			class:inline={isInline}
-			{...props}
-			bind:this={codeElement}><slot /></code
-		></pre>
-	{#if !isInline}<button
-			class="copy-button"
-			on:click={copyToClipboard}
-			aria-label="Copy code to clipboard"
-		>
-			{#if copied}
-				<span class="copied-icon">✔</span>
-			{:else}
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="16"
-					height="16"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-					<path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
-				</svg>
-			{/if}
-		</button>{/if}
-</div>
+<!-- Inline: a bare <code>, so it can sit inside a <p> without breaking the paragraph. -->
+{#if isInline}<code class="inline" {...rest}>{@render children?.()}</code>{:else}<div
+		class="code-container"
+	>
+		{#if showLabel}<div class="language-label">{language}</div>{/if}
+		<pre><code class="hljs language-{languageId}" {...rest} bind:this={codeElement}
+				>{@render children?.()}</code
+			></pre>
+		<span class="copy-button">
+			<IconButton
+				icon={copied ? 'check' : 'copy'}
+				label={copied ? m.code_copied() : m.code_copy()}
+				variant="secondary"
+				size="s"
+				onclick={copyToClipboard}
+			/>
+		</span>
+	</div>{/if}
 
 <style lang="scss">
 	.code-container {
 		position: relative;
-		margin: 1.5em 0;
-		border-radius: 0.5em;
-		box-shadow:
-			0 4px 6px rgba(0, 0, 0, 0.1),
-			0 1px 3px rgba(0, 0, 0, 0.08);
+		margin: 1.5rem 0;
+		border: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
+		border-radius: var(--cui-radius-lg);
+		background-color: var(--cui-surface-subtle);
 		overflow: hidden;
-		background-color: #282c34;
-		/* border-left: 3px solid #3a86ff; */
-
-		&.inline {
-			display: inline;
-			border-radius: 0;
-			box-shadow: none;
-			margin: 0;
-			background-color: transparent;
-			overflow: visible;
-		}
-	}
-
-	.hljs {
-		padding-top: 2.8rem;
 	}
 
 	.language-label {
-		position: absolute;
-		top: 0;
-		left: 0;
-		background-color: rgba(0, 0, 0, 0.6);
-		color: #ffffff;
-		font-size: 0.7em;
-		font-weight: 500;
-		padding: 0.3em 0.8em;
-		border-bottom-right-radius: 0.3em;
-		letter-spacing: 0.05em;
-		z-index: 10;
-		font-family: 'Fira Code', monospace;
+		padding: 0.375rem 1rem;
+		border-bottom: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
+		color: var(--cui-text-muted);
+		font-family: var(--cui-font-family-mono);
+		font-size: 0.75rem;
+		font-weight: var(--cui-font-weight-semibold);
+		letter-spacing: 0.04em;
 	}
 
 	pre {
 		margin: 0;
 		padding: 0;
 		background-color: transparent;
-
-		&.inline {
-			display: inline;
-		}
 	}
 
 	code {
 		display: block;
-		padding: 1.2em;
-		padding-top: 1.5em;
-		border-radius: 0;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 1rem 3.5rem 1rem 1rem;
 		overflow-x: auto;
-		font-family: 'Fira Code', Consolas, Monaco, 'Andale Mono', monospace;
+		font-family: var(--cui-font-family-mono);
+		font-size: 0.875rem;
 		line-height: 1.6;
 		tab-size: 2;
-		width: 100%;
-		box-sizing: border-box;
-		color: #e0e0e0;
+		color: var(--cui-text-default);
+		white-space: pre;
+
+		/* github.css paints its own background and padding; the frame above owns both. */
+		&.hljs {
+			background: transparent;
+			padding: 1rem 3.5rem 1rem 1rem;
+		}
 
 		&.inline {
 			display: inline;
-			padding: 0.15em 0.5em;
-			border-radius: 0.3em;
-			background-color: rgba(245, 245, 245, 0.8);
-			font-size: 0.9em;
-			border: 1px solid rgba(255, 255, 255, 0.12);
-			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-			vertical-align: middle;
-			margin: 0 0.2em;
-			white-space: nowrap;
-			color: #000;
-			letter-spacing: 0.01em;
 			width: auto;
+			padding: 0.1em 0.35em;
+			border: var(--cui-border-width-hairline) solid var(--cui-border-subtle);
+			border-radius: var(--cui-radius-sm);
+			background-color: var(--cui-surface-subtle);
+			font-size: 0.875em;
+			line-height: inherit;
+			white-space: normal;
 			overflow: visible;
+			overflow-wrap: anywhere;
+			-webkit-box-decoration-break: clone;
+			box-decoration-break: clone;
 		}
+	}
+
+	/* A fenced block without a language: markdown's own <pre> around the bare <code>. */
+	:global(pre) > code.inline {
+		display: block;
+		margin: 1.5rem 0;
+		padding: 1rem;
+		border-radius: var(--cui-radius-lg);
+		font-size: 0.875rem;
+		line-height: 1.6;
+		white-space: pre;
+		overflow-x: auto;
+		overflow-wrap: normal;
 	}
 
 	.copy-button {
 		position: absolute;
-		top: 0.5em;
-		right: 0.5em;
-		padding: 0.3em 0.6em;
-		background-color: rgba(255, 255, 255, 0.08);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		border-radius: 0.3em;
-		color: #e0e0e0;
-		cursor: pointer;
-		opacity: 0.7;
-		transition: all 0.2s ease;
-		display: flex;
-		align-items: center;
-		gap: 0.3em;
-		font-size: 0.8em;
-		z-index: 20;
+		top: 0.375rem;
+		right: 0.375rem;
 	}
 
-	.copied-icon {
-		color: #4ade80; /* Bright mint green - more vibrant than plain green */
-		font-size: 1em;
-		font-weight: bold;
-		display: flex;
-		align-items: center;
-		animation: fadeIn 0.3s ease-out;
-		text-shadow: 0 0 8px rgba(74, 222, 128, 0.5); /* Subtle glow effect */
-		transform-origin: center;
-		animation: pulse 0.4s ease-in-out;
-	}
-
-	@keyframes pulse {
-		0% {
-			transform: scale(0.8);
-			opacity: 0.7;
-		}
-		50% {
-			transform: scale(1.2);
-			opacity: 1;
-		}
-		100% {
-			transform: scale(1);
-			opacity: 1;
-		}
-	}
-
-	.copy-button:hover {
-		opacity: 1;
-		background-color: rgba(255, 255, 255, 0.12);
-		transform: translateY(-1px);
-	}
-
-	.copy-button:active {
-		transform: translateY(0);
+	.language-label ~ .copy-button {
+		top: 0.125rem;
 	}
 </style>

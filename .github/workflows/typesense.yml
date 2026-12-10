@@ -1,36 +1,137 @@
-# .github/workflows/Typesense.yml
+# .github/workflows/typesense.yml
 
-# Workflow name
 name: 'Typesense'
 
-# Event for the workflow
+# Two kinds of crawl. A push crawls without the `embedding` field, so new pages are findable by
+# their words within minutes. At night the crawl also computes the embeddings for the semantic
+# part of the search (Typesense runs the model, multilingual-e5-small, on the CPU of its own
+# server), but only when PRODUCTION moved since the last full crawl. Between a push and the
+# next night the alias points at a collection without embeddings; SearchBar.svelte then
+# searches by words only.
 on:
   push:
     branches:
       - PRODUCTION
+  # 02:30 UTC: 03:30 in Berlin in winter, 04:30 in summer, when nobody searches.
+  schedule:
+    - cron: '30 2 * * *'
+  # By hand: a full crawl with embeddings, whether PRODUCTION moved or not.
+  workflow_dispatch:
 
-# List of jobs
+# One crawl at a time: a newer run cancels the running crawl. Each crawl builds its own
+# collection and points the alias at it when it finishes, so overlapping runs would let the one
+# finishing last win, even when it crawled an older deploy.
+concurrency:
+  group: typesense
+  cancel-in-progress: true
+
+permissions:
+  # The nightly run reads the earlier runs of this workflow.
+  actions: read
+  contents: read
+
 jobs:
+  choose-crawl:
+    runs-on: ubuntu-latest
+    outputs:
+      embeddings: ${{ steps.choose.outputs.embeddings }}
+      skip: ${{ steps.choose.outputs.skip }}
+    steps:
+      # The nightly run crawls only when PRODUCTION moved since the last successful full crawl
+      # (a nightly or manual run). A nightly run that skips counts as successful with the same
+      # commit, so it does not change that comparison; a full crawl that failed or was
+      # cancelled by a push does not count, so the next night tries again.
+      - name: Choose the crawl
+        id: choose
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            push)
+              echo "Push: crawl without embeddings"
+              echo "embeddings=false" >> "$GITHUB_OUTPUT"
+              ;;
+            schedule)
+              echo "embeddings=true" >> "$GITHUB_OUTPUT"
+              last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/typesense.yml/runs?branch=PRODUCTION&status=success&per_page=100" \
+                --jq '[.workflow_runs[] | select(.event != "push")][0].head_sha // empty')
+              if [ "$last" = "$GITHUB_SHA" ]; then
+                echo "The last full crawl already indexed $GITHUB_SHA, nothing to do"
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "Last full crawl: ${last:-none found}, PRODUCTION is at $GITHUB_SHA: full crawl"
+              fi
+              ;;
+            *)
+              echo "Run by hand: full crawl"
+              echo "embeddings=true" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
   typesense-scraper:
-    # Change to self-hosted if your Typesense server is on a private network
-    # runs-on: self-hosted
+    needs: choose-crawl
+    if: needs.choose-crawl.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Await CF Pages
-        uses: WalshyDev/cf-pages-await@v1
-        with:
-          # Use an API token (Recommended!)
-          apiToken: ${{ secrets.CF_API_TOKEN }}
+      # Crawl only once docs.calliope.cc serves this commit (svelte.config.js names the
+      # SvelteKit version after the commit, which /_app/version.json carries).
+      - name: Wait for the deployment of this commit
+        timeout-minutes: 30
+        run: |
+          while true; do
+            live=$(curl -fsS --max-time 10 -H 'Cache-Control: no-cache' \
+              "https://docs.calliope.cc/_app/version.json?commit=$GITHUB_SHA" | jq -r .version || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "docs.calliope.cc serves $GITHUB_SHA"
+              break
+            fi
+            echo "docs.calliope.cc serves ${live:-nothing readable}, waiting for $GITHUB_SHA"
+            sleep 20
+          done
 
-          accountId: 'ccad93124cc432ec1764efad18f9ab1c'
-          project: 'calliope-docs'
-          # Add this if you want GitHub Deployments (see below)
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          # Add this if you want to wait for a deployment triggered by a specfied commit
-          commitHash: ${{ steps.push-changes.outputs.commit-hash }}
+      # A cancelled crawl leaves its half-built collection behind. Only one run is active at a
+      # time, so every calliope-docs_* collection the alias does not point at is such a
+      # leftover. Cleanup only; if it fails, the crawl still runs.
+      - name: Delete collections of cancelled crawls
+        continue-on-error: true
+        shell: bash
+        env:
+          TYPESENSE_API_KEY: ${{ secrets.TYPESENSE_API_KEY }}
+          TYPESENSE_HOST: ${{ secrets.TYPESENSE_URL }}
+        run: |
+          api="https://$TYPESENSE_HOST:443"
+          live=$(curl -fsS -H "X-TYPESENSE-API-KEY: $TYPESENSE_API_KEY" "$api/aliases/calliope-docs" | jq -r .collection_name || true)
+          if [ -z "$live" ] || [ "$live" = null ]; then
+            echo "Alias calliope-docs not found, nothing to clean up"
+            exit 0
+          fi
+          echo "Alias calliope-docs points at $live"
+          curl -fsS -H "X-TYPESENSE-API-KEY: $TYPESENSE_API_KEY" "$api/collections" \
+            | jq -r '.[].name | select(startswith("calliope-docs_"))' \
+            | while read -r name; do
+                if [ "$name" != "$live" ]; then
+                  echo "Deleting $name"
+                  curl -fsS -X DELETE -H "X-TYPESENSE-API-KEY: $TYPESENSE_API_KEY" "$api/collections/$name" > /dev/null
+                fi
+              done
 
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      # docsearch.config.json is the full crawl. The crawl after a push uses the same config
+      # without the `embedding` field.
+      - name: Choose the config
+        id: config
+        env:
+          EMBEDDINGS: ${{ needs.choose-crawl.outputs.embeddings }}
+        run: |
+          if [ "$EMBEDDINGS" = true ]; then
+            echo "path=docsearch.config.json" >> "$GITHUB_OUTPUT"
+          else
+            jq '.custom_settings.field_definitions |= map(select(.name != "embedding"))' \
+              docsearch.config.json > docsearch.lexical.config.json
+            echo "path=docsearch.lexical.config.json" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run DocSearch Scraper
         uses: celsiusnarhwal/typesense-scraper@v2
@@ -39,4 +140,4 @@ jobs:
           host: ${{ secrets.TYPESENSE_URL }}
           port: 443
           protocol: https
-          config: docsearch.config.json
+          config: ${{ steps.config.outputs.path }}

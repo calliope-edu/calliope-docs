@@ -1,13 +1,28 @@
 <script>
-	import NoteIcon from '~icons/ri/sticky-note-fill';
-	import InfoIcon from '~icons/ri/information-fill';
-	import TipIcon from '~icons/ri/lightbulb-flash-fill';
-	import WarningIcon from '~icons/ri/error-warning-fill';
-	import DangerIcon from '~icons/ri/skull-2-fill';
-	import ExperimentalIcon from '~icons/ri/test-tube-fill';
-	export let type;
-	export let center = false;
-	export let title = null;
+	import * as m from '$lib/paraglide/messages.js';
+	import NoteIcon from '~icons/ri/sticky-note-line';
+	import InfoIcon from '~icons/ri/information-line';
+	import TipIcon from '~icons/ri/lightbulb-line';
+	import WarningIcon from '~icons/ri/error-warning-line';
+	import DangerIcon from '~icons/ri/alarm-warning-line';
+	import ExperimentalIcon from '~icons/ri/flask-line';
+
+	/**
+	 * @typedef {Object} Props
+	 * @property {string} [type] note, info, tip, warning (or caution), danger, experimental
+	 * @property {boolean} [center]
+	 * @property {string | null} [title] Replaces the label of the type.
+	 * @property {import('svelte').Snippet} [children]
+	 */
+
+	/** @type {Props} */
+	let { type = 'note', center = false, title = null, children } = $props();
+
+	const kinds = ['note', 'info', 'tip', 'warning', 'danger', 'experimental'];
+	// `caution` is the same box as `warning`.
+	const aliases = { caution: 'warning' };
+	const kind = $derived(aliases[type] ?? (kinds.includes(type) ? type : 'note'));
+
 	const icons = {
 		note: NoteIcon,
 		info: InfoIcon,
@@ -16,123 +31,98 @@
 		danger: DangerIcon,
 		experimental: ExperimentalIcon
 	};
-	const admonition = {
-		note: 'HINWEIS',
-		info: 'INFO',
-		tip: 'TIPP',
-		warning: 'VORSICHT',
-		danger: 'ACHTUNG',
-		experimental: 'EXPERIMENTEL'
+	const labels = {
+		note: m.admonition_note,
+		info: m.admonition_info,
+		tip: m.admonition_tip,
+		warning: m.admonition_warning,
+		danger: m.admonition_danger,
+		experimental: m.admonition_experimental
 	};
-	$: heading = title ?? admonition[type];
+	const heading = $derived(title ?? labels[kind]());
+	const KindIcon = $derived(icons[kind]);
 </script>
 
 <div
-	class="admonition"
-	class:note={type == 'note'}
-	class:info={type == 'info'}
-	class:tip={type == 'tip'}
-	class:warning={type == 'warning'}
-	class:danger={type == 'danger'}
-	class:experimental={type == 'experimental'}
-	style={center ? 'text-align: center;' : ''}
+	class="admonition {kind}"
+	role="note"
+	aria-label={heading}
+	style={center ? 'text-align: center;' : undefined}
 >
 	<div class="head">
-		<div class="icon">
-			<svelte:component this={icons[type]} />
-		</div>
-		<span class="text">
-			{heading}
-		</span>
+		<span class="icon" aria-hidden="true"><KindIcon /></span>
+		<span class="text">{heading}</span>
 	</div>
 
 	<div class="admonition-content">
-		<slot />
+		{@render children?.()}
 	</div>
 </div>
 
 <style lang="scss">
+	/* A quiet box: a tinted surface and a hairline in the same hue. The hue says what kind of
+	   note it is; the title says what it is about. */
 	.admonition {
-		display: grid;
-		padding: 0.5rem;
-		margin-top: 2rem;
-		margin-bottom: 2rem;
-		border-radius: 0.375rem;
-		border-width: 0px;
-		border-left-width: 5px;
-		border-style: solid;
-		// box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+		--tone: var(--cui-text-muted);
 
-		.admonition-content {
-			padding: 1rem 0.5rem 1rem 1.5rem;
-			color: rgba(0, 0, 0, 0.75);
-		}
+		margin: 1.75rem 0;
+		padding: 0.875rem 1.125rem 0.25rem;
+		max-width: 70ch;
+		border: var(--cui-border-width-hairline) solid
+			color-mix(in srgb, var(--tone) 35%, var(--cui-surface-default));
+		border-radius: var(--cui-radius-lg);
+		background-color: color-mix(in srgb, var(--tone) 8%, var(--cui-surface-default));
+		color: var(--cui-text-default);
+		font-size: 1rem;
+
 		.head {
 			display: flex;
-			align-items: center;
-			height: 100%;
-			font-weight: 700;
-			margin-bottom: 0.75rem;
+			align-items: flex-start;
+			gap: 0.5rem;
+			margin-bottom: 0.375rem;
+			font-weight: var(--cui-font-weight-bold);
+			line-height: 1.4;
 
 			.icon {
-				margin-right: 0.375rem;
-				font-size: 1.25rem;
-				line-height: 1.75rem;
 				display: flex;
-			}
-
-			.text {
-				display: flex;
-				align-items: center;
+				flex: none;
+				margin-top: 0.1rem;
+				font-size: 1.125rem;
+				color: color-mix(in srgb, var(--tone) 70%, var(--cui-text-default));
 			}
 		}
 
-		&.note {
-			border-color: rgb(244, 114, 182);
-			background-color: rgba(249, 168, 212, 0.1);
-			.head {
-				color: rgb(244, 114, 182);
+		.admonition-content {
+			padding-left: 1.625rem;
+
+			:global(p) {
+				margin: 0 0 0.75rem;
+			}
+
+			:global(ul),
+			:global(ol) {
+				margin-bottom: 0.75rem;
 			}
 		}
 
 		&.info {
-			border-color: rgb(96, 165, 250);
-			background-color: rgba(147, 197, 253, 0.1);
-			.head {
-				color: rgb(96, 165, 250);
-			}
+			--tone: var(--cui-status-info-fill);
 		}
 
 		&.tip {
-			border-color: rgb(74, 222, 128);
-			background-color: rgba(134, 239, 172, 0.1);
-			.head {
-				color: rgb(74, 222, 128);
-			}
+			--tone: var(--cui-status-success-fill);
 		}
 
 		&.warning {
-			border-color: rgb(250, 204, 21);
-			background-color: rgba(250, 204, 21, 0.1);
-			.head {
-				color: rgb(250, 204, 21);
-			}
+			--tone: var(--cui-status-warning-fill);
 		}
 
 		&.danger {
-			border-color: rgb(248, 113, 113);
-			background-color: rgba(252, 165, 165, 0.1);
-			.head {
-				color: rgb(248, 113, 113);
-			}
+			--tone: var(--cui-status-error-fill);
 		}
 
 		&.experimental {
-			border-color: rgb(129, 140, 248);
-			background-color: rgba(165, 180, 252, 0.1);
-			.head {
-				color: rgb(129, 140, 248);
-			}
+			--tone: var(--cui-palette-violet);
 		}
 	}
 </style>
